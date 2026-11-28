@@ -1,0 +1,16 @@
+services:
+  sara:
+    build: .
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+    environment:
+      SARA_SPEECH_URL: http://speech:3031
+  speech:
+    build:
+      context: .
+      dockerfile: Dockerfile.speech
+    volumes:
+      - speech_models:/models
+volumes:
+  speech_models:
