@@ -17,12 +17,15 @@ models/
 
 # Audio, video and browser test artifacts (never commit real recordings)
 *.wav
+!test/fake-mic.wav
+!test/speech-sample.wav
 *.mp3
 *.m4a
 *.webm
 *.mp4
 *.mov
 work/
+test/.chrome-profile/
 test-results/
 playwright-report/
 coverage/

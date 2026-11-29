@@ -3,14 +3,34 @@ services:
     build: .
     ports:
       - "3000:3000"
-    restart: unless-stopped
     environment:
       SARA_SPEECH_URL: http://speech:3031
+      SARA_BIND: 0.0.0.0
+      SARA_SPEECH_TOKEN: ${SARA_SPEECH_TOKEN:-}
+    depends_on:
+      speech:
+        condition: service_healthy
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+
   speech:
     build:
       context: .
       dockerfile: Dockerfile.speech
+    environment:
+      SARA_MODEL: ${SARA_MODEL:-base}
+      SARA_SPEECH_BIND: 0.0.0.0
+      SARA_SPEECH_TOKEN: ${SARA_SPEECH_TOKEN:-}
+      HF_HOME: /models
     volumes:
       - speech_models:/models
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+
 volumes:
   speech_models:

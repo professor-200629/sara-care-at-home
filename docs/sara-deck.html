@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Sara · Care at home — pitch</title>
+<style>
+  @page { size: 12in 6.75in; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 18px/1.45 "Segoe UI", system-ui, sans-serif; color: #1c4537; background: #f6f4ea; }
+  section { width: 12in; height: 6.75in; padding: .52in .72in; background: #f6f4ea; position: relative; break-after: page; overflow: hidden; }
+  section:last-child { break-after: auto; }
+  section.dark { background: #194737; color: #f6f4ea; }
+  section.lime { background: #e6ecd8; }
+  small, footer { letter-spacing: 2px; font-size: 11px; text-transform: uppercase; font-weight: 700; }
+  h1, h2, h3 { font-family: Georgia, "Noto Serif Telugu", serif; font-weight: normal; letter-spacing: -1px; margin: 0; }
+  h1 { font-size: 92px; line-height: .95; margin: 36px 0 14px; }
+  h2 { font-size: 46px; line-height: 1.05; margin: 12px 0 16px; max-width: 10.4in; }
+  h3 { font-size: 23px; line-height: 1.15; margin: 0 0 7px; }
+  p { margin: 0 0 10px; }
+  .lede { font-family: Georgia, serif; font-size: 31px; line-height: 1.22; max-width: 9.2in; margin: 0 0 18px; }
+  .kicker { color: #b07a1e; }
+  .dark .kicker { color: #dcebb8; }
+  .muted { font-size: 14px; color: #5d7568; }
+  .dark .muted { color: #c4d5c7; }
+  .cols { display: flex; gap: 22px; margin-top: 22px; }
+  .cols > div { flex: 1; border-top: 2px solid #94ad8e; padding: 12px 10px 0 0; }
+  .dark .cols > div { border-color: #5e7f6d; }
+  .quote { font-family: Georgia, serif; font-size: 25px; line-height: 1.3; background: #e3e9d8; padding: 16px 22px; margin: 8px 0 14px; max-width: 10.6in; }
+  .dark .quote { background: #12382a; }
+  .pill { display: inline-block; font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; font-weight: 700; border: 1px solid #94ad8e; border-radius: 99px; padding: 4px 10px; margin: 0 6px 8px 0; }
+  .dark .pill { border-color: #6f927d; }
+  footer { position: absolute; bottom: 26px; left: .72in; right: .72in; border-top: 1px solid #9eae9c; padding-top: 9px; display: flex; justify-content: space-between; color: #5d7568; }
+  .dark footer { border-color: #5e7f6d; color: #c4d5c7; }
+  .big-number { font: normal 54px/1 Georgia, serif; color: #b07a1e; }
+  .check { list-style: none; padding: 0; margin: 4px 0 0; }
+  .check li { padding-left: 22px; position: relative; margin-bottom: 7px; font-size: 15.5px; line-height: 1.35; }
+  .check li::before { content: "✓"; position: absolute; left: 0; color: #2f6b4f; font-weight: 700; }
+  .dark .check li::before { color: #dcebb8; }
+  .warn { background: #fff2d9; border-left: 3px solid #b07a1e; padding: 10px 13px; font-size: 14px; line-height: 1.35; }
+  .dark .warn { background: #12382a; border-color: #dcebb8; }
+  .steps { display: flex; gap: 14px; margin-top: 14px; }
+  .step { flex: 1; background: #fcfcf7; border: 1px solid #d7dcd1; border-radius: 10px; padding: 12px 13px; }
+  .step b { display: block; font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; color: #b07a1e; margin-bottom: 5px; }
+  .step p { font-size: 14.5px; line-height: 1.35; margin: 0; }
+  .split { display: grid; grid-template-columns: 1.15fr .85fr; gap: 26px; }
+  .evidence { font: normal 44px/1 Georgia, serif; color: #194737; }
+  .dark .evidence { color: #dcebb8; }
+  .caption { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: #5d7568; }
+</style>
+
+<section class="dark">
+  <small class="kicker">Healthcare access · India Runs on Voice</small>
+  <h1>Sara</h1>
+  <p class="lede">A parent can check tonight’s care plan in the language they speak at home.</p>
+  <p><span class="pill">Voice-first</span><span class="pill">Telugu + English</span><span class="pill">Zero paid APIs</span></p>
+  <p class="muted">A fictional, working prototype for care instructions, reminders, reports and a simulated emergency drill.</p>
+  <footer><span>Scaler × Wispr Flow</span><span>November 2026 · Fictional demo</span></footer>
+</section>
+
+<section>
+  <small class="kicker">01 / The problem</small>
+  <h2>One visit, two dates, three kinds of truth.</h2>
+  <div class="quote">“My clinic visit is on Friday. Remind me on Thursday to pack my reports — but don’t change the appointment.”</div>
+  <div class="cols">
+    <div><h3>Doctor’s instruction</h3><p>Friday at 9 AM. Bring the BP diary. The original line must stay readable and unchanged.</p></div>
+    <div><h3>Patient’s reminder</h3><p>Thursday at 7 PM is personal logistics. Moving it must not move the clinic visit.</p></div>
+    <div><h3>Patient’s report</h3><p>“I took my evening tablet” is a report, not proof and not a new instruction.</p></div>
+  </div>
+  <p class="muted" style="margin-top:12px">Older adults may hold an English plan, a Telugu question and a separate alarm. A distant daughter may have to reconstruct all three.</p>
+  <footer><span>Sara · Care at home</span><span>Fictional scenario</span></footer>
+</section>
+
+<section class="lime">
+  <small class="kicker">02 / The product</small>
+  <h2>Ask, check, correct — then know what was reported.</h2>
+  <div class="steps">
+    <div class="step"><b>1 · Ask aloud</b><p>“నా appointment ఎప్పుడు?” Sara answers Friday at 9 AM and can read the original plan line.</p></div>
+    <div class="step"><b>2 · Set a reminder</b><p>“Thursday evening.” “What time?” “Seven.” Sara saves 7 PM and repeats that the visit is unchanged.</p></div>
+    <div class="step"><b>3 · Correct it</b><p>“Move the reminder to Wednesday at six in the evening.” Only the reminder moves.</p></div>
+    <div class="step"><b>4 · Check the night</b><p>Night Guide returns the reported dose time, or “no entry tonight.” It never suggests another dose.</p></div>
+  </div>
+  <div class="cols" style="margin-top:16px">
+    <div><h3>Questions stay questions</h3><p>“Save question: should I bring my tablet?” is stored for the clinician — not as a note or a dose.</p></div>
+    <div><h3>Help stays a drill</h3><p>Dispatcher → neighbor → family. Missed neighbor still falls through. Missed family gets one simulated text.</p></div>
+    <div><h3>No diagnosis</h3><p>Lab terms get a plain-language explanation and the original line. Treatment decisions go to the clinician.</p></div>
+  </div>
+  <footer><span>Sara · Prototype scope</span><span>03 / 06</span></footer>
+</section>
+
+<section>
+  <small class="kicker">03 / What is real today</small>
+  <h2>Verified behavior, not a concept video.</h2>
+  <div class="split">
+    <div>
+      <ul class="check">
+        <li>Telugu appointment answer, source line, Thursday 7 PM reminder and Wednesday 6 PM correction.</li>
+        <li>Reminder and Friday visit both survive reload.</li>
+        <li>Night Guide empty state, log, duplicate, correct, undo and midnight rollover.</li>
+        <li>Clinician question survives “clear my meal notes.”</li>
+        <li>All four neighbor/family outcomes; one simulated text only when family misses.</li>
+        <li>Local faster-whisper returned “When is my appointment?” from a synthetic clip.</li>
+        <li>Large text, night mode, 390 px layout, no horizontal overflow.</li>
+      </ul>
+    </div>
+    <div>
+      <p class="evidence">25</p>
+      <p class="caption">domain + server tests passing</p>
+      <p class="evidence" style="margin-top:14px">43</p>
+      <p class="caption">headless-Chrome checks passing</p>
+      <div class="warn" style="margin-top:16px">The microphone test uses Chrome’s fake audio device and a synthetic clip. It is not a physical-phone test. No Android device was attached. Reminder alerts only fire while the page is open.</div>
+    </div>
+  </div>
+  <footer><span>Sara · Evidence</span><span>04 / 06</span></footer>
+</section>
+
+<section class="dark">
+  <small class="kicker">04 / Dependencies</small>
+  <h2>Zero-key architecture, honest limits.</h2>
+  <div class="cols">
+    <div><h3>Hearing</h3><p>Local faster-whisper runs on CPU in a private container. If it is unavailable, the UI can use browser recognition only after consent — and says that audio may leave the device.</p></div>
+    <div><h3>Speaking</h3><p>Device speech synthesis reads replies. Telugu voice availability varies; a Telugu caption is always shown. Typed input uses the same intent engine.</p></div>
+    <div><h3>Remembering</h3><p>Node serves the app and proxies clips. Browser local storage holds demo state. No database, account, secret or paid model key.</p></div>
+  </div>
+  <p class="muted" style="margin-top:16px">Risks: first-run model download, noisy rooms, mixed-language phrases, browser speech services, and reminders that stop when the tab closes. The prototype bounds each risk instead of hiding it.</p>
+  <footer><span>Sara · Engineering dependencies</span><span>05 / 06</span></footer>
+</section>
+
+<section>
+  <small class="kicker">05 / Pilot and launch</small>
+  <h2>Prove the home task first.</h2>
+  <div class="cols">
+    <div><h3>Recruit</h3><p>One outpatient clinic, 20 Telugu-speaking adults managing a follow-up plan, and up to 20 trusted contacts. Use fictional plans in early usability sessions.</p></div>
+    <div><h3>Measure</h3><p>Target: 16 of 20 find Friday’s visit and move the reminder without coaching. Record completion, errors, time and where help is needed.</p></div>
+    <div><h3>Expand</h3><p>Only after native-speaker review: caregiver mode, second language, physical-phone and noise testing. A live dispatch partner is required before any real emergency claim.</p></div>
+  </div>
+  <div class="quote" style="font-size:21px;margin-top:18px">Illustrative reach: 10 partner clinics × 100 eligible patients per quarter = 1,000 invitations. At 25% activation, 250 first-time users.</div>
+  <p class="muted">Planning assumptions only. No clinic partnership, demand figure or adoption result is claimed.</p>
+  <footer><span>Sara · Pilot targets, not results</span><span>06 / 06</span></footer>
+</section>
+</html>
