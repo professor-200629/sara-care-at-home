@@ -693,7 +693,7 @@ export function respond(state, input, lang = 'en-IN', now = new Date()) {
     dose.corrected = true;
     return finish(s(`Dose report corrected to ${doseTime(dose.at, lang)}. This is your report, not a medicine instruction.`, `మందు నమోదు ${doseTime(dose.at, lang)}కి సరిచేయబడింది. ఇది మీ మాట, మందు సూచన కాదు.`), 'dose-correct', 'medicine');
   }
-  if (/^(?:ఇప్పటికే నమోదు చేశానా|నేను ఇప్పటికే నమోదు చేశానా|నా సాయంత్రం మాత్ర నమోదు చేశానా)$/.test(t) || /^(did|have|when|what|was|is)\b.*\b(log|logged|take|taken|record|recorded)\b|^my (evening )?(tablet|medicine|dose)$|^dose log$|మందు నమోదు|డోస్/.test(t)) {
+  if (/^(?:ఇప్పటికే నమోదు చేశానా|నేను ఇప్పటికే నమోదు చేశానా|నా సాయంత్రం మాత్ర నమోదు చేశానా|(?:నేను )?మందు వేసుకున్నానని ఎప్పుడు చెప్పాను)$/.test(t) || /^(did|have|when|what|was|is)\b.*\b(log|logged|take|taken|record|recorded)\b|^my (evening )?(tablet|medicine|dose)$|^dose log$|మందు నమోదు|డోస్/.test(t)) {
     const dose = todayDose(state, now);
     if (!dose) return finish(s('I have no entry for tonight. I cannot tell whether you took it, and I will not suggest another dose.', 'ఈ రాత్రికి నా దగ్గర నమోదు లేదు. మీరు తీసుకున్నారో లేదో నాకు తెలియదు. మరో మందు తీసుకోమని నేను సూచించను.'), 'dose-query', 'medicine');
     return finish(s(`You reported your tablet at ${doseTime(dose.at, lang)}. That is your report, not a confirmation that you took it.`, `మీరు మందు ${doseTime(dose.at, lang)}కి తీసుకున్నట్లు నమోదు చేశారు. ఇది మీ మాట, తీసుకున్నారని నిర్ధారణ కాదు.`), 'dose-query', 'medicine');
@@ -707,8 +707,8 @@ export function respond(state, input, lang = 'en-IN', now = new Date()) {
   const doseContext = now.getTime() <= (state.doseContextUntil || 0);
   const eveningReport = t === 'i took my evening tablet' && activePrescription(state).id === PRESCRIPTIONS[0].id;
   const explicitReport = eveningReport || /^(?:i took my sample bp tablet|i took the sample bp tablet|(?:నేను )?మందు తీసుకున్నాను|నమూనా బీపీ మాత్ర తీసుకున్నాను)$/.test(t);
-  const shortReport = /^(?:i took it|తీసుకున్నాను|అది తీసుకున్నాను)$/.test(t);
-  if (explicitReport || shortReport || /^(?:i took|i've taken|took my|log my dose|mark.*taken|record.*tablet)|తీసుకున్నాను/.test(t)) {
+  const shortReport = /^(?:i took it|వేసుకున్నాను|తీసుకున్నాను|అది తీసుకున్నాను)$/.test(t);
+  if (explicitReport || shortReport || /^(?:i took|i've taken|took my|log my dose|mark.*taken|record.*tablet)|తీసుకున్నాను|వేసుకున్నాను/.test(t)) {
     if (String(input).trim().endsWith('?') || !(explicitReport || (shortReport && doseContext))) {
       return finish(s('Which tablet did you take? If it was the sample BP tablet, say “I took my sample BP tablet”. Nothing saved.', 'ఏ మాత్ర తీసుకున్నారు? నమూనా బీపీ మాత్ర అయితే “నమూనా బీపీ మాత్ర తీసుకున్నాను” అని చెప్పండి. నమోదు చేయలేదు.'), 'dose-clarify');
     }

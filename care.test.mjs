@@ -298,7 +298,8 @@ test('Telugu controls and distinguishable contact replies exist', () => {
 test('current plan, patient report, duplicate and daily history in both languages', () => {
   for (const [lang, plan, report, history] of [
     ['en-IN', 'Sara, what medicine is on my plan today?', 'I took it.', 'Did I already log it?'],
-    ['te-IN', 'నా plan లో మందు ఏమిటి?', 'అది తీసుకున్నాను', 'ఇప్పటికే నమోదు చేశానా?']
+    ['te-IN', 'నా plan లో మందు ఏమిటి?', 'అది తీసుకున్నాను', 'ఇప్పటికే నమోదు చేశానా?'],
+    ['te-IN', 'సారా, ఈ రోజు సాయంత్రం నా ప్లాన్‌లో ఏ మందు ఉంది?', 'వేసుకున్నాను', 'నేను మందు వేసుకున్నానని ఎప్పుడు చెప్పాను?']
   ]) {
     const s = initial();
     for (const rx of s.prescriptions) {
