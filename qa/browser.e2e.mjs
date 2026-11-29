@@ -55,7 +55,7 @@ const serverLog = [];
 const server = spawn(process.execPath, ['server.mjs'], {
   cwd: ROOT,
   windowsHide: true,
-  env: { ...process.env, PORT: String(PORT), SARA_BIND: '127.0.0.1', SARA_SPEECH_URL: 'http://127.0.0.1:3031' }
+  env: { ...process.env, PORT: String(PORT), SARA_BIND: '127.0.0.1', SARA_SPEECH_URL: process.env.SARA_SPEECH_URL || 'http://127.0.0.1:3031' }
 });
 server.stdout.on('data', chunk => serverLog.push(String(chunk)));
 server.stderr.on('data', chunk => serverLog.push(String(chunk)));

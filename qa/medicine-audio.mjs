@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { activePrescriptionFor, initial, migrate, respond } from '../care.mjs';
 
-const base = 'http://localhost:3000';
+const base = process.env.SARA_APP_URL || 'http://localhost:3000';
 for (const lang of ['en', 'te']) {
   let state = initial();
   for (const turn of ['plan', 'report', 'history']) {

@@ -8,7 +8,7 @@ A zero-budget, voice-first care-plan prototype for a fictional older adult in Hy
 
 <!-- coderabbit-ai-generated-section:v1:17ce6ff418b32eaa582b7e6d0ee0144abf1a52803aa169868420abc774f71fe9 -->
 
-**Walkthrough (2:29, unlisted):** <https://youtu.be/7fFpy_7ZdRs>  
+**Earlier walkthrough (2:28, unlisted):** <https://youtu.be/7fFpy_7ZdRs>  
 **Source:** <https://github.com/professor-200629/sara-care-at-home>
 
 ## Try the medicine conversation
@@ -197,7 +197,7 @@ Expected result from the verification run:
 - Speech recognition is tuned for short English or Telugu care-plan phrases, not open-ended conversation. The intent engine is deterministic, not an LLM.
 - Browser speech recognition depends on the browser and may use the vendor’s cloud service. Playback needs a matching device voice or local eSpeak NG; if both fail, read the caption.
 - Microphone access needs `localhost` or HTTPS. A phone opening a laptop’s plain-HTTP LAN address may be blocked; use `adb reverse tcp:3000 tcp:3000` and open `http://localhost:3000` on the phone.
-- Physical Android testing was not possible in this environment because no device was attached. Phone layout was checked with Chrome mobile emulation at 390 × 844.
+- USB phone check: Chrome on a Samsung SM-A366E (Android 16) loaded the tested care-plan code and granted microphone access. The automated layout check uses Chrome mobile emulation at 390 × 844.
 - Reminders are not push notifications and do not survive a closed tab.
 
 ## Current verification
