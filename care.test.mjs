@@ -336,7 +336,9 @@ test('drill uses selected contact and authorized details; wrong or repeated outc
   respond(s, 'neighbor missed');
   assert.equal(s.emergency.drill.active, true);
   assert.equal(s.emergency.drill.events.filter(e => e.key === 'neighbor-text').length, 1);
-  const reply = respond(s, 'family answered');
+  respond(s, 'my son answered the call');
+  assert.equal(s.emergency.drill.active, true);
+  const reply = respond(s, 'my daughter answered the call');
   assert.match(reply, /Hello Priya.*asked for help/);
   assert.doesNotMatch(reply, /Amma|Rose Lane|address/);
   assert.equal(s.emergency.drill.events.filter(e => e.key === 'family-text').length, 0);

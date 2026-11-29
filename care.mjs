@@ -550,14 +550,17 @@ export function respond(state, input, lang = 'en-IN', now = new Date()) {
   }
 
   if (drillActive) {
-    const words = drill.stage === 'neighbor' ? ['neighbor', 'neighbour', 'పొరుగువారు'] : ['family', 'కుటుంబ సభ్యులు'];
-    const missed = words.some(w => ['missed', 'did not answer', 'స్పందించలేదు'].some(v => t === w + ' ' + v));
-    const answered = words.some(w => ['answered', 'స్పందించారు'].some(v => t === w + ' ' + v));
+    const { neighbor, family } = setupContacts(state.emergency.setup);
+    const words = drill.stage === 'neighbor'
+      ? ['neighbor', 'neighbour', 'పొరుగువారు', neighbor.name.toLowerCase()]
+      : ['family', 'కుటుంబ సభ్యులు', family.relation.en, family.name.toLowerCase()];
+    const outcome = t.replace(/^my /, '').replace(/[-–—]/g, ' ').replace(/ the call$/, '');
+    const missed = words.some(w => ['missed', 'did not answer', 'స్పందించలేదు'].some(v => outcome === w + ' ' + v));
+    const answered = words.some(w => ['answered', 'స్పందించారు'].some(v => outcome === w + ' ' + v));
     if (!missed && !answered) {
       return finish(s(`I am waiting for the drill. Say ${drill.stage === 'neighbor' ? 'neighbor answered or neighbor missed' : 'family answered or family missed'}, or say cancel.`,
         `డ్రిల్ కోసం వేచి ఉన్నాను. ${drill.stage === 'neighbor' ? 'పొరుగువారు స్పందించారు లేదా స్పందించలేదు' : 'కుటుంబ సభ్యులు స్పందించారు లేదా స్పందించలేదు'} అని చెప్పండి, లేదా రద్దు అని చెప్పండి.`), 'emergency-wait');
     }
-    const { neighbor, family } = setupContacts(state.emergency.setup);
     if (drill.stage === 'neighbor') {
       drill.neighborOutcome = missed ? 'missed' : 'answered';
       drill.stage = 'family';
