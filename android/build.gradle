@@ -1,0 +1,20 @@
+plugins { id 'com.android.application' version '9.1.0' }
+
+def bundledPages = tasks.register('bundleSara', Sync) {
+    from('..') { include 'index.html', 'app.mjs', 'audio.mjs', 'care.mjs', 'style.css', 'icon.svg', 'manifest.webmanifest' }
+    into(layout.buildDirectory.dir('generated/saraAssets'))
+}
+android {
+    namespace 'org.saracare.home'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'org.saracare.home'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0-demo'
+    }
+    sourceSets.main.assets.srcDir('build/generated/saraAssets')
+}
+tasks.named('preBuild').configure { dependsOn(bundledPages) }
+

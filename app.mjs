@@ -7,6 +7,7 @@ import { recordTurn, transcribe, AudioError, microphoneSupported } from './audio
 const NEW_KEY = 'sara-care-v2';
 const OLD_KEY = 'sara-care-demo-1';
 const $ = id => document.getElementById(id);
+const androidApp = navigator.userAgent.includes(' SaraAndroid/');
 const synth = window.speechSynthesis;
 const SpeechEngine = window.SpeechRecognition || window.webkitSpeechRecognition;
 
@@ -179,7 +180,7 @@ const I18N = {
 };
 
 let state = loadState();
-let lang = localStorage.getItem('sara-lang') === 'te-IN' ? 'te-IN' : 'en-IN';
+let lang = (localStorage.getItem('sara-lang') || (androidApp ? 'te-IN' : 'en-IN')) === 'te-IN' ? 'te-IN' : 'en-IN';
 let session = false;
 let speaking = false;
 let player = null;
@@ -381,7 +382,15 @@ function draw() {
     ? originalLine(topic, lang, state)
     : t('sourceDetail');
 
+  if (androidApp) {
+    $('appVoiceControls').hidden = false;
+    $('handsFreeLabel').textContent = lang.startsWith('te') ? 'సమాధానం తర్వాత మళ్లీ విను' : 'Listen again after each reply';
+    $('replay').textContent = lang.startsWith('te') ? 'మళ్లీ వినండి' : 'Hear reply again';
+    $('replay').disabled = !state.lastReply;
+  }
   $('mic').textContent = session ? t('endConversation') : t('startConversation');
+  if (androidApp && !session && !$('handsFree').checked)
+    $('mic').textContent = lang.startsWith('te') ? 'మాట్లాడండి' : 'Speak to Sara';
   $('mic').setAttribute('aria-pressed', String(session));
   $('voiceEngine').textContent = speechInfo.status === 'ready'
     ? t('localReady')
@@ -486,6 +495,7 @@ function submit(raw, source = 'typed') {
     reply = lang.startsWith('te') ? 'మాట అర్థం కాలేదు. చిన్న వాక్యంతో మళ్లీ చెప్పండి.' : 'I did not understand. Please say it again in a short sentence.';
     state.lastReply = reply;
   }
+  if (androidApp && source === 'voice' && !$('handsFree').checked) session = false;
   retries = 0;
   persist();
   draw();
@@ -534,6 +544,10 @@ async function chooseEngine() {
     }
   }
   localVoice = false;
+  if (androidApp) {
+    $('notice').textContent = lang.startsWith('te') ? 'వాయిస్ కోసం USB ద్వారా సారా కంప్యూటర్‌కు కనెక్ట్ చేయండి.' : 'Connect to the Sara computer over USB for voice.';
+    return false;
+  }
   if (!microphoneSupported() && !SpeechEngine) {
     $('notice').textContent = t('noMicSupport');
     return false;
@@ -559,13 +573,13 @@ async function startConversation() {
   if (token !== generation || !session) return;
   if (ready) listen();
   else if ($('consent').open) speak(t('serviceError'));
-  else { session = false; draw(); speak($('notice').textContent); }
+  else { session = false; draw(); if (!androidApp) speak($('notice').textContent); }
 }
 
 function voiceFailure(key) {
   const message = t(key);
   stop(message);
-  speak(message);
+  if (!androidApp) speak(message);
 }
 
 function startLocal(token) {
@@ -591,6 +605,7 @@ function startLocal(token) {
     listening = false;
     const code = error instanceof AudioError ? error.code : 'service';
     if (code === 'aborted') return;
+    if (androidApp && ['silent', 'empty'].includes(code)) { stop(t('noSpeech')); return; }
     if (code === 'denied') { voiceFailure('micDenied'); return; }
     retries += 1;
     if (['silent', 'empty'].includes(code) && retries <= 1) {
@@ -712,6 +727,10 @@ function resetDemo() {
   $('notice').textContent = t('dataDeleted');
 }
 
+// The installed app opens quietly. A user can explicitly enable the conversation loop.
+window.addEventListener('sara-background', () => stop());
+$('replay').onclick = () => { stop(); speak(state.lastReply); };
+$('handsFree').onchange = () => { stop(); draw(); };
 // Wire controls.
 $('mic').onclick = () => { startConversation(); };
 $('form').onsubmit = event => {
@@ -825,7 +844,7 @@ setInterval(() => {
   }
 }, 1000);
 
-if ('serviceWorker' in navigator) {
+if (!androidApp && 'serviceWorker' in navigator) {
   navigator.serviceWorker.register('/sw.js').catch(() => { /* offline support is optional */ });
 }
 

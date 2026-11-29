@@ -242,3 +242,17 @@ Coding assistant: Codex. No Wispr Flow dictation session was used to produce thi
 
 
 <!-- /coderabbit-ai-generated:v1 -->
+### Installed Android demo
+
+Build the debug APK with JDK 17+, Android SDK 36 and Gradle 9.3.1:
+
+```powershell
+gradle -p android assembleDebug
+adb install -r android/build/outputs/apk/debug/Sara-debug.apk
+```
+
+Launch **Sara** from the phone's app drawer. The APK packages the bilingual care screens and uses an app-private store for fictional records. Chrome demo history stays in Chrome. Typed questions and saved records work without the computer.
+
+For the local voice demo, run the Node and Python services described below and forward the phone's app port to your computer's actual Node port. For the default Node port, run `adb reverse tcp:3227 tcp:3000`. For Node on port 3227, use `adb reverse tcp:3227 tcp:3227`. The computer's eSpeak NG installation supplies reply audio when the phone lacks a matching voice.
+
+The app opens in Telugu. Tap **మాట్లాడండి** (Speak to Sara) for one turn and allow Android microphone access when asked. Quiet input ends with a caption. **మళ్లీ వినండి** (Hear reply again) plays the last reply. Enable the checkbox to listen again automatically after each reply. Switching away from the app ends voice capture.
