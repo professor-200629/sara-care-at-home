@@ -109,7 +109,13 @@ For direct development, install `faster-whisper==1.2.1` in a Python 3.11 environ
 4. Say “Remind me Thursday evening to pack my diary.” Answer “Seven.” Sara reads back Thursday at 7 PM and confirms the Friday visit is unchanged.
 5. Say “Actually, move the reminder to Wednesday at six in the evening.” Only the reminder moves. Reload the page; the Wednesday reminder and Friday visit are still there.
 6. Open **Night Guide**. Ask “Did I log my evening tablet?” With no report, Sara says she has no entry and will not suggest another dose. Say “I took my evening tablet,” then ask again. Correct it or say “undo dose.”
-7. Open **Help at home**. Choose a neighbor and family member, and leave the drill idle. Say “Sara, help. I’m having trouble breathing.” Sara labels the drill and reports that live location is unavailable. Say “neighbor answered” to hear the message to the neighbour, then “family missed” for one simulated text. No ambulance is dispatched.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:8fa3c916c509db11c978181da5fdebcee5edd5206a216183fc26c29f9d874462 -->
+
+7. Open **Help at home**. Choose a neighbour and a daughter, and leave the drill idle. Say “Sara, help. I’m having trouble breathing.” Sara labels the drill and reports that live location is unavailable. Say “My neighbor answered the call” to hear the message to the neighbour, then “My daughter did not answer” for one simulated text. No ambulance is dispatched.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 <!-- /coderabbit-ai-generated:v1 -->
 
@@ -139,7 +145,13 @@ node --test
 node qa/browser.e2e.mjs
 ```
 
-44 headless-Chrome checks cover the typed flow, reload persistence, Night Guide, clinician questions, emergency drill, Telugu controls and captions, large text, night mode, 390 px phone width, and a fake-audio microphone turn through the real local Whisper service. Screenshots are written to `test/screens/`.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:ac3aa265b10fbd6263cf481c408e612d3006899bc884e9a6fbb02964baf7b7db -->
+
+43 browser checks cover the typed flow, reload persistence, Night Guide, clinician questions, emergency drill, Telugu controls and captions, large text, night mode, 390 px phone width, and a fake-audio microphone turn through the real local Whisper service. Screenshots are written to `test/screens/`.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 The microphone check uses Chrome’s synthetic audio device and a recorded sample phrase. It verifies the browser capture → local transcription → intent → spoken/captioned answer path; it is **not** a claim that a physical phone microphone was tested.
 
