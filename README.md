@@ -113,7 +113,15 @@ For direct development, install `faster-whisper==1.2.1` in a Python 3.11 environ
 
 <!-- /coderabbit-ai-generated:v1 -->
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:561ce2884b0f9c2196b0b33a6209c430f32913920a7ef9d49d3d5302aa69c178 -->
+
 ## Tests
+
+With both local models ready, run `node qa/medicine-audio.mjs`. It sends six synthetic FLAC clips through the real speech proxy and checks the active prescription, one daily report, and recall after loading saved state. It does not operate a physical microphone. English fixtures use Flite (SLT); Telugu fixtures use [Piper Padmavathi](https://huggingface.co/rhasspy/piper-voices/tree/main/te/te_IN/padmavathi/medium), trained by PravalX on AI4Bharat IndicVoices-R (CC BY 4.0).
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 ```sh
 node --test

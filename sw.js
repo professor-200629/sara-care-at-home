@@ -1,4 +1,4 @@
-const CACHE = 'sara-shell-v3';
+const CACHE = 'sara-shell-v4';
 const SHELL = [
   '/',
   '/index.html',
