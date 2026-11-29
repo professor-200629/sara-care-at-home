@@ -294,3 +294,58 @@ test('Telugu controls and distinguishable contact replies exist', () => {
   assert.match(respond(s, 'కుటుంబ సభ్యులు స్పందించలేదు', 'te-IN', friday10), /అనుకరణ సందేశం/);
   assert.equal(drill.textSent, true);
 });
+
+test('current plan, patient report, duplicate and daily history in both languages', () => {
+  for (const [lang, plan, report, history] of [
+    ['en-IN', 'Sara, what medicine is on my plan today?', 'I took it.', 'Did I already log it?'],
+    ['te-IN', 'నా plan లో మందు ఏమిటి?', 'అది తీసుకున్నాను', 'ఇప్పటికే నమోదు చేశానా?']
+  ]) {
+    const s = initial();
+    for (const rx of s.prescriptions) {
+      s.activePrescriptionId = rx.id;
+      assert.ok(respond(s, plan, lang, friday19).includes(rx.items[0][lang.slice(0, 2)]));
+      respond(s, report, lang, friday19);
+      respond(s, report, lang, friday19);
+      const restored = migrate(JSON.parse(JSON.stringify(s)), friday19);
+      respond(restored, history, lang, friday19);
+      assert.equal(restored.lastIntent, 'dose-query');
+      assert.equal(restored.doses.length, 1);
+      assert.equal(restored.doses[0].at, friday19.getTime());
+      s.doses = [];
+    }
+  }
+});
+
+test('unknown medicine, ambiguous pronoun and questions cannot create a dose report', () => {
+  const s = initial();
+  for (const text of ['I took it', 'I took a blue tablet', 'I took my evening tablet?']) {
+    assert.match(respond(s, text), /Which tablet/);
+    assert.equal(s.doses.length, 0);
+  }
+  respond(s, 'I took my sample BP tablet');
+  assert.equal(s.doses.length, 1);
+});
+
+test('drill uses selected contact and authorized details; wrong or repeated outcomes do not advance it', () => {
+  const s = initial();
+  Object.assign(s.emergency.setup, { familyId: 'priya', share: { name: false, reason: true, location: false } });
+  assert.match(respond(s, 'Sara, help. I’m having trouble breathing.'), /No ambulance has been dispatched.*Live location unavailable/);
+  respond(s, 'family answered');
+  assert.equal(s.emergency.drill.stage, 'neighbor');
+  respond(s, 'neighbor missed');
+  respond(s, 'neighbor missed');
+  assert.equal(s.emergency.drill.active, true);
+  assert.equal(s.emergency.drill.events.filter(e => e.key === 'neighbor-text').length, 1);
+  const reply = respond(s, 'family answered');
+  assert.match(reply, /Hello Priya.*asked for help/);
+  assert.doesNotMatch(reply, /Amma|Rose Lane|address/);
+  assert.equal(s.emergency.drill.events.filter(e => e.key === 'family-text').length, 0);
+});
+
+test('allergy recall reads only saved allergy notes', () => {
+  const s = initial();
+  assert.match(respond(s, 'What allergy is saved?'), /No allergy is recorded/);
+  respond(s, 'Log meal rice');
+  respond(s, 'Remember allergy peanuts');
+  assert.equal(respond(s, 'What allergy is saved?'), 'Saved allergy notes: peanuts');
+});

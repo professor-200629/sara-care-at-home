@@ -359,7 +359,7 @@ function emergencySetupText(state, lang) {
   const parts = [];
   if (share.name) parts.push(s('your name', 'మీ పేరు'));
   if (share.reason) parts.push(s('that you asked for help', 'మీరు సహాయం అడిగారని'));
-  if (share.location) parts.push(s(`your fictional location (${state.emergency.setup.location})`, `మీ కల్పిత చిరునామా (${state.emergency.setup.location})`));
+  if (share.location && state.emergency.setup.location) parts.push(s(`your fictional location (${state.emergency.setup.location})`, `మీ కల్పిత చిరునామా (${state.emergency.setup.location})`));
   const shared = parts.length ? parts.join(', ') : s('no personal details', 'వ్యక్తిగత వివరాలు ఏవీ లేవు');
   return s(
     `In a drill I would contact the simulated dispatcher first, then ${neighbor.name} (${neighbor.relation.en}), then ${family.name} (${family.relation.en}). I would share ${shared}.`,
@@ -369,8 +369,7 @@ function emergencySetupText(state, lang) {
 
 function startDrill(state, now, lang) {
   const s = sayFor(lang);
-  const { neighbor, family } = setupContacts(state.emergency.setup);
-  const share = state.emergency.setup.share;
+  const { neighbor } = setupContacts(state.emergency.setup);
   const drill = {
     id: `drill-${now.getTime()}`,
     active: true,
@@ -387,14 +386,9 @@ function startDrill(state, now, lang) {
   addEvent(drill, 'dispatcher-request', 'request-sent',
     'Simulated dispatcher: request sent. Dispatch is not confirmed yet.',
     'అనుకరణ డిస్పాచర్: అభ్యర్థన పంపబడింది. ఇంకా నిర్ధారణ కాలేదు.');
-  const details = [];
-  if (share.name) details.push(s('your name', 'మీ పేరు'));
-  if (share.reason) details.push(s('that you asked for help', 'మీరు సహాయం అడిగారని'));
-  if (share.location) details.push(s('your fictional location', 'మీ కల్పిత చిరునామా'));
-  const shared = details.length ? ` ${s('I shared', 'నేను పంచుకున్నది')}: ${details.join(', ')}.` : '';
   return s(
-    `Demo drill only. I sent a simulated request to the dispatcher. I have not confirmed an ambulance.${shared} I am calling your neighbor ${neighbor.name}. Say neighbor answered or neighbor missed.`,
-    `ఇది కేవలం డెమో డ్రిల్. అనుకరణ డిస్పాచర్‌కు అభ్యర్థన పంపాను. అంబులెన్స్ నిర్ధారణ కాలేదు.${shared} ఇప్పుడు మీ పొరుగువారు ${neighbor.name}కి కాల్ చేస్తున్నాను. పొరుగువారు స్పందించారు లేదా స్పందించలేదు అని చెప్పండి.`
+    `Demo drill only. No ambulance has been dispatched. Simulated ambulance service request sent. Live location unavailable. Calling your neighbor ${neighbor.name}. Say neighbor answered or neighbor missed.`,
+    `ఇది డ్రిల్ మాత్రమే. అంబులెన్స్ పంపలేదు. అనుకరణ అంబులెన్స్ సేవకు అభ్యర్థన పంపాను. ప్రస్తుత స్థానం అందుబాటులో లేదు. మీ పొరుగువారు ${neighbor.name}కి అనుకరణ కాల్. పొరుగువారు స్పందించారు లేదా స్పందించలేదు అని చెప్పండి.`
   );
 }
 
@@ -402,7 +396,7 @@ function finishDrill(state, lang, outcome, now) {
   const s = sayFor(lang);
   const drill = state.emergency.drill;
   if (!drill) return null;
-  const { neighbor, family } = setupContacts(state.emergency.setup);
+  const { family } = setupContacts(state.emergency.setup);
   drill.active = false;
   drill.stage = 'done';
   drill.endedAt = now.getTime();
@@ -411,16 +405,21 @@ function finishDrill(state, lang, outcome, now) {
     'అనుకరణ డిస్పాచర్ అంబులెన్స్ కేటాయింపును నిర్ధారించింది. ఇది ఇప్పటికీ డ్రిల్ మాత్రమే.');
   drill.dispatcherConfirmed = true;
 
-  if (outcome === 'answered') {
-    return s(
-      `${family.name} answered. I gave a spoken update with your name, reason and fictional location. The simulated dispatcher now confirms an ambulance is assigned. Drill complete. No real call was made.`,
-      `${family.name} స్పందించారు. మీ పేరు, కారణం మరియు కల్పిత చిరునామాతో మౌఖిక సమాచారం ఇచ్చాను. అనుకరణ డిస్పాచర్ ఇప్పుడు అంబులెన్స్ కేటాయించినట్లు నిర్ధారించింది. డ్రిల్ పూర్తయింది. నిజమైన కాల్ చేయలేదు.`
-    );
-  }
-  return s(
-    `${family.name} did not answer. I sent one simulated text with your name, reason and fictional location. The simulated dispatcher now confirms an ambulance is assigned. Drill complete. No real call was made.`,
-    `${family.name} స్పందించలేదు. మీ పేరు, కారణం మరియు కల్పిత చిరునామాతో ఒక అనుకరణ సందేశం పంపాను. అనుకరణ డిస్పాచర్ ఇప్పుడు అంబులెన్స్ కేటాయించినట్లు నిర్ధారించింది. డ్రిల్ పూర్తయింది. నిజమైన కాల్ చేయలేదు.`
-  );
+  const update = contactMessage(state, family.name, lang);
+  return (outcome === 'answered'
+    ? s(`Simulated call answered. Sara says: ${update}`, `అనుకరణ కాల్‌కు స్పందించారు. సారా: ${update}`)
+    : s(`One simulated text: ${update}`, `ఒక అనుకరణ సందేశం: ${update}`))
+    + s(' Drill complete. No ambulance has been dispatched.', ' డ్రిల్ పూర్తయింది. అంబులెన్స్ పంపలేదు.');
+}
+
+function contactMessage(state, name, lang) {
+  const s = sayFor(lang);
+  const { share, location } = state.emergency.setup;
+  const parts = [s(`Hello ${name}, this is Sara in a drill.`, `నమస్కారం ${name}, ఇది సారా డ్రిల్.`)];
+  if (share.name) parts.push(s('Patient: Amma.', 'పేరు: అమ్మ.'));
+  if (share.reason) parts.push(s('The patient asked for help.', 'సహాయం అడిగారు.'));
+  if (share.location && location) parts.push(s(`Saved demo address: ${location}.`, `సేవ్ చేసిన కల్పిత చిరునామా: ${location}.`));
+  return parts.join(' ');
 }
 
 /** End a silent/expired drill. Returns a spoken message or null. */
@@ -444,6 +443,7 @@ export function expire(state, now = new Date()) {
 
 export function respond(state, input, lang = 'en-IN', now = new Date()) {
   const s = sayFor(lang);
+  input = String(input || '').trim().replace(/^(?:sara|సారా)[, ]+/iu, '');
   const t = normalize(input);
   state.lang = lang;
   state.choices = [];
@@ -451,6 +451,8 @@ export function respond(state, input, lang = 'en-IN', now = new Date()) {
   const finish = (reply, intent, topic) => {
     const keepPending = ['reminder-ask-day', 'reminder-ask-time', 'reminder-ambiguous', 'reminder-invalid', 'reminder-past', 'reminder-correct', 'repeat'];
     if (state.pending?.kind === 'reminder' && !keepPending.includes(intent)) state.pending = null;
+    state.doseContextUntil = ['prescription', 'dose-log', 'dose-duplicate', 'dose-query'].includes(intent)
+      ? now.getTime() + PENDING_TIMEOUT_MS : 0;
     state.lastIntent = intent;
     if (topic !== undefined) state.lastTopic = topic;
     state.lastReply = reply;
@@ -520,7 +522,8 @@ export function respond(state, input, lang = 'en-IN', now = new Date()) {
   }
 
   // Emergency: "already called" must never start a second drill.
-  if (/ambulance|అంబులెన్స్|అంబులెన్సు/.test(t)) {
+  const breathingHelp = /help.*trouble breathing|సహాయం.*ఊపిరి/.test(t);
+  if (breathingHelp || /ambulance|అంబులెన్స్|అంబులెన్సు/.test(t)) {
     if (/already|ఇప్పటికే/.test(t)) {
       if (drillActive) {
         drill.active = false;
@@ -536,7 +539,7 @@ export function respond(state, input, lang = 'en-IN', now = new Date()) {
       return finish(s(`The drill is already running. ${drill.stage === 'neighbor' ? 'Say neighbor answered or neighbor missed.' : 'Say family answered or family missed.'}`,
         `డ్రిల్ ఇప్పటికే నడుస్తోంది. ${drill.stage === 'neighbor' ? 'పొరుగువారు స్పందించారు లేదా స్పందించలేదు అని చెప్పండి.' : 'కుటుంబ సభ్యులు స్పందించారు లేదా స్పందించలేదు అని చెప్పండి.'}`), 'emergency-duplicate');
     }
-    if (/call|send|need|పిల|కావాలి|కాల్/.test(t) || /chest|ఛాతీ|గుండె/.test(t)) {
+    if (breathingHelp || /call|send|need|పిల|కావాలి|కాల్/.test(t) || /chest|ఛాతీ|గుండె/.test(t)) {
       return finish(startDrill(state, now, lang), 'emergency-start', 'emergency');
     }
     return finish(s('For the demo say “call an ambulance”. No real call will be made.', 'డెమో కోసం “అంబులెన్స్ పిలువు” అని చెప్పండి. నిజమైన కాల్ చేయబడదు.'), 'emergency-help');
@@ -547,8 +550,9 @@ export function respond(state, input, lang = 'en-IN', now = new Date()) {
   }
 
   if (drillActive) {
-    const missed = /missed|no answer|did not answer|స్పందించలేదు/.test(t);
-    const answered = /answered|agreed|స్పందించారు/.test(t);
+    const words = drill.stage === 'neighbor' ? ['neighbor', 'neighbour', 'పొరుగువారు'] : ['family', 'కుటుంబ సభ్యులు'];
+    const missed = words.some(w => ['missed', 'did not answer', 'స్పందించలేదు'].some(v => t === w + ' ' + v));
+    const answered = words.some(w => ['answered', 'స్పందించారు'].some(v => t === w + ' ' + v));
     if (!missed && !answered) {
       return finish(s(`I am waiting for the drill. Say ${drill.stage === 'neighbor' ? 'neighbor answered or neighbor missed' : 'family answered or family missed'}, or say cancel.`,
         `డ్రిల్ కోసం వేచి ఉన్నాను. ${drill.stage === 'neighbor' ? 'పొరుగువారు స్పందించారు లేదా స్పందించలేదు' : 'కుటుంబ సభ్యులు స్పందించారు లేదా స్పందించలేదు'} అని చెప్పండి, లేదా రద్దు అని చెప్పండి.`), 'emergency-wait');
@@ -562,14 +566,15 @@ export function respond(state, input, lang = 'en-IN', now = new Date()) {
         addEvent(drill, 'neighbor-call', 'missed',
           `Neighbor ${neighbor.name} missed the call. Family call still attempted.`,
           `పొరుగువారు ${neighbor.name} స్పందించలేదు. కుటుంబ సభ్యులకు కాల్ ఇంకా చేయబడుతుంది.`);
-        return finish(s(`${neighbor.name} did not answer. I am still calling your ${family.relation.en} ${family.name}. Say family answered or family missed.`,
-          `${neighbor.name} స్పందించలేదు. నేను ఇప్పటికీ మీ ${family.relation.te} ${family.name}కి కాల్ చేస్తున్నాను. కుటుంబ సభ్యులు స్పందించారు లేదా స్పందించలేదు అని చెప్పండి.`), 'emergency-neighbor-missed');
+        addEvent(drill, 'neighbor-text', 'text-sent', `One simulated text to ${neighbor.name}.`, `${neighbor.name}కి ఒక అనుకరణ సందేశం.`);
+        return finish(s(`One simulated text: ${contactMessage(state, neighbor.name, lang)} ${neighbor.name} did not answer. I am still calling your ${family.relation.en} ${family.name}. Say family answered or family missed.`,
+          `ఒక అనుకరణ సందేశం: ${contactMessage(state, neighbor.name, lang)} ${neighbor.name} స్పందించలేదు. నేను ఇప్పటికీ మీ ${family.relation.te} ${family.name}కి కాల్ చేస్తున్నాను. కుటుంబ సభ్యులు స్పందించారు లేదా స్పందించలేదు అని చెప్పండి.`), 'emergency-neighbor-missed');
       }
-      addEvent(drill, 'neighbor-call', 'agreed',
-        `Neighbor ${neighbor.name} answered and agreed to go to the patient.`,
-        `పొరుగువారు ${neighbor.name} స్పందించారు మరియు రోగి వద్దకు వెళ్లడానికి అంగీకరించారు.`);
-      return finish(s(`${neighbor.name} answered and agreed to go to you. Now calling your ${family.relation.en} ${family.name}. Say family answered or family missed.`,
-        `${neighbor.name} స్పందించారు మరియు మీ వద్దకు వెళ్లడానికి అంగీకరించారు. ఇప్పుడు మీ ${family.relation.te} ${family.name}కి కాల్ చేస్తున్నాను. కుటుంబ సభ్యులు స్పందించారు లేదా స్పందించలేదు అని చెప్పండి.`), 'emergency-neighbor-answered');
+      addEvent(drill, 'neighbor-call', 'answered',
+        `Neighbor ${neighbor.name} answered the simulated call.`,
+        `పొరుగువారు ${neighbor.name} అనుకరణ కాల్‌కు స్పందించారు.`);
+      return finish(s(`Simulated call answered. Sara says: ${contactMessage(state, neighbor.name, lang)} Now calling your ${family.relation.en} ${family.name}. Say family answered or family missed.`,
+        `అనుకరణ కాల్‌కు స్పందించారు. సారా: ${contactMessage(state, neighbor.name, lang)} ఇప్పుడు మీ ${family.relation.te} ${family.name}కి కాల్ చేస్తున్నాను. కుటుంబ సభ్యులు స్పందించారు లేదా స్పందించలేదు అని చెప్పండి.`), 'emergency-neighbor-answered');
     }
     if (drill.stage === 'family') {
       drill.familyOutcome = missed ? 'missed' : 'answered';
@@ -609,6 +614,10 @@ export function respond(state, input, lang = 'en-IN', now = new Date()) {
   }
 
   // Notes: read, clear by kind, then save by kind.
+  if (/^(what|which|recall|read|show|my|list).*allerg|^నా అలర్జీ/.test(t)) {
+    const allergies = state.notes.filter(n => n.kind === 'allergy').map(n => n.text);
+    return finish(allergies.length ? s('Saved allergy notes: ', 'నమోదైన అలర్జీలు: ') + allergies.join('. ') : s('No allergy is recorded.', 'అలర్జీ నమోదు లేదు.'), 'allergy-query', 'note');
+  }
   if (/what do you remember|what.*saved|review.*(notes|memory)|నా నోట్స్|గుర్తుంది/.test(t) && !/question/.test(t)) {
     const noteCount = state.notes.length;
     const qCount = state.questions.length;
@@ -648,7 +657,7 @@ export function respond(state, input, lang = 'en-IN', now = new Date()) {
   }
   const noteSave = t.match(/^(?:log|save|note|remember|set|add)\s+(?:a\s+)?(meal|food|goal|allergy|note)?\b[:,\s-]*(.*)$/);
   const teNote = t.match(/^(భోజనం|లక్ష్యం|అలర్జీ|నోట్)\s*(?:నమోదు|గుర్తు)?[:,\s-]*(.*)$/);
-  if (noteSave || teNote) {
+  if ((noteSave || teNote) && !/^log my dose/.test(t)) {
     const kind = noteSave?.[1] === 'meal' || noteSave?.[1] === 'food' || teNote?.[1] === 'భోజనం' ? 'meal'
       : noteSave?.[1] === 'goal' || teNote?.[1] === 'లక్ష్యం' ? 'goal'
         : noteSave?.[1] === 'allergy' || teNote?.[1] === 'అలర్జీ' ? 'allergy' : 'other';
@@ -665,6 +674,9 @@ export function respond(state, input, lang = 'en-IN', now = new Date()) {
     return finish(s(`Your notes: ${state.notes.map(n => n.text).join('. ')}`, `మీ నోట్స్: ${state.notes.map(n => n.text).join('. ')}`), 'notes-list', 'note');
   }
 
+  if (/change (?:my |the )?(?:dose|dosage)|double.*dose|increase.*dose|diagnos|should i take|మోతాదు మార్చ/.test(t)) {
+    return finish(s('Please ask your clinician about diagnosis or treatment changes.', 'నిర్ధారణ లేదా చికిత్స మార్పుల గురించి మీ డాక్టర్‌ను అడగండి.'), 'clinician');
+  }
   // Night Guide dose log. Queries must be handled before logging phrases.
   if (/^(correct|change|fix|adjust)\b.*\b(dose|tablet|medicine|log)\b|మందు.*సరిచేయి/.test(t)) {
     const parts = parseTime(t);
@@ -678,10 +690,10 @@ export function respond(state, input, lang = 'en-IN', now = new Date()) {
     dose.corrected = true;
     return finish(s(`Dose report corrected to ${doseTime(dose.at, lang)}. This is your report, not a medicine instruction.`, `మందు నమోదు ${doseTime(dose.at, lang)}కి సరిచేయబడింది. ఇది మీ మాట, మందు సూచన కాదు.`), 'dose-correct', 'medicine');
   }
-  if (/^(did|have|when|what|was|is)\b.*\b(log|logged|take|taken|record|recorded|tablet|medicine|dose)\b|^my (evening )?(tablet|medicine|dose)$|^dose log$|మందు నమోదు|డోస్/.test(t)) {
+  if (/^(?:ఇప్పటికే నమోదు చేశానా|నేను ఇప్పటికే నమోదు చేశానా|నా సాయంత్రం మాత్ర నమోదు చేశానా)$/.test(t) || /^(did|have|when|what|was|is)\b.*\b(log|logged|take|taken|record|recorded)\b|^my (evening )?(tablet|medicine|dose)$|^dose log$|మందు నమోదు|డోస్/.test(t)) {
     const dose = todayDose(state, now);
     if (!dose) return finish(s('I have no entry for tonight. I cannot tell whether you took it, and I will not suggest another dose.', 'ఈ రాత్రికి నా దగ్గర నమోదు లేదు. మీరు తీసుకున్నారో లేదో నాకు తెలియదు. మరో మందు తీసుకోమని నేను సూచించను.'), 'dose-query', 'medicine');
-    return finish(s(`You reported your evening tablet at ${doseTime(dose.at, lang)}. That is your report, not a confirmation that you took it.`, `మీరు సాయంత్రం మందు ${doseTime(dose.at, lang)}కి తీసుకున్నట్లు నమోదు చేశారు. ఇది మీ మాట, తీసుకున్నారని నిర్ధారణ కాదు.`), 'dose-query', 'medicine');
+    return finish(s(`You reported your tablet at ${doseTime(dose.at, lang)}. That is your report, not a confirmation that you took it.`, `మీరు మందు ${doseTime(dose.at, lang)}కి తీసుకున్నట్లు నమోదు చేశారు. ఇది మీ మాట, తీసుకున్నారని నిర్ధారణ కాదు.`), 'dose-query', 'medicine');
   }
   if (/undo|remove|delete|clear|తొలగించు/.test(t) && /(dose|tablet|medicine|log|మందు|మాత్ర)/.test(t)) {
     const dose = todayDose(state, now);
@@ -689,10 +701,17 @@ export function respond(state, input, lang = 'en-IN', now = new Date()) {
     state.doses = state.doses.filter(d => d.id !== dose.id);
     return finish(s('Dose entry cleared. I have no entry for tonight.', 'మందు నమోదు తొలగించబడింది. ఈ రాత్రికి నా దగ్గర నమోదు లేదు.'), 'dose-undo', 'medicine');
   }
-  if (/^(?:sara[, ]+)?(?:i took|i've taken|took my|log my dose|mark.*(taken|dose)|record.*(dose|tablet)|మందు తీసుకున్నాను)[^?]*$/.test(t) && !/^(did|have|when|what)/.test(t)) {
+  const doseContext = now.getTime() <= (state.doseContextUntil || 0);
+  const eveningReport = t === 'i took my evening tablet' && activePrescription(state).id === PRESCRIPTIONS[0].id;
+  const explicitReport = eveningReport || /^(?:i took my sample bp tablet|i took the sample bp tablet|(?:నేను )?మందు తీసుకున్నాను|నమూనా బీపీ మాత్ర తీసుకున్నాను)$/.test(t);
+  const shortReport = /^(?:i took it|తీసుకున్నాను|అది తీసుకున్నాను)$/.test(t);
+  if (explicitReport || shortReport || /^(?:i took|i've taken|took my|log my dose|mark.*taken|record.*tablet)|తీసుకున్నాను/.test(t)) {
+    if (String(input).trim().endsWith('?') || !(explicitReport || (shortReport && doseContext))) {
+      return finish(s('Which tablet did you take? If it was the sample BP tablet, say “I took my sample BP tablet”. Nothing saved.', 'ఏ మాత్ర తీసుకున్నారు? నమూనా బీపీ మాత్ర అయితే “నమూనా బీపీ మాత్ర తీసుకున్నాను” అని చెప్పండి. నమోదు చేయలేదు.'), 'dose-clarify');
+    }
     const existing = todayDose(state, now);
-    if (existing) return finish(s(`You already reported your evening tablet at ${doseTime(existing.at, lang)}. Say “correct dose to 8 PM” or “undo dose”.`, `మీరు ఇప్పటికే సాయంత్రం ${doseTime(existing.at, lang)}కి మందు తీసుకున్నట్లు నమోదు చేశారు. “మందు సమయం 8 PM గా సరిచేయి” లేదా “మందు నమోదు తొలగించు” అని చెప్పండి.`), 'dose-duplicate', 'medicine');
-    state.doses.push({ id: `dose-${now.getTime()}`, at: now.getTime(), label: 'evening tablet' });
+    if (existing) return finish(s(`You already reported your tablet at ${doseTime(existing.at, lang)}. Say “correct dose to 8 PM” or “undo dose”.`, `మీరు ఇప్పటికే ${doseTime(existing.at, lang)}కి మందు తీసుకున్నట్లు నమోదు చేశారు. “మందు సమయం 8 PM గా సరిచేయి” లేదా “మందు నమోదు తొలగించు” అని చెప్పండి.`), 'dose-duplicate', 'medicine');
+    state.doses.push({ id: `dose-${now.getTime()}`, at: now.getTime(), label: 'sample BP tablet' });
     return finish(s(`Saved your report for ${doseTime(now.getTime(), lang)}. This is what you told me, not a medicine instruction.`, `మీరు ${doseTime(now.getTime(), lang)}కి మందు తీసుకున్నట్లు నమోదు చేశాను. ఇది మీ మాట, మందు సూచన కాదు.`), 'dose-log', 'medicine');
   }
 
@@ -757,7 +776,7 @@ export function respond(state, input, lang = 'en-IN', now = new Date()) {
     return finish(s(`Reminder saved for ${when} to ${text.en.toLowerCase()}. Your clinic visit is ${visit}.`, `${when}కి ${text.te} అని గుర్తు చేస్తాను. మీ క్లినిక్ అపాయింట్మెంట్ ${visit}.`), 'reminder-save', 'diary');
   }
 
-  if (/original|source|read.*(line|plan)|అసలు|మూలం|ప్రణాళిక/.test(t)) {
+  if (/original|source|read.*(line|plan)|అసలు|మూలం/.test(t)) {
     return finish(topicLine(state.lastTopic, lang, state), 'original', state.lastTopic || 'visit');
   }
 
@@ -845,10 +864,7 @@ export function migrate(raw, now = new Date()) {
         at: cleanTime(q?.at) || 0
       })).filter(q => q.text);
     }
-    if (raw.prescriptions && Array.isArray(raw.prescriptions) && raw.prescriptions.length) {
-      state.prescriptions = raw.prescriptions.filter(p => p && typeof p.id === 'string').slice(0, 10);
-      if (!state.prescriptions.length) state.prescriptions = PRESCRIPTIONS.map(p => ({ ...p }));
-    }
+    // The demo prescriptions are fixed; restore only the selected version.
     if (state.prescriptions.some(p => p.id === raw.activePrescriptionId)) state.activePrescriptionId = raw.activePrescriptionId;
     if (raw.emergency?.setup) {
       const setup = raw.emergency.setup;
@@ -859,7 +875,7 @@ export function migrate(raw, now = new Date()) {
         reason: Boolean(setup.share?.reason),
         location: Boolean(setup.share?.location)
       };
-      if (typeof setup.location === 'string') state.emergency.setup.location = cleanText(setup.location, 120) || DEFAULT_SETUP.location;
+      if (typeof setup.location === 'string') state.emergency.setup.location = cleanText(setup.location, 120);
     }
     state.lastTopic = typeof raw.lastTopic === 'string' ? raw.lastTopic : null;
     state.lastIntent = typeof raw.lastIntent === 'string' ? raw.lastIntent : null;

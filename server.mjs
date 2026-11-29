@@ -1,3 +1,4 @@
+import { execFile } from 'node:child_process';
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -57,6 +58,7 @@ export function createServer(options = {}) {
   const speechToken = options.speechToken || process.env.SARA_SPEECH_TOKEN || '';
   const rateLimit = Number.isFinite(options.rateLimit) ? options.rateLimit : 60;
   const rateWindowMs = 60000;
+  let synthesizing = false;
   const buckets = new Map();
 
   function limited(req) {
@@ -73,6 +75,7 @@ export function createServer(options = {}) {
 
   async function proxySpeech(req, res, url) {
     const read = url.pathname === '/api/speech';
+    const playback = url.pathname === '/api/playback';
     if (req.method !== (read ? 'GET' : 'POST')) {
       return sendJson(res, 405, { error: 'Invalid request.' });
     }
@@ -98,7 +101,7 @@ export function createServer(options = {}) {
     if (!read) {
       for await (const part of req) {
         size += part.length;
-        if (size > MAX_AUDIO_BYTES) {
+        if (size > (playback ? 8192 : MAX_AUDIO_BYTES)) {
           res.once('finish', () => req.destroy());
           return sendJson(res, 413, { error: 'Use a shorter phrase.' });
         }
@@ -107,8 +110,22 @@ export function createServer(options = {}) {
       if (!size) return sendJson(res, 400, { error: 'No audio received.' });
     }
 
+    if (playback) {
+      if (synthesizing) return sendJson(res, 429, { error: 'Playback busy.' });
+      synthesizing = true;
+      const child = execFile('espeak-ng', ['--stdout', '--stdin', '-v', url.searchParams.get('lang') === 'te' ? 'te' : 'en', '-s', '155'],
+        { encoding: 'buffer', timeout: 8000, maxBuffer: 12 * 1024 * 1024 }, (error, wav) => {
+          synthesizing = false;
+          if (error) return sendJson(res, 503, { error: 'Local playback unavailable.' });
+          res.writeHead(200, { ...SECURITY_HEADERS, 'Cache-Control': 'no-store', 'Content-Type': 'audio/wav' }).end(wav);
+        });
+      child.stdin.on('error', () => {}); // Missing optional binary closes stdin.
+      child.stdin.end(Buffer.concat(chunks));
+      return;
+    }
+
     const target = speechUrl + (read
-      ? '/status'
+      ? (url.searchParams.get('lang') === 'te' ? '/status?lang=te' : '/status')
       : '/transcribe?lang=' + (url.searchParams.get('lang') === 'te' ? 'te' : 'en'));
     const headers = {};
     if (speechToken) headers['X-Sara-Token'] = speechToken;
@@ -136,7 +153,7 @@ export function createServer(options = {}) {
       if (req.method !== 'GET') return sendJson(res, 405, { error: 'Invalid request.' });
       return sendJson(res, 200, { ok: true, app: 'sara', version: 2 });
     }
-    if (url.pathname === '/api/speech' || url.pathname === '/api/transcribe') {
+    if (url.pathname === '/api/speech' || url.pathname === '/api/transcribe' || url.pathname === '/api/playback') {
       return proxySpeech(req, res, url);
     }
 

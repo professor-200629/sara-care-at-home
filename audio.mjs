@@ -131,7 +131,7 @@ export async function transcribe(blob, lang, signal) {
       result?.error || 'The voice service is unavailable. Please try again or type.');
   }
   const text = typeof result?.text === 'string' ? result.text.trim() : '';
-  if (!text) throw new AudioError('empty', 'I did not catch that. Please say it again.');
+  if (!/[\p{L}\p{N}]/u.test(text)) throw new AudioError('empty', 'I did not catch that. Please say it again.');
   if (text.length > 400) throw new AudioError('long', 'That was too long. Please use a short phrase.');
   return text;
 }

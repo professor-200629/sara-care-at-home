@@ -80,7 +80,7 @@
   </div>
   <div class="cols" style="margin-top:16px">
     <div><h3>Questions stay questions</h3><p>“Save question: should I bring my tablet?” is stored for the clinician — not as a note or a dose.</p></div>
-    <div><h3>Help stays a drill</h3><p>Dispatcher → neighbor → family. Missed neighbor still falls through. Missed family gets one simulated text.</p></div>
+    <div><h3>Help stays a drill</h3><p>Dispatcher → neighbor → family. Each missed contact gets one simulated text. No ambulance is dispatched.</p></div>
     <div><h3>No diagnosis</h3><p>Lab terms get a plain-language explanation and the original line. Treatment decisions go to the clinician.</p></div>
   </div>
   <footer><span>Sara · Prototype scope</span><span>03 / 06</span></footer>
@@ -96,16 +96,16 @@
         <li>Reminder and Friday visit both survive reload.</li>
         <li>Night Guide empty state, log, duplicate, correct, undo and midnight rollover.</li>
         <li>Clinician question survives “clear my meal notes.”</li>
-        <li>All four neighbor/family outcomes; one simulated text only when family misses.</li>
+        <li>All four neighbor/family outcomes; one simulated text per missed contact.</li>
         <li>Local faster-whisper returned “When is my appointment?” from a synthetic clip.</li>
         <li>Large text, night mode, 390 px layout, no horizontal overflow.</li>
       </ul>
     </div>
     <div>
-      <p class="evidence">25</p>
+      <p class="evidence">30</p>
       <p class="caption">domain + server tests passing</p>
-      <p class="evidence" style="margin-top:14px">43</p>
-      <p class="caption">headless-Chrome checks passing</p>
+      <p class="evidence" style="margin-top:14px">2</p>
+      <p class="caption">demo languages: Telugu and English</p>
       <div class="warn" style="margin-top:16px">The microphone test uses Chrome’s fake audio device and a synthetic clip. It is not a physical-phone test. No Android device was attached. Reminder alerts only fire while the page is open.</div>
     </div>
   </div>
@@ -117,7 +117,7 @@
   <h2>Zero-key architecture, honest limits.</h2>
   <div class="cols">
     <div><h3>Hearing</h3><p>Local faster-whisper runs on CPU in a private container. If it is unavailable, the UI can use browser recognition only after consent — and says that audio may leave the device.</p></div>
-    <div><h3>Speaking</h3><p>Device speech synthesis reads replies. Telugu voice availability varies; a Telugu caption is always shown. Typed input uses the same intent engine.</p></div>
+    <div><h3>Speaking</h3><p>Device speech or free local eSpeak NG reads replies. Captions remain on screen. Typed input uses the same intent engine.</p></div>
     <div><h3>Remembering</h3><p>Node serves the app and proxies clips. Browser local storage holds demo state. No database, account, secret or paid model key.</p></div>
   </div>
   <p class="muted" style="margin-top:16px">Risks: first-run model download, noisy rooms, mixed-language phrases, browser speech services, and reminders that stop when the tab closes. The prototype bounds each risk instead of hiding it.</p>
@@ -130,7 +130,7 @@
   <div class="cols">
     <div><h3>Recruit</h3><p>One outpatient clinic, 20 Telugu-speaking adults managing a follow-up plan, and up to 20 trusted contacts. Use fictional plans in early usability sessions.</p></div>
     <div><h3>Measure</h3><p>Target: 16 of 20 find Friday’s visit and move the reminder without coaching. Record completion, errors, time and where help is needed.</p></div>
-    <div><h3>Expand</h3><p>Only after native-speaker review: caregiver mode, second language, physical-phone and noise testing. A live dispatch partner is required before any real emergency claim.</p></div>
+    <div><h3>Expand</h3><p>Only after native-speaker review: caregiver mode, more Indian languages, physical-phone and noise testing. A live dispatch partner is required before any real emergency claim.</p></div>
   </div>
   <div class="quote" style="font-size:21px;margin-top:18px">Illustrative reach: 10 partner clinics × 100 eligible patients per quarter = 1,000 invitations. At 25% activation, 250 first-time users.</div>
   <p class="muted">Planning assumptions only. No clinic partnership, demand figure or adoption result is claimed.</p>

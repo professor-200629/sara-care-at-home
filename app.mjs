@@ -53,7 +53,7 @@ const I18N = {
     offlineBody: 'The app shell and saved plan work offline after the first visit. The local voice model needs a one-time download. Reminder alerts only fire while Sara is open. Browser speech recognition may use the internet and the browser maker’s service.',
     footer: 'Fictional patient · Prototype · Not a medical device', reset: 'Reset demo',
     consentTitle: 'Choose how Sara listens',
-    consentBody: 'The local voice engine keeps audio on this device. Browser speech recognition may send audio to your browser maker’s online service. You can also type instead.',
+    consentBody: 'The local voice engine processes audio on the computer running Sara. Browser speech recognition may send audio to your browser maker’s online service. You can also type instead.',
     consentLocal: 'Wait for local voice', consentBrowser: 'Use browser voice', consentType: 'Type instead',
     consentFine: 'You can change this choice by resetting the demo or clearing site data.',
     startConversation: 'Start conversation', endConversation: 'End conversation',
@@ -61,12 +61,12 @@ const I18N = {
     localReady: 'Local voice ready', localLoading: 'Loading local voice model…',
     localUnavailable: 'Local voice unavailable', browserVoice: 'Browser voice',
     checkingVoice: 'Checking the local voice model…',
-    micDenied: 'Microphone permission was denied. Allow it in browser settings, or type below.',
+    micDenied: 'Microphone permission was denied. Allow it in browser settings.',
     insecure: 'Microphone access needs HTTPS or localhost. You can type below.',
     noMicSupport: 'This browser has no microphone recognition. You can type below.',
-    noSpeech: 'I did not catch that. Please try again, or type below.',
+    noSpeech: 'I did not catch that. Start the conversation again.',
     retry: 'I missed that. One short retry…',
-    serviceError: 'The voice service is unavailable. Please type below or try again.',
+    serviceError: 'The voice service is unavailable. Please type below.',
     ttsError: 'Speech playback is unavailable. Read the caption.',
     noTeluguVoice: 'No Telugu voice is installed on this device. The Telugu answer is shown as text.',
     ended: 'Conversation ended. Start again when ready.',
@@ -131,7 +131,7 @@ const I18N = {
     offlineBody: 'మొదటి సందర్శన తర్వాత యాప్ షెల్, సేవ్ చేసిన ప్రణాళిక ఆఫ్‌లైన్‌లో పనిచేస్తాయి. లోకల్ వాయిస్ మోడల్‌కు ఒకసారి డౌన్‌లోడ్ కావాలి. సారా తెరిచి ఉన్నప్పుడే గుర్తులు మోగుతాయి. బ్రౌజర్ స్పీచ్ ఇంటర్నెట్, బ్రౌజర్ కంపెనీ సేవను ఉపయోగించవచ్చు.',
     footer: 'కల్పిత రోగి · ప్రోటోటైప్ · వైద్య పరికరం కాదు', reset: 'డెమో రీసెట్',
     consentTitle: 'సారా ఎలా వినాలో ఎంచుకోండి',
-    consentBody: 'లోకల్ వాయిస్ ఆడియోను ఈ పరికరంలోనే ఉంచుతుంది. బ్రౌజర్ స్పీచ్ మీ ఆడియోను బ్రౌజర్ కంపెనీ ఆన్‌లైన్ సేవకు పంపవచ్చు. టైప్ కూడా చేయవచ్చు.',
+    consentBody: 'సారా నడుస్తున్న కంప్యూటర్‌లో లోకల్ వాయిస్ ఆడియోను ప్రాసెస్ చేస్తుంది. బ్రౌజర్ స్పీచ్ మీ ఆడియోను బ్రౌజర్ కంపెనీ ఆన్‌లైన్ సేవకు పంపవచ్చు. టైప్ కూడా చేయవచ్చు.',
     consentLocal: 'లోకల్ వాయిస్ కోసం వేచి ఉండు', consentBrowser: 'బ్రౌజర్ వాయిస్ ఉపయోగించు', consentType: 'టైప్ చేస్తాను',
     consentFine: 'డెమో రీసెట్ లేదా సైట్ డేటా తొలగించి ఈ ఎంపికను మార్చవచ్చు.',
     startConversation: 'సంభాషణ ప్రారంభించు', endConversation: 'సంభాషణ ముగించు',
@@ -139,12 +139,12 @@ const I18N = {
     localReady: 'లోకల్ వాయిస్ సిద్ధం', localLoading: 'లోకల్ వాయిస్ మోడల్ లోడ్ అవుతోంది…',
     localUnavailable: 'లోకల్ వాయిస్ అందుబాటులో లేదు', browserVoice: 'బ్రౌజర్ వాయిస్',
     checkingVoice: 'లోకల్ వాయిస్ మోడల్ తనిఖీ…',
-    micDenied: 'మైక్రోఫోన్ అనుమతి నిరాకరించబడింది. బ్రౌజర్ సెట్టింగ్స్‌లో అనుమతించండి లేదా టైప్ చేయండి.',
+    micDenied: 'మైక్రోఫోన్ అనుమతి నిరాకరించబడింది. బ్రౌజర్ సెట్టింగ్స్‌లో అనుమతించండి.',
     insecure: 'మైక్రోఫోన్‌కు HTTPS లేదా localhost కావాలి. కింద టైప్ చేయవచ్చు.',
     noMicSupport: 'ఈ బ్రౌజర్‌లో మైక్రోఫోన్ గుర్తింపు లేదు. కింద టైప్ చేయవచ్చు.',
-    noSpeech: 'మాట వినిపించలేదు. మళ్లీ ప్రయత్నించండి లేదా టైప్ చేయండి.',
+    noSpeech: 'మాట వినిపించలేదు. సంభాషణ మళ్లీ ప్రారంభించండి.',
     retry: 'వినిపించలేదు. ఒకసారి మళ్లీ ప్రయత్నిస్తున్నాను…',
-    serviceError: 'వాయిస్ సేవ అందుబాటులో లేదు. కింద టైప్ చేయండి లేదా మళ్లీ ప్రయత్నించండి.',
+    serviceError: 'వాయిస్ సేవ అందుబాటులో లేదు. కింద టైప్ చేయండి.',
     ttsError: 'వాయిస్ ప్లేబ్యాక్ అందుబాటులో లేదు. క్యాప్షన్ చదవండి.',
     noTeluguVoice: 'ఈ పరికరంలో తెలుగు వాయిస్ లేదు. తెలుగు సమాధానం టెక్స్ట్‌గా చూపుతున్నాను.',
     ended: 'సంభాషణ ముగిసింది. సిద్ధమైనప్పుడు మళ్లీ ప్రారంభించండి.',
@@ -182,6 +182,13 @@ let state = loadState();
 let lang = localStorage.getItem('sara-lang') === 'te-IN' ? 'te-IN' : 'en-IN';
 let session = false;
 let speaking = false;
+let player = null;
+function clearPlayer() {
+  if (!player) return;
+  player.pause();
+  URL.revokeObjectURL(player.src);
+  player = null;
+}
 let listening = false;
 let localVoice = false;
 let recognizer = null;
@@ -329,8 +336,8 @@ function draw() {
   const now = new Date();
   $('visit').textContent = formatWhen(visitDate(now).getTime(), lang);
   $('planline').textContent = lang.startsWith('te')
-    ? '“శుక్రవారం ఉదయం 9 గంటలకు క్లినిక్ ఫాలో-అప్. మీ బీపీ డైరీ తీసుకురండి. ప్రస్తుత ప్రిస్క్రిప్షన్ సాయంత్రం తీసుకోండి.”'
-    : '“Follow-up Friday at 9 AM. Bring your blood pressure diary. Follow the current prescription for your evening medicine.”';
+    ? '“శుక్రవారం ఉదయం 9 గంటలకు క్లినిక్ ఫాలో-అప్. మీ బీపీ డైరీ తీసుకురండి. ప్రస్తుత ప్రిస్క్రిప్షన్ కింద చూడండి.”'
+    : '“Follow-up Friday at 9 AM. Bring your blood pressure diary. See your current prescription below.”';
 
   const reminders = [...state.reminders].sort((a, b) => a.when - b.when);
   const reminder = reminders.find(r => !r.done) || reminders.at(-1);
@@ -395,10 +402,6 @@ function loadVoices() {
   voices = synth ? synth.getVoices() : [];
 }
 
-function teluguVoice() {
-  return voices.some(v => v.lang.replace('_', '-').toLowerCase().startsWith('te'));
-}
-
 function stopRecognition() {
   if (recording) {
     recording.abort();
@@ -416,6 +419,7 @@ function stopRecognition() {
 }
 
 function stop(message) {
+  clearPlayer();
   generation++;
   session = false;
   speaking = false;
@@ -428,6 +432,8 @@ function stop(message) {
 
 function speak(text) {
   if (!text) return;
+  clearPlayer();
+  synth?.cancel();
   stopRecognition();
   const token = ++generation;
   speaking = true;
@@ -438,23 +444,35 @@ function speak(text) {
     speaking = false;
     setStatus('ready');
     if (session) setTimeout(() => {
-      if (token === generation && session) listen();
+      if (token === generation && session && !$('consent').open) listen();
     }, 750);
   };
-  if (!synth) { done(); return; }
+  const localPlayback = async () => {
+    if (token !== generation) return;
+    try {
+      const res = await fetch('/api/playback?lang=' + lang.slice(0, 2), { method: 'POST', body: text });
+      if (!res.ok) throw new Error('playback');
+      const blob = await res.blob();
+      if (token !== generation) return;
+      player = new Audio(URL.createObjectURL(blob));
+      player.onended = () => { if (token === generation) { clearPlayer(); done(); } };
+      player.onerror = () => { if (token === generation) { clearPlayer(); $('notice').textContent = t('ttsError'); done(); } };
+      await player.play();
+    } catch {
+      if (token !== generation) return;
+      clearPlayer();
+      $('notice').textContent = t('ttsError');
+      done();
+    }
+  };
+  const voice = voices.find(v => v.lang.replace('_', '-').toLowerCase().startsWith(lang.slice(0, 2)));
+  if (!synth || !voice) { localPlayback(); return; }
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = lang;
   utterance.rate = 0.94;
-  const voice = voices.find(v => v.lang.replace('_', '-').toLowerCase().startsWith(lang.slice(0, 2)));
-  if (voice) utterance.voice = voice;
-  else if (lang.startsWith('te')) {
-    $('notice').textContent = t('noTeluguVoice');
-    done();
-    return;
-  }
+  utterance.voice = voice;
   utterance.onend = done;
-  utterance.onerror = () => { $('notice').textContent = t('ttsError'); done(); };
-  synth.cancel();
+  utterance.onerror = localPlayback;
   synth.speak(utterance);
 }
 
@@ -463,7 +481,11 @@ function submit(raw, source = 'typed') {
   if (!text) return;
   $('heard').textContent = `${t(source === 'voice' ? 'heardVoice' : source === 'button' ? 'heardButton' : 'heardTyped')}: “${text}”`;
   if (/^(stop|ఆపు)$/i.test(text)) { stop(t('ended')); return; }
-  const reply = respond(state, text, lang, new Date());
+  let reply = respond(state, text, lang, new Date());
+  if (source === 'voice' && state.lastIntent === 'fallback') {
+    reply = lang.startsWith('te') ? 'మాట అర్థం కాలేదు. చిన్న వాక్యంతో మళ్లీ చెప్పండి.' : 'I did not understand. Please say it again in a short sentence.';
+    state.lastReply = reply;
+  }
   retries = 0;
   persist();
   draw();
@@ -472,7 +494,7 @@ function submit(raw, source = 'typed') {
 
 async function speechStatus() {
   try {
-    const response = await fetch('/api/speech', { cache: 'no-store' });
+    const response = await fetch('/api/speech?lang=' + lang.slice(0, 2), { cache: 'no-store' });
     if (!response.ok) return { status: 'unavailable' };
     return await response.json();
   } catch { return { status: 'unavailable' }; }
@@ -516,18 +538,16 @@ async function chooseEngine() {
     $('notice').textContent = t('noMicSupport');
     return false;
   }
-  if (!microphoneSupported()) {
-    // Browser recognition does not need MediaRecorder.
-  }
   const consent = localStorage.getItem('sara-stt-consent');
   if (consent === 'browser') return true;
-  if (consent === 'type') { $('notice').textContent = t('noMicSupport'); return false; }
+  if (consent === 'type') { $('notice').textContent = t('serviceError'); return false; }
   showConsent();
   return false;
 }
 
 async function startConversation() {
   if (session) { stop(t('ended')); return; }
+  stop();
   if (!window.isSecureContext) { $('notice').textContent = t('insecure'); return; }
   generation++;
   const token = generation;
@@ -538,7 +558,14 @@ async function startConversation() {
   const ready = await chooseEngine();
   if (token !== generation || !session) return;
   if (ready) listen();
-  else if (!$('consent').open) { session = false; draw(); }
+  else if ($('consent').open) speak(t('serviceError'));
+  else { session = false; draw(); speak($('notice').textContent); }
+}
+
+function voiceFailure(key) {
+  const message = t(key);
+  stop(message);
+  speak(message);
 }
 
 function startLocal(token) {
@@ -564,15 +591,14 @@ function startLocal(token) {
     listening = false;
     const code = error instanceof AudioError ? error.code : 'service';
     if (code === 'aborted') return;
-    if (code === 'denied') { stop(t('micDenied')); return; }
+    if (code === 'denied') { voiceFailure('micDenied'); return; }
     retries += 1;
-    if (['silent', 'empty', 'network', 'service', 'busy'].includes(code) && retries <= 1) {
+    if (['silent', 'empty'].includes(code) && retries <= 1) {
       $('notice').textContent = t('retry');
-      setStatus('ready');
-      setTimeout(() => { if (token === generation && session) listen(); }, 900);
+      speak(t('retry'));
       return;
     }
-    stop(code === 'silent' || code === 'empty' ? t('noSpeech') : t('serviceError'));
+    voiceFailure(code === 'silent' || code === 'empty' ? 'noSpeech' : 'serviceError');
   });
 }
 
@@ -604,14 +630,14 @@ function startBrowser(token) {
     if (token !== generation) return;
     recognizer = null;
     listening = false;
-    if (event.error === 'not-allowed' || event.error === 'service-not-allowed') { stop(t('micDenied')); return; }
+    if (event.error === 'not-allowed' || event.error === 'service-not-allowed') { voiceFailure('micDenied'); return; }
     retries += 1;
     if (retries <= 1) {
       $('notice').textContent = t('retry');
-      setTimeout(() => { if (token === generation && session) listen(); }, 900);
+      speak(t('retry'));
       return;
     }
-    stop(t('noSpeech'));
+    voiceFailure('noSpeech');
   };
   recognizerInstance.onend = () => {
     if (recognizer !== recognizerInstance) return;
@@ -620,13 +646,13 @@ function startBrowser(token) {
     if (token !== generation || !session) return;
     if (retries < 1) {
       retries += 1;
-      setTimeout(() => { if (token === generation && session) listen(); }, 500);
+      setTimeout(() => { if (token === generation && session && !$('consent').open) listen(); }, 500);
     } else {
-      stop(t('noSpeech'));
+      voiceFailure('noSpeech');
     }
   };
   try { recognizerInstance.start(); }
-  catch { recognizer = null; listening = false; stop(t('micDenied')); }
+  catch { recognizer = null; listening = false; voiceFailure('micDenied'); }
 }
 
 function listen() {
@@ -734,14 +760,14 @@ $('consentLocal').onclick = () => {
   chooseEngine().then(ready => {
     if (!session) return;
     if (ready) listen();
-    else { session = false; draw(); }
+    else if (!$('consent').open) { session = false; draw(); }
   });
 };
 $('consentBrowser').onclick = () => {
   try { localStorage.setItem('sara-stt-consent', 'browser'); } catch { /* ignore */ }
   closeConsent();
   localVoice = false;
-  if (session) listen();
+  if (session && !speaking) listen();
 };
 $('consentType').onclick = () => {
   try { localStorage.setItem('sara-stt-consent', 'type'); } catch { /* ignore */ }

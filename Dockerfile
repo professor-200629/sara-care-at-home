@@ -1,10 +1,11 @@
 FROM node:22-alpine
+RUN apk add --no-cache espeak-ng
 WORKDIR /app
 ENV NODE_ENV=production \
     SARA_BIND=0.0.0.0 \
     PORT=3000
-COPY package.json ./
-COPY server.mjs index.html style.css app.mjs audio.mjs care.mjs \
+COPY --chown=node:node package.json ./
+COPY --chown=node:node server.mjs index.html style.css app.mjs audio.mjs care.mjs \
      manifest.webmanifest sw.js icon.svg ./
 USER node
 EXPOSE 3000
