@@ -352,3 +352,27 @@ test('allergy recall reads only saved allergy notes', () => {
   respond(s, 'Remember allergy peanuts');
   assert.equal(respond(s, 'What allergy is saved?'), 'Saved allergy notes: peanuts');
 });
+
+test('allergy recall is limited to patient-reported allergies in both languages', () => {
+  const s = initial();
+  assert.match(respond(s, 'What am I allergic to?'), /no allergy is recorded/i);
+  respond(s, 'save meal: rice');
+  respond(s, 'remember allergy: fictional pollen');
+  for (const phrase of ['Tell me my allergies', 'నాకు ఏ అలర్జీ ఉంది?']) {
+    const reply = respond(s, phrase, phrase.startsWith('నాకు') ? 'te-IN' : 'en-IN');
+    assert.match(reply, /fictional pollen/);
+    assert.doesNotMatch(reply, /rice/);
+    assert.equal(s.notes.length, 2);
+  }
+});
+
+test('brief restart preserves the tablet context while an expired context needs clarification', () => {
+  const s = initial();
+  respond(s, 'What medicine is on my plan?', 'en-IN', friday19);
+  for (const [delay, count] of [[1000, 1], [24 * 3600000, 0]]) {
+    const now = new Date(friday19.getTime() + delay);
+    const restored = migrate(JSON.parse(JSON.stringify(s)), now);
+    respond(restored, 'వేసుకున్నాను', 'te-IN', now);
+    assert.equal(restored.doses.length, count);
+  }
+});

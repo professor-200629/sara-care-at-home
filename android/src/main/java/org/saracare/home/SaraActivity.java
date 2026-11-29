@@ -5,7 +5,7 @@ import android.app.Activity;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
-import android.view.WindowInsets;
+
 import android.media.AudioManager;
 import android.webkit.*;
 import java.io.ByteArrayInputStream;
@@ -16,6 +16,7 @@ public class SaraActivity extends Activity {
     private static final String ORIGIN = "http://localhost:3227";
     private WebView view;
     private PermissionRequest pending;
+    private PhoneVoice phoneVoice;
 
     @Override public void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -65,6 +66,8 @@ public class SaraActivity extends Activity {
                 if (pending == req) pending = null;
             }
         });
+        phoneVoice = new PhoneVoice(this, view);
+        view.addJavascriptInterface(phoneVoice, "SaraPhone");
         view.loadUrl(ORIGIN + "/");
     }
     private static boolean local(Uri uri) {
@@ -75,6 +78,7 @@ public class SaraActivity extends Activity {
     }
     @Override public void onRequestPermissionsResult(int code, String[] permissions, int[] results) {
         super.onRequestPermissionsResult(code, permissions, results);
+        if (code == 2) phoneVoice.permissionResult(results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED);
         if (code == 1 && pending != null) {
             if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED)
                 pending.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
@@ -84,9 +88,10 @@ public class SaraActivity extends Activity {
     }
     @Override public void onStop() {
         view.evaluateJavascript("window.dispatchEvent(new Event('sara-background'))", null);
+        phoneVoice.setForeground(false);
         view.onPause();
         super.onStop();
     }
-    @Override public void onStart() { super.onStart(); if (view != null) view.onResume(); }
-    @Override public void onDestroy() { view.destroy(); super.onDestroy(); }
+    @Override public void onStart() { super.onStart(); if (view != null) { view.onResume(); phoneVoice.setForeground(true); } }
+    @Override public void onDestroy() { phoneVoice.close(); view.destroy(); super.onDestroy(); }
 }

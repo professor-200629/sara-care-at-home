@@ -102,11 +102,11 @@
       </ul>
     </div>
     <div>
-      <p class="evidence">30</p>
+      <p class="evidence">32</p>
       <p class="caption">domain + server tests passing</p>
       <p class="evidence" style="margin-top:14px">2</p>
       <p class="caption">demo languages: Telugu and English</p>
-      <div class="warn" style="margin-top:16px">Automated speech checks use synthetic clips. Separately, Sara loaded in Chrome on a Samsung SM-A366E running Android 16 with microphone access. Reminder alerts only fire while the page is open.</div>
+      <div class="warn" style="margin-top:16px">Tested on a Samsung SM-A366E, Android 16. Live English speech returned Friday at 9 AM and the diary instruction. Prerecorded Telugu and English also passed. Reminders need Sara open.</div>
     </div>
   </div>
   <footer><span>Sara · Evidence</span><span>04 / 06</span></footer>
@@ -116,9 +116,9 @@
   <small class="kicker">04 / Dependencies</small>
   <h2>Zero-key architecture, honest limits.</h2>
   <div class="cols">
-    <div><h3>Hearing</h3><p>Local faster-whisper runs on CPU in a private container. If it is unavailable, the UI can use browser recognition only after consent — and says that audio may leave the device.</p></div>
+    <div><h3>Hearing</h3><p>The Android app uses local Whisper over USB. With the computer disconnected, it tries Android’s on-device recognizer. Language support varies by phone.</p></div>
     <div><h3>Speaking</h3><p>Device speech or free local eSpeak NG reads replies. Captions remain on screen. Typed input uses the same intent engine.</p></div>
-    <div><h3>Remembering</h3><p>Node serves the app and proxies clips. Browser local storage holds demo state. No database, account, secret or paid model key.</p></div>
+    <div><h3>Remembering</h3><p>The APK includes the care screens and stores fictional records in app-private storage. Node relays clips to the local speech service during the USB demo.</p></div>
   </div>
   <p class="muted" style="margin-top:16px">Risks: first-run model download, noisy rooms, mixed-language phrases, browser speech services, and reminders that stop when the tab closes. The prototype bounds each risk instead of hiding it.</p>
   <footer><span>Sara · Engineering dependencies</span><span>05 / 06</span></footer>

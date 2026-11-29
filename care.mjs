@@ -617,7 +617,7 @@ export function respond(state, input, lang = 'en-IN', now = new Date()) {
   }
 
   // Notes: read, clear by kind, then save by kind.
-  if (/^(what|which|recall|read|show|my|list).*allerg|^నా అలర్జీ/.test(t)) {
+  if (/^(what|which|recall|read|show|my|list|tell me).*allerg|^నా అలర్జీ|^నాకు (?:ఏమి |ఏ )?అలర్జీ ఉంది/.test(t)) {
     const allergies = state.notes.filter(n => n.kind === 'allergy').map(n => n.text);
     return finish(allergies.length ? s('Saved allergy notes: ', 'నమోదైన అలర్జీలు: ') + allergies.join('. ') : s('No allergy is recorded.', 'అలర్జీ నమోదు లేదు.'), 'allergy-query', 'note');
   }
@@ -882,6 +882,11 @@ export function migrate(raw, now = new Date()) {
     }
     state.lastTopic = typeof raw.lastTopic === 'string' ? raw.lastTopic : null;
     state.lastIntent = typeof raw.lastIntent === 'string' ? raw.lastIntent : null;
+    // A quick app restart can interrupt the reply to a prescription question.
+    const validUntil = Number(raw.doseContextUntil);
+    if (['prescription', 'dose-log', 'dose-duplicate', 'dose-query'].includes(state.lastIntent)
+        && validUntil > now.getTime() && validUntil <= now.getTime() + PENDING_TIMEOUT_MS)
+      state.doseContextUntil = validUntil;
     state.lastReply = cleanText(raw.lastReply, 2000) || null;
     reconcileReminders(state, now);
     return state;

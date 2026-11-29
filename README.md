@@ -137,7 +137,7 @@ node --test
 
 <!-- coderabbit-ai-generated-section:v1:1a19dc43ec59a03988b392acf83ba665f5bb0006aed5fd21cd1feac28fad4381 -->
 
-30 domain and server tests cover the main acceptance flow, 24-hour and mixed times, interrupted reminders, medicine-word questions, note/question separation, dose log/correct/undo/rollover, stale reminders, all four neighbor/family combinations, migration, malformed data, security headers, proxy behavior and rate limiting.
+32 domain and server tests cover the main acceptance flow, 24-hour and mixed times, interrupted reminders, medicine-word questions, note/question separation, dose log/correct/undo/rollover, stale reminders, all four neighbor/family combinations, migration, malformed data, security headers, proxy behavior and rate limiting.
 
 <!-- /coderabbit-ai-generated:v1 -->
 
@@ -238,7 +238,7 @@ The emergency drill has no live GPS, calls, SMS or dispatch. Reminders need an o
 
 <!-- coderabbit-ai-generated-section:v1:3cc114c2df8a1e1e3ffb663295b7be3898c5b7b3bdbeb66856b8e54c0a13f05f -->
 
-Coding assistant: Codex. No Wispr Flow dictation session was used to produce this verification build; all test input was typed or synthetic recorded audio. The linked video shows the earlier build. Update the Night Guide medicine scene and the Help at home contact-outcome scene before submitting.
+Coding assistant: Codex. No Wispr Flow dictation session was used to produce this verification build. The linked video shows the earlier build. The Android companion walkthrough uses typed input and fictional records for the medicine history and contact drill.
 
 
 <!-- /coderabbit-ai-generated:v1 -->
@@ -253,6 +253,20 @@ adb install -r android/build/outputs/apk/debug/Sara-debug.apk
 
 Launch **Sara** from the phone's app drawer. The APK packages the bilingual care screens and uses an app-private store for fictional records. Chrome demo history stays in Chrome. Typed questions and saved records work without the computer.
 
-For the local voice demo, run the Node and Python services described below and forward the phone's app port to your computer's actual Node port. For the default Node port, run `adb reverse tcp:3227 tcp:3000`. For Node on port 3227, use `adb reverse tcp:3227 tcp:3227`. The computer's eSpeak NG installation supplies reply audio when the phone lacks a matching voice.
+When the computer is unavailable, the app tries Android’s on-device recognizer (Android 12+); language availability depends on the phone. Playback uses an installed offline voice when available. For the USB voice demo, run the Node and Python services described above and forward the phone's app port to your computer's actual Node port. For the default Node port, run `adb reverse tcp:3227 tcp:3000`. For Node on port 3227, use `adb reverse tcp:3227 tcp:3227`. The computer's eSpeak NG installation supplies reply audio when the phone lacks a matching voice.
 
 The app opens in Telugu. Tap **మాట్లాడండి** (Speak to Sara) for one turn and allow Android microphone access when asked. Quiet input ends with a caption. **మళ్లీ వినండి** (Hear reply again) plays the last reply. Enable the checkbox to listen again automatically after each reply. Switching away from the app ends voice capture.
+
+
+### Physical Android verification
+
+The isolated QA package uses the same screens, care logic and speech bridge as Sara. It keeps test records separate from the user's app. Start the local speech services and USB reverse mapping before the test. The checked-in test clears only the QA package's fictional WebView storage.
+
+```powershell
+gradle -p android assemblePhoneQa
+adb install -r android/build/outputs/apk/phoneQa/Sara-phoneQa.apk
+adb shell am start -n org.saracare.home.qa/org.saracare.home.SaraActivity
+node qa/android.mjs
+```
+
+On the Samsung SM-A366E running Android 16, typed turns verified the prescription, one patient report across reload, duplicate suppression, appointment source, lab, allergy recall, reminder correction, and both drill branches. Separate injected microphone tests covered permission denial, silence, low-level generated noise and two prerecorded phrases. Version 1.1-demo also opened the physical microphone and recognized the builder’s live English appointment question. The builder heard Friday at 9 AM and the diary instruction. The English replay completed via Android TTS. The previous Chrome session separately verified a live Telugu prescription reply and one patient report at 12:19 PM. Chrome and the APK keep separate records.

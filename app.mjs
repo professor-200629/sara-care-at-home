@@ -8,6 +8,8 @@ const NEW_KEY = 'sara-care-v2';
 const OLD_KEY = 'sara-care-demo-1';
 const $ = id => document.getElementById(id);
 const androidApp = navigator.userAgent.includes(' SaraAndroid/');
+const phone = androidApp ? window.SaraPhone : null;
+let phonePlayback = null;
 const synth = window.speechSynthesis;
 const SpeechEngine = window.SpeechRecognition || window.webkitSpeechRecognition;
 
@@ -392,7 +394,9 @@ function draw() {
   if (androidApp && !session && !$('handsFree').checked)
     $('mic').textContent = lang.startsWith('te') ? 'మాట్లాడండి' : 'Speak to Sara';
   $('mic').setAttribute('aria-pressed', String(session));
-  $('voiceEngine').textContent = speechInfo.status === 'ready'
+  $('voiceEngine').textContent = speechInfo.status === 'unavailable' && phone?.hasRecognizer()
+    ? (lang.startsWith('te') ? 'ఫోన్ వాయిస్' : 'On-device voice')
+    : speechInfo.status === 'ready'
     ? t('localReady')
     : speechInfo.status === 'loading'
       ? t('localLoading')
@@ -428,6 +432,8 @@ function stopRecognition() {
 }
 
 function stop(message) {
+  phonePlayback = null;
+  phone?.cancel();
   clearPlayer();
   generation++;
   session = false;
@@ -444,14 +450,17 @@ function speak(text) {
   clearPlayer();
   synth?.cancel();
   stopRecognition();
+  phone?.cancel();
   const token = ++generation;
   speaking = true;
   setStatus('speaking');
+  if (androidApp) $('notice').textContent = t('speaking');
   $('answer').textContent = text;
   const done = () => {
     if (token !== generation) return;
     speaking = false;
     setStatus('ready');
+    if (androidApp && !session && $('notice').textContent === t('speaking')) $('notice').textContent = t('ready');
     if (session) setTimeout(() => {
       if (token === generation && session && !$('consent').open) listen();
     }, 750);
@@ -474,6 +483,11 @@ function speak(text) {
       done();
     }
   };
+  if (phone) {
+    phonePlayback = { done, fallback: localPlayback };
+    phone.speak(token, lang, text);
+    return;
+  }
   const voice = voices.find(v => v.lang.replace('_', '-').toLowerCase().startsWith(lang.slice(0, 2)));
   if (!synth || !voice) { localPlayback(); return; }
   const utterance = new SpeechSynthesisUtterance(text);
@@ -490,9 +504,15 @@ function submit(raw, source = 'typed') {
   if (!text) return;
   $('heard').textContent = `${t(source === 'voice' ? 'heardVoice' : source === 'button' ? 'heardButton' : 'heardTyped')}: “${text}”`;
   if (/^(stop|ఆపు)$/i.test(text)) { stop(t('ended')); return; }
+  const priorReply = state.lastReply;
   let reply = respond(state, text, lang, new Date());
   if (source === 'voice' && state.lastIntent === 'fallback') {
     reply = lang.startsWith('te') ? 'మాట అర్థం కాలేదు. చిన్న వాక్యంతో మళ్లీ చెప్పండి.' : 'I did not understand. Please say it again in a short sentence.';
+    if (androidApp) {
+      state.lastReply = priorReply;
+      stop(reply);
+      return;
+    }
     state.lastReply = reply;
   }
   if (androidApp && source === 'voice' && !$('handsFree').checked) session = false;
@@ -504,7 +524,7 @@ function submit(raw, source = 'typed') {
 
 async function speechStatus() {
   try {
-    const response = await fetch('/api/speech?lang=' + lang.slice(0, 2), { cache: 'no-store' });
+    const response = await fetch('/api/speech?lang=' + lang.slice(0, 2), { cache: 'no-store', signal: AbortSignal.timeout(3000) });
     if (!response.ok) return { status: 'unavailable' };
     return await response.json();
   } catch { return { status: 'unavailable' }; }
@@ -544,6 +564,7 @@ async function chooseEngine() {
     }
   }
   localVoice = false;
+  if (androidApp && phone?.hasRecognizer()) return true;
   if (androidApp) {
     $('notice').textContent = lang.startsWith('te') ? 'వాయిస్ కోసం USB ద్వారా సారా కంప్యూటర్‌కు కనెక్ట్ చేయండి.' : 'Connect to the Sara computer over USB for voice.';
     return false;
@@ -586,11 +607,11 @@ function startLocal(token) {
   const task = new AbortController();
   recording = task;
   listening = true;
-  setStatus('listening');
-  $('notice').textContent = lang.startsWith('te') ? 'మైక్రోఫోన్ వింటోంది…' : 'Microphone listening…';
+  $('notice').textContent = t('checkingVoice');
   recordTurn(() => {
     if (token !== generation) return;
     setStatus('listening');
+    $('notice').textContent = lang.startsWith('te') ? 'మైక్రోఫోన్ వింటోంది…' : 'Microphone listening…';
   }, task.signal).then(async blob => {
     if (token !== generation || !session) return;
     setStatus('transcribing');
@@ -607,6 +628,10 @@ function startLocal(token) {
     if (code === 'aborted') return;
     if (androidApp && ['silent', 'empty'].includes(code)) { stop(t('noSpeech')); return; }
     if (code === 'denied') { voiceFailure('micDenied'); return; }
+    if (code === 'microphone' || code === 'recording') {
+      stop(lang.startsWith('te') ? 'మైక్రోఫోన్ ప్రారంభం కాలేదు. మరో యాప్ ఉపయోగిస్తే దాన్ని ఆపి మళ్లీ ప్రయత్నించండి.' : 'The microphone could not start. If another app is using it, close that app and try again.');
+      return;
+    }
     retries += 1;
     if (['silent', 'empty'].includes(code) && retries <= 1) {
       $('notice').textContent = t('retry');
@@ -674,6 +699,12 @@ function listen() {
   if (!session || recognizer || recording || speaking) return;
   const token = generation;
   if (localVoice) { startLocal(token); return; }
+  if (phone) {
+    listening = true;
+    $('notice').textContent = t('checkingVoice');
+    phone.listen(token, lang);
+    return;
+  }
   if (SpeechEngine) { startBrowser(token); return; }
   stop(t('noMicSupport'));
 }
@@ -731,6 +762,29 @@ function resetDemo() {
 window.addEventListener('sara-background', () => stop());
 $('replay').onclick = () => { stop(); speak(state.lastReply); };
 $('handsFree').onchange = () => { stop(); draw(); };
+if (phone) window.saraPhoneEvent = (token, kind, value) => {
+  if (token !== generation) return;
+  if (kind === 'played' || kind === 'playback-error') {
+    const playback = phonePlayback;
+    phonePlayback = null;
+    if (kind === 'played') playback?.done(); else playback?.fallback();
+    return;
+  }
+  if (!session) return;
+  if (kind === 'listening' || kind === 'processing') {
+    const status = kind === 'listening' ? 'listening' : 'transcribing';
+    setStatus(status);
+    $('notice').textContent = t(status);
+    return;
+  }
+  listening = false;
+  if (kind === 'result') { submit(value, 'voice'); return; }
+  if (kind === 'unavailable') {
+    stop(lang.startsWith('te') ? 'ఈ భాషకు ఫోన్‌లో స్పీచ్ అందుబాటులో లేదు. USB కనెక్ట్ చేయండి లేదా టైప్ చేయండి.' : 'Phone speech is unavailable for this language. Connect the Sara computer or type your question.');
+    return;
+  }
+  voiceFailure(kind === 'denied' ? 'micDenied' : 'noSpeech');
+};
 // Wire controls.
 $('mic').onclick = () => { startConversation(); };
 $('form').onsubmit = event => {

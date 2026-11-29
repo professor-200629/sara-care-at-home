@@ -11,10 +11,16 @@ android {
         applicationId 'org.saracare.home'
         minSdk 26
         targetSdk 35
-        versionCode 1
-        versionName '1.0-demo'
+        versionCode 2
+        versionName '1.1-demo'
+    }
+    buildTypes {
+        phoneQa {
+            initWith debug
+            applicationIdSuffix '.qa'
+            matchingFallbacks = ['debug']
+        }
     }
     sourceSets.main.assets.srcDir('build/generated/saraAssets')
 }
 tasks.named('preBuild').configure { dependsOn(bundledPages) }
-

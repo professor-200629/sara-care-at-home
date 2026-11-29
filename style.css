@@ -187,3 +187,9 @@ dialog::backdrop { background: #0b1a14aa; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+#appVoiceControls:not([hidden]) { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .5rem 1rem; margin-block: .75rem; }
+#appVoiceControls label { display: inline-flex; gap: .5rem; align-items: center; min-height: 44px; color: inherit; text-transform: none; letter-spacing: normal; }
+#appVoiceControls input { width: 1.25rem; height: 1.25rem; accent-color: #dbeea3; }
+#replay { border: 1px solid currentColor; color: inherit; background: transparent; }
+#replay:disabled { opacity: .55; }
