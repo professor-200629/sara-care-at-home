@@ -9,7 +9,7 @@ services:
       SARA_SPEECH_TOKEN: ${SARA_SPEECH_TOKEN:-}
     depends_on:
       speech:
-        condition: service_healthy
+        condition: service_started
     restart: unless-stopped
     read_only: true
     tmpfs:

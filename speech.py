@@ -20,41 +20,44 @@ MAX_BYTES = 1024 * 1024
 MAX_SECONDS = 18
 STARTED = time.time()
 
-model = None
+TELUGU_MODEL = "ukta-app/whisper-telugu-ct2"
+TELUGU_REVISION = "bbe04dab5f753b0fb572b2ce783ea07d8fd93cb0"
+models = {}
+statuses = {"en": "loading", "te": "loading"}
 lock = threading.Lock()
-status = "loading"
-detail = "Starting the local speech model."
+
 
 try:
     from faster_whisper import WhisperModel
+    from huggingface_hub import snapshot_download
     import av
 except Exception as error:  # missing optional local dependencies
     WhisperModel = None
     av = None
-    status = "unavailable"
-    detail = "Speech dependencies are not installed."
+    statuses = dict.fromkeys(statuses, "unavailable")
     print(f"Sara speech dependency error: {type(error).__name__}", flush=True)
 
 
-def load_model():
-    global model, status, detail
+def load_model(language):
     if WhisperModel is None:
         return
     try:
-        model = WhisperModel(
-            MODEL_NAME,
-            device="cpu",
-            compute_type="int8",
-            cpu_threads=2,
-            num_workers=1,
-        )
-        status = "ready"
-        detail = f"Local {MODEL_NAME} model ready."
-        print(f"Sara speech ready ({MODEL_NAME}).", flush=True)
+        path = MODEL_NAME
+        if language == "te":
+            path = snapshot_download(
+                TELUGU_MODEL, revision=TELUGU_REVISION,
+                allow_patterns=["model.bin", "*.json"],
+            )
+        models[language] = WhisperModel(path, device="cpu", compute_type="int8", cpu_threads=2, num_workers=1)
+        statuses[language] = "ready"
+        print(f"Sara speech ready ({language}).", flush=True)
     except Exception as error:
-        status = "unavailable"
-        detail = "The local speech model could not load."
-        print(f"Sara speech model error: {type(error).__name__}", flush=True)
+        statuses[language] = "unavailable"
+        print(f"Sara {language} speech model error: {type(error).__name__}", flush=True)
+
+
+def requested_language(path):
+    return "te" if parse_qs(urlsplit(path).query).get("lang") == ["te"] else "en"
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -84,10 +87,12 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(404, {"error": "Not found."})
         if not self.authorized():
             return self.reply(401, {"error": "Unauthorized."})
+        language = requested_language(self.path)
+        status = statuses[language]
         body = {
             "status": status,
-            "detail": detail,
-            "model": MODEL_NAME,
+            "detail": f"Local {language} speech: {status}.",
+            "model": TELUGU_MODEL if language == "te" else MODEL_NAME,
             "uptime": int(time.time() - STARTED),
         }
         if path == "/health":
@@ -100,7 +105,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(404, {"error": "Not found."})
         if not self.authorized():
             return self.reply(401, {"error": "Unauthorized."})
-        if status != "ready":
+        language = requested_language(self.path)
+        if statuses[language] != "ready":
             return self.reply(503, {"error": "Speech engine is still starting. Please wait."})
         try:
             size = int(self.headers.get("Content-Length", 0))
@@ -128,21 +134,22 @@ class Handler(BaseHTTPRequestHandler):
             if not samples or count < 1600:
                 return self.reply(400, {"error": "No speech detected. Please try again."})
             import numpy as np
-            language = parse_qs(request.query).get("lang", ["en"])[0]
-            language = "te" if language == "te" else "en"
-            segments, info = model.transcribe(
+            segments, info = models[language].transcribe(
                 np.concatenate(samples),
                 language=language,
                 beam_size=3,
+                max_new_tokens=96,
+                initial_prompt="నమస్కారం. తెలుగులో సంభాషణ." if language == "te" else None,
                 condition_on_previous_text=False,
                 temperature=0,
-                vad_filter=False,
+                vad_filter=True,
+                vad_parameters={"min_speech_duration_ms": 160},
             )
             transcript = " ".join(
                 segment.text.strip() for segment in segments
                 if segment.no_speech_prob < 0.8
             ).strip()
-            self.reply(200, {"text": transcript, "lang": language, "model": MODEL_NAME})
+            self.reply(200, {"text": transcript, "lang": language, "model": TELUGU_MODEL if language == "te" else MODEL_NAME})
         except Exception:
             self.reply(422, {"error": "I could not hear that clearly. Please repeat."})
         finally:
@@ -158,6 +165,7 @@ class Server(ThreadingHTTPServer):
 
 
 if __name__ == "__main__":
-    threading.Thread(target=load_model, daemon=True).start()
+    for language in statuses:
+        threading.Thread(target=load_model, args=(language,), daemon=True).start()
     print(f"Sara speech service on http://{BIND}:{PORT}", flush=True)
     Server((BIND, PORT), Handler).serve_forever()

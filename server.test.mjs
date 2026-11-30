@@ -155,3 +155,14 @@ test('speech proxy rate limit returns 429', async () => {
     await close(fake.server);
   }
 });
+
+test('local playback rejects cross-origin and oversized text before synthesis', async () => {
+  const server = createServer();
+  const base = await listen(server);
+  try {
+    const url = base + '/api/playback?lang=te';
+    assert.equal((await fetch(url)).status, 405);
+    assert.equal((await fetch(url, { method: 'POST', headers: { Origin: 'https://example.org' }, body: 'test' })).status, 403);
+    assert.equal((await fetch(url, { method: 'POST', body: 'a'.repeat(8193) })).status, 413);
+  } finally { await close(server); }
+});

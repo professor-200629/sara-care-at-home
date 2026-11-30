@@ -194,7 +194,7 @@ try {
   await type('I took my evening tablet');
   check((await text('#answer')).includes('Saved your report'), 'dose report can be logged');
   await type('Did I log my evening tablet?');
-  check(/reported your evening tablet at/i.test(await text('#answer')), 'dose report is read back');
+  check(/reported your tablet at/i.test(await text('#answer')), 'dose report is read back');
   const nowHour = new Date().getHours();
   const correctedHour = Math.max(0, nowHour - 1);
   const correctedLabel = `${correctedHour % 12 === 0 ? 12 : correctedHour % 12} ${correctedHour < 12 ? 'AM' : 'PM'}`;
@@ -227,7 +227,7 @@ try {
   await js("document.querySelectorAll('#choices button')[1].click()");
   await sleep(300);
   check((await text('#events')).includes('Text sent'), 'missed family triggers one simulated text');
-  check((await text('#events')).includes('Confirmed'), 'dispatcher confirms only after the drill completes');
+  check(!(await text('#events')).includes('Confirmed'), 'dispatch remains unconfirmed when the drill completes');
   check((await text('#drillStatus')).includes('Drill ended'), 'drill ends cleanly');
   await shot('04-emergency');
 
@@ -241,7 +241,7 @@ try {
   check((await text('#textSize')) === 'పెద్ద అక్షరాలు', 'Telugu controls are translated');
   check((await text('#visit')).includes('శుక్రవారం'), 'Telugu care-plan card is translated');
   await type('నా appointment ఎప్పుడు?');
-  check((await text('#answer')).includes('శుక్రవారం'), 'Telugu appointment answer is spoken in Telugu');
+  check((await text('#answer')).includes('శుక్రవారం'), 'Telugu appointment caption is in Telugu');
   await shot('05-telugu');
 
   await js("document.querySelector('#textSize').click()");

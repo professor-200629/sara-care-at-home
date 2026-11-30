@@ -15,5 +15,5 @@ RUN chown sara:sara /app/speech.py
 USER sara
 EXPOSE 3031
 HEALTHCHECK --interval=30s --timeout=3s --start-period=90s --retries=3 \
-  CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:3031/health', timeout=2).status == 200 else 1)"
+  CMD python -c "import json,urllib.request,sys; sys.exit(not all(json.load(urllib.request.urlopen('http://127.0.0.1:3031/health?lang='+lang, timeout=2))['ok'] for lang in ('en','te')))"
 CMD ["python", "speech.py"]
