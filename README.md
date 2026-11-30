@@ -33,11 +33,23 @@ On a fresh demo the **current prescription** says fictional sample BP tablet, 5 
 
 <!-- coderabbit-ai-generated-section:v1:f547571796df86f47516662bee8629ab3de2bb3812b4def9866d7e5bc5a4a6df -->
 
-- **Appointment and source line.** Ask “When is my appointment?” in Telugu, English or mixed speech. Sara answers Friday at 9 AM and can read the original plan line.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:e1a8eb059853b34a082d4519ba9e35e13e038d1473b06728cd0d68e25cc4427f -->
+
+- **Appointment and source line.** Ask “When is my appointment?” in Telugu, English or mixed speech. Sara answers Friday at 9 AM and can read the original plan line. After asking about the appointment in English, say “Remind me 30 minutes before,” then “Actually, remind me one hour before.” Sara saves and updates a separate appointment reminder; the visit stays at 9 AM.
+
+<!-- /coderabbit-ai-generated:v1 -->
 - **Reminders.** “Remind me Thursday evening to pack my diary” asks one short question (“What time on Thursday evening?”). “Seven” saves Thursday at 7 PM. “Actually, move the reminder to Wednesday at six in the evening” moves only the reminder; the Friday visit stays.
 - **Night Guide.** “Did I log my evening tablet?” returns the reported time, or “I have no entry for tonight.” A missing entry stays unknown. Sara never suggests another dose. Log, duplicate, correct and undo are supported, with midnight rollover.
 - **Clinician questions are separate.** “Save question: should I bring my tablet?” creates a clinician question, not a note or a dose. “Clear my meal notes” preserves questions.
-- **Emergency drill.** A fictional dispatcher is contacted first, then the selected neighbor, then the selected son or daughter. Each missed personal contact gets one simulated text. A neighbour who answers gets a spoken drill message; family is still contacted next. Only the selected details are shared. “Request sent” is never presented as “ambulance confirmed.” Cancel, duplicate, already-called and timeout are handled.
+- **Emergency drill.** A fictional dispatcher is contacted first, then the selected neighbor, then the selected son or daughter. Each missed personal contact gets one simulated text. A neighbour who answers gets a spoken drill message; family is still contacted next. Only the selected details are shared. <!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:49bd9482b7ac897cb7bc57e8c09da9e02c7a3b3f44fe3f4fcfde85bbf512508d -->
+
+The simulated 112 request stays unconfirmed throughout the drill.
+
+<!-- /coderabbit-ai-generated:v1 --> Cancel, duplicate, already-called and timeout are handled.
 - **Voice loop.** Local faster-whisper is preferred. The UI rechecks readiness while the model loads, asks consent before browser speech recognition, retries one noisy or silent turn, releases the microphone before speaking, blocks stale callbacks and TTS self-triggering, and keeps captions visible. Without a matching device voice, Sara asks the local app server to speak the reply using eSpeak NG.
 - **Accessibility.** Large text, night mode, 44 px controls, visible focus, skip link, labelled controls, live regions and a single-column phone layout.
 - **Persistence.** The care plan, reminders, dose reports, notes, questions and emergency setup survive reload in `localStorage`. A two-press “Delete my demo data” control clears them.
@@ -137,7 +149,13 @@ node --test
 
 <!-- coderabbit-ai-generated-section:v1:1a19dc43ec59a03988b392acf83ba665f5bb0006aed5fd21cd1feac28fad4381 -->
 
-30 domain and server tests cover the main acceptance flow, 24-hour and mixed times, interrupted reminders, medicine-word questions, note/question separation, dose log/correct/undo/rollover, stale reminders, all four neighbor/family combinations, migration, malformed data, security headers, proxy behavior and rate limiting.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:f4f05085dd0c6ba61abfe4d79a221213bbc3e5cfb46bcc435a06d0be7b485ebf -->
+
+33 domain and server tests cover
+
+<!-- /coderabbit-ai-generated:v1 --> the main acceptance flow, 24-hour and mixed times, interrupted reminders, medicine-word questions, note/question separation, dose log/correct/undo/rollover, stale reminders, all four neighbor/family combinations, migration, malformed data, security headers, proxy behavior and rate limiting.
 
 <!-- /coderabbit-ai-generated:v1 -->
 

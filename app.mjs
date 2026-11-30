@@ -32,7 +32,7 @@ const I18N = {
     typeLabel: 'Type a question for Sara', send: 'Send',
     carePlan: 'YOUR CARE PLAN', atAGlance: 'At a glance',
     visitLabel: '01 · Clinic follow-up', visitDetail: 'Bring your blood pressure diary.',
-    reminderLabel: '02 · Packing reminder', reminderDetail: 'Ask Sara to remind you the evening before.',
+    reminderLabel: '02 · Packing reminder', reminderDetail: 'Ask Sara to remind you the evening before.', appointmentReminderLabel: 'Appointment reminder',
     reviewNeeded: 'Review needed after the prescription change.',
     savedLabel: '03 · Last saved result', nothingSaved: 'Nothing saved yet',
     sourceDetail: 'Sara will show the original plan line when you ask.',
@@ -110,7 +110,7 @@ const I18N = {
     typeLabel: 'సారాకు ప్రశ్న టైప్ చేయండి', send: 'పంపు',
     carePlan: 'మీ సంరక్షణ ప్రణాళిక', atAGlance: 'ఒక్క చూపులో',
     visitLabel: '01 · క్లినిక్ ఫాలో-అప్', visitDetail: 'మీ బీపీ డైరీ తీసుకురండి.',
-    reminderLabel: '02 · డైరీ గుర్తు', reminderDetail: 'ముందు రోజు సాయంత్రం గుర్తు చేయమని సారాను అడగండి.',
+    reminderLabel: '02 · డైరీ గుర్తు', reminderDetail: 'ముందు రోజు సాయంత్రం గుర్తు చేయమని సారాను అడగండి.', appointmentReminderLabel: 'అపాయింట్మెంట్ గుర్తు',
     reviewNeeded: 'ప్రిస్క్రిప్షన్ మార్పు తర్వాత సమీక్ష అవసరం.',
     savedLabel: '03 · చివరిగా సేవ్ చేసినది', nothingSaved: 'ఇంకా ఏమీ సేవ్ చేయలేదు',
     sourceDetail: 'అడిగినప్పుడు సారా అసలు ప్రణాళిక లైన్ చూపిస్తుంది.',
@@ -340,7 +340,11 @@ function draw() {
     : '“Follow-up Friday at 9 AM. Bring your blood pressure diary. See your current prescription below.”';
 
   const reminders = [...state.reminders].sort((a, b) => a.when - b.when);
-  const reminder = reminders.find(r => !r.done) || reminders.at(-1);
+  const appointmentReminder = reminders.find(r => r.kind === 'appointment');
+  $('appointmentReminder').textContent = appointmentReminder ? formatWhen(appointmentReminder.when, lang) : t('noReminder');
+  $('appointmentReminderDetail').textContent = appointmentReminder ? (appointmentReminder.missed ? t('reminderMissed') : appointmentReminder.done ? t('reminderDone') : appointmentReminder.text[lang.startsWith('te') ? 'te' : 'en']) : '';
+  const otherReminders = reminders.filter(r => r.kind !== 'appointment');
+  const reminder = otherReminders.find(r => !r.done) || otherReminders.at(-1);
   $('reminder').textContent = reminder ? formatWhen(reminder.when, lang) : t('noReminder');
   $('remdetail').textContent = reminder
     ? (reminder.missed ? t('reminderMissed') : reminder.done ? t('reminderDone') : reminder.text[lang.startsWith('te') ? 'te' : 'en'])
@@ -370,7 +374,8 @@ function draw() {
     : t('memoryEmpty');
 
   let saved = t('nothingSaved');
-  if (['reminder-save', 'reminder-move'].includes(state.lastIntent) && reminders.length) saved = `${t('savedReminder')}: ${formatWhen(reminders.at(-1).when, lang)}`;
+  if (state.lastIntent === 'appointment-reminder' && appointmentReminder) saved = `${t('savedReminder')}: ${formatWhen(appointmentReminder.when, lang)}`;
+  else if (['reminder-save', 'reminder-move'].includes(state.lastIntent) && otherReminders.length) saved = `${t('savedReminder')}: ${formatWhen(otherReminders.at(-1).when, lang)}`;
   else if (['dose-log', 'dose-correct'].includes(state.lastIntent) && dose) saved = `${t('savedDose')}: ${new Date(dose.at).toLocaleTimeString(lang, { hour: 'numeric', minute: '2-digit' })}`;
   else if (state.lastIntent === 'question-save') saved = t('savedQuestion');
   else if (state.lastIntent === 'note-save') saved = t('savedNote');
@@ -810,12 +815,14 @@ setInterval(() => {
       changed = true;
       continue;
     }
+    // A response already playing must finish before the due alert is delivered.
+    if (speaking) continue;
     reminder.done = true;
     changed = true;
     due.push(reminder.text[lang.startsWith('te') ? 'te' : 'en']);
   }
   if (changed) { persist(); draw(); }
-  if (due.length && !speaking) speak(due.join('. '));
+  if (due.length) speak(due.join('. '));
   if (state.emergency.drill?.active && now.getTime() > state.emergency.drill.timeoutAt) {
     state.lang = lang;
     const message = expire(state, now);

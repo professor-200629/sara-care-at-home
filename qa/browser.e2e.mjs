@@ -227,7 +227,7 @@ try {
   await js("document.querySelectorAll('#choices button')[1].click()");
   await sleep(300);
   check((await text('#events')).includes('Text sent'), 'missed family triggers one simulated text');
-  check((await text('#events')).includes('Confirmed'), 'dispatcher confirms only after the drill completes');
+  check(!(await text('#events')).includes('Confirmed'), 'dispatch remains unconfirmed when the drill completes');
   check((await text('#drillStatus')).includes('Drill ended'), 'drill ends cleanly');
   await shot('04-emergency');
 

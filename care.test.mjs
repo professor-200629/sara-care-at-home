@@ -8,6 +8,61 @@ import {
 const friday10 = new Date(2026, 10, 27, 10); // Friday 27 Nov 2026, 10:00 local
 const friday19 = new Date(2026, 10, 27, 19);
 
+test('appointment-relative reminder follows conversation, updates only itself and survives reload', () => {
+  const now = new Date(2026, 10, 30, 12);
+  const s = initial();
+  respond(s, 'Remind me Thursday evening to pack my diary', 'en-IN', now);
+  respond(s, 'Seven', 'en-IN', now);
+  const packing = { ...s.reminders[0] };
+  assert.match(respond(s, 'When is my next appointment?', 'en-IN', now), /Friday at 9 AM/);
+  assert.match(respond(s, 'Remind me 30 minutes before.', 'en-IN', now), /Friday at 8:30 AM/);
+  assert.match(respond(s, 'Actually, remind me one hour before.', 'en-IN', now), /Friday at 8 AM/);
+  assert.deepEqual(s.reminders.find(r => r.kind === 'packing'), packing);
+  const appointment = s.reminders.find(r => r.kind === 'appointment');
+  assert.equal(s.reminders.length, 2);
+  assert.equal(appointment.when, new Date(2026, 11, 4, 8).getTime());
+  const restored = migrate(JSON.parse(JSON.stringify(s)), now);
+  assert.equal(restored.reminders.find(r => r.kind === 'appointment').when, appointment.when);
+  assert.match(respond(restored, 'When is my next appointment?', 'en-IN', now), /Friday at 9 AM/);
+  const reordered = initial();
+  respond(reordered, 'Remind me 30 minutes before my appointment', 'en-IN', now);
+  const originalTime = reordered.reminders[0].when;
+  respond(reordered, 'Remind me Thursday evening to pack my diary', 'en-IN', now);
+  respond(reordered, 'Seven', 'en-IN', now);
+  respond(reordered, 'Actually, move the reminder to Wednesday at six in the evening', 'en-IN', now);
+  assert.equal(reordered.reminders.find(r => r.kind === 'appointment').when, originalTime);
+  assert.equal(new Date(reordered.reminders.find(r => r.kind === 'packing').when).getDay(), 3);
+});
+
+test('relative reminders do not guess context or silently schedule a past time', () => {
+  const now = new Date(2026, 11, 4, 8, 45);
+  const s = initial();
+  assert.match(respond(s, 'Remind me 30 minutes before', 'en-IN', now), /Which appointment/);
+  assert.equal(s.reminders.length, 0);
+  respond(s, 'When is my appointment?', 'en-IN', now);
+  assert.match(respond(s, 'Remind me 30 minutes or 4', 'en-IN', now), /Please repeat/);
+  assert.equal(s.reminders.length, 0);
+  assert.match(respond(s, 'Remind me 30 minutes before', 'en-IN', now), /already passed/);
+  assert.equal(s.reminders.length, 0);
+  assert.match(respond(s, 'Remind me 10 minutes before my appointment', 'en-IN', now), /Friday at 8:50 AM/);
+  assert.equal(s.reminders.length, 1);
+  respond(s, 'What does eGFR mean?', 'en-IN', now);
+  assert.match(respond(s, 'Remind me 5 minutes before', 'en-IN', now), /Which appointment/);
+  assert.equal(s.reminders[0].when, new Date(2026, 11, 4, 8, 50).getTime());
+  assert.match(respond(s, 'Remind me 0 minutes before my appointment', 'en-IN', now), /between one minute and 24 hours/);
+});
+
+test('a direct help request starts the simulated drill without treating task help as an emergency', () => {
+  const s = initial();
+  assert.match(respond(s, 'Sara, help me.', 'en-IN', friday10), /Demo drill only.*No ambulance has been dispatched/);
+  assert.equal(s.emergency.drill.events[0].key, 'dispatcher-request');
+  const misheard = initial();
+  assert.match(respond(misheard, 'Sir, help me.', 'en-IN', friday10), /Demo drill only/);
+  const routine = initial();
+  respond(routine, 'Help me with my appointment', 'en-IN', friday10);
+  assert.equal(routine.emergency.drill, null);
+});
+
 test('main acceptance: Telugu appointment, source line, reminder, correction, reload', () => {
   const s = initial();
   assert.match(respond(s, 'Sara, నా appointment ఎప్పుడు?', 'te-IN', friday10), /శుక్రవారం/);
@@ -166,11 +221,10 @@ test('emergency drill order, all four outcomes, and truthful statuses', () => {
       assert.equal(drill.stage, 'family');
       respond(s, `family ${family}`, 'en-IN', friday10);
       assert.equal(drill.active, false);
-      assert.equal(drill.dispatcherConfirmed, true);
+      assert.equal(drill.dispatcherConfirmed, false);
       assert.equal(drill.textSent, family === 'missed');
       assert.equal(drill.events.filter(e => e.key === 'family-text').length, family === 'missed' ? 1 : 0);
-      assert.equal(drill.events.at(-1).key, 'dispatcher-confirm');
-      assert.equal(drill.events.at(-1).status, 'confirmed');
+      assert.equal(drill.events.some(event => event.key === 'dispatcher-confirm'), false);
       assert.match(respond(s, 'When is my appointment?', 'en-IN', friday10), /Friday at 9 AM/);
     }
   }

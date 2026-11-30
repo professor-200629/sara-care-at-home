@@ -328,6 +328,15 @@ function makeReminder(state, kind, when, textEn, textTe) {
   return existing || reminder;
 }
 
+// These phrases refer to the appointment, not to a clock time.
+function appointmentOffset(text) {
+  const match = text.match(/^(?:actually[, ]+)?(?:please )?remind me (\d+|one|a|an|thirty|half an) (minute|minutes|hour|hours) before(?: (?:my |the )?(?:appointment|visit))?$/);
+  if (!match) return null;
+  const amount = { one: 1, a: 1, an: 1, thirty: 30, 'half an': 0.5 }[match[1]] ?? Number(match[1]);
+  const minutes = amount * (match[2].startsWith('hour') ? 60 : 1);
+  return { minutes, explicit: /(?:appointment|visit)$/.test(text) };
+}
+
 function reminderKind(text) {
   if (/tablet|medicine|dose|మందు|మాత్ర/.test(text)) return 'medicine';
   if (/diary|pack|డైరీ|సర్దు/.test(text)) return 'packing';
@@ -384,11 +393,11 @@ function startDrill(state, now, lang) {
   };
   state.emergency.drill = drill;
   addEvent(drill, 'dispatcher-request', 'request-sent',
-    'Simulated dispatcher: request sent. Dispatch is not confirmed yet.',
-    'అనుకరణ డిస్పాచర్: అభ్యర్థన పంపబడింది. ఇంకా నిర్ధారణ కాలేదు.');
+    'Simulated 112 dispatcher: request sent. Dispatch is not confirmed yet.',
+    'అనుకరణ 112 డిస్పాచర్: అభ్యర్థన పంపబడింది. ఇంకా నిర్ధారణ కాలేదు.');
   return s(
-    `Demo drill only. No ambulance has been dispatched. Simulated ambulance service request sent. Live location unavailable. Calling your neighbor ${neighbor.name}. Say neighbor answered or neighbor missed.`,
-    `ఇది డ్రిల్ మాత్రమే. అంబులెన్స్ పంపలేదు. అనుకరణ అంబులెన్స్ సేవకు అభ్యర్థన పంపాను. ప్రస్తుత స్థానం అందుబాటులో లేదు. మీ పొరుగువారు ${neighbor.name}కి అనుకరణ కాల్. పొరుగువారు స్పందించారు లేదా స్పందించలేదు అని చెప్పండి.`
+    `Demo drill only. No ambulance has been dispatched. Simulated request to 112 sent. Live location unavailable. Calling your neighbor ${neighbor.name}. Say neighbor answered or neighbor missed.`,
+    `ఇది డ్రిల్ మాత్రమే. అంబులెన్స్ పంపలేదు. అనుకరణ 112 సేవకు అభ్యర్థన పంపాను. ప్రస్తుత స్థానం అందుబాటులో లేదు. మీ పొరుగువారు ${neighbor.name}కి అనుకరణ కాల్. పొరుగువారు స్పందించారు లేదా స్పందించలేదు అని చెప్పండి.`
   );
 }
 
@@ -400,11 +409,6 @@ function finishDrill(state, lang, outcome, now) {
   drill.active = false;
   drill.stage = 'done';
   drill.endedAt = now.getTime();
-  addEvent(drill, 'dispatcher-confirm', 'confirmed',
-    'Simulated dispatcher confirmed an ambulance assignment. This remains a drill.',
-    'అనుకరణ డిస్పాచర్ అంబులెన్స్ కేటాయింపును నిర్ధారించింది. ఇది ఇప్పటికీ డ్రిల్ మాత్రమే.');
-  drill.dispatcherConfirmed = true;
-
   const update = contactMessage(state, family.name, lang);
   return (outcome === 'answered'
     ? s(`Simulated call answered. Sara says: ${update}`, `అనుకరణ కాల్‌కు స్పందించారు. సారా: ${update}`)
@@ -451,6 +455,7 @@ export function respond(state, input, lang = 'en-IN', now = new Date()) {
   const finish = (reply, intent, topic) => {
     const keepPending = ['reminder-ask-day', 'reminder-ask-time', 'reminder-ambiguous', 'reminder-invalid', 'reminder-past', 'reminder-correct', 'repeat'];
     if (state.pending?.kind === 'reminder' && !keepPending.includes(intent)) state.pending = null;
+    if (!['appointment', 'appointment-reminder', 'appointment-reminder-invalid', 'repeat'].includes(intent)) state.appointmentContext = null;
     state.doseContextUntil = ['prescription', 'dose-log', 'dose-duplicate', 'dose-query'].includes(intent)
       ? now.getTime() + PENDING_TIMEOUT_MS : 0;
     state.lastIntent = intent;
@@ -492,10 +497,13 @@ export function respond(state, input, lang = 'en-IN', now = new Date()) {
     if (state.lastIntent === 'dose-log' || state.lastIntent === 'dose-query') {
       return finish(s('Say “correct dose to 8 PM”, or say “undo dose”.', '“మందు సమయం 8 PM గా సరిచేయి” లేదా “మందు నమోదు తొలగించు” అని చెప్పండి.'), 'correct-help', 'medicine');
     }
-    if (state.reminders.length && (state.lastIntent === 'reminder-save' || state.lastIntent === 'reminder-move' || state.lastIntent === 'reminder-query')) {
-      const reminder = state.reminders[0];
+    if (state.lastIntent === 'appointment-reminder') {
+      return finish(s('Say “remind me one hour before my appointment”.', '“remind me one hour before my appointment” అని చెప్పండి.'), 'appointment-reminder-invalid');
+    }
+    if (state.reminders.some(r => r.kind !== 'appointment') && (state.lastIntent === 'reminder-save' || state.lastIntent === 'reminder-move' || state.lastIntent === 'reminder-query')) {
+      const reminder = state.reminders.find(r => r.kind !== 'appointment');
       state.pending = {
-        kind: 'reminder', reminderId: reminder.id, draft: {},
+        kind: 'reminder', reminderType: reminder.kind, reminderId: reminder.id, draft: {},
         expiresAt: now.getTime() + PENDING_TIMEOUT_MS
       };
       return finish(s('What day and time should I use instead?', 'బదులుగా ఏ రోజు, ఏ సమయం పెట్టాలి?'), 'reminder-correct', 'diary');
@@ -523,7 +531,8 @@ export function respond(state, input, lang = 'en-IN', now = new Date()) {
 
   // Emergency: "already called" must never start a second drill.
   const breathingHelp = /help.*trouble breathing|సహాయం.*ఊపిరి/.test(t);
-  if (breathingHelp || /ambulance|అంబులెన్స్|అంబులెన్సు/.test(t)) {
+  const emergencyHelp = /^(?:(?:sir|sarah)[, ]+)?(?:help me|help|సహాయం చేయి|సహాయం)$/.test(t);
+  if (breathingHelp || emergencyHelp || /ambulance|అంబులెన్స్|అంబులెన్సు/.test(t)) {
     if (/already|ఇప్పటికే/.test(t)) {
       if (drillActive) {
         drill.active = false;
@@ -539,7 +548,7 @@ export function respond(state, input, lang = 'en-IN', now = new Date()) {
       return finish(s(`The drill is already running. ${drill.stage === 'neighbor' ? 'Say neighbor answered or neighbor missed.' : 'Say family answered or family missed.'}`,
         `డ్రిల్ ఇప్పటికే నడుస్తోంది. ${drill.stage === 'neighbor' ? 'పొరుగువారు స్పందించారు లేదా స్పందించలేదు అని చెప్పండి.' : 'కుటుంబ సభ్యులు స్పందించారు లేదా స్పందించలేదు అని చెప్పండి.'}`), 'emergency-duplicate');
     }
-    if (breathingHelp || /call|send|need|పిల|కావాలి|కాల్/.test(t) || /chest|ఛాతీ|గుండె/.test(t)) {
+    if (breathingHelp || emergencyHelp || /call|send|need|పిల|కావాలి|కాల్/.test(t) || /chest|ఛాతీ|గుండె/.test(t)) {
       return finish(startDrill(state, now, lang), 'emergency-start', 'emergency');
     }
     return finish(s('For the demo say “call an ambulance”. No real call will be made.', 'డెమో కోసం “అంబులెన్స్ పిలువు” అని చెప్పండి. నిజమైన కాల్ చేయబడదు.'), 'emergency-help');
@@ -727,11 +736,38 @@ export function respond(state, input, lang = 'en-IN', now = new Date()) {
   }
 
   // Reminder flow. A pending draft only consumes time-like fragments.
+  const relativeAppointment = appointmentOffset(t);
+  if (relativeAppointment) {
+    const context = state.appointmentContext;
+    if (!relativeAppointment.explicit && (!context || context.expiresAt < now.getTime())) {
+      return finish(s('Which appointment? Ask when your appointment is first.', 'ఏ అపాయింట్మెంట్? ముందుగా మీ అపాయింట్మెంట్ ఎప్పుడో అడగండి.'), 'appointment-reminder-invalid');
+    }
+    if (!Number.isInteger(relativeAppointment.minutes) || relativeAppointment.minutes < 1 || relativeAppointment.minutes > 1440) {
+      return finish(s('Please choose between one minute and 24 hours before the appointment.', 'అపాయింట్మెంట్‌కు ఒక నిమిషం నుంచి 24 గంటల ముందు సమయం చెప్పండి.'), 'appointment-reminder-invalid');
+    }
+    const visit = relativeAppointment.explicit ? visitDate(now) : new Date(context.visitAt);
+    const due = new Date(visit.getTime() - relativeAppointment.minutes * 60000);
+    if (visit <= now || due <= now) {
+      return finish(s('That reminder time has already passed. Please choose a shorter time before the appointment.', 'ఆ గుర్తు సమయం ఇప్పటికే గడిచింది. అపాయింట్మెంట్‌కు ముందు తక్కువ సమయం ఎంచుకోండి.'), 'appointment-reminder-invalid');
+    }
+    const existing = state.reminders.find(r => r.kind === 'appointment');
+    const reminder = makeReminder(state, 'appointment', due, 'Your clinic appointment is coming up', 'మీ క్లినిక్ అపాయింట్మెంట్ త్వరలో ఉంది');
+    state.appointmentContext = { visitAt: visit.getTime(), expiresAt: now.getTime() + PENDING_TIMEOUT_MS };
+    const when = formatWhen(reminder.when, lang);
+    return finish(s(`${existing ? 'Updated your appointment reminder' : 'Set your appointment reminder'} for ${when}. Your clinic visit is unchanged.`, `మీ అపాయింట్మెంట్ గుర్తును ${when}కి ${existing ? 'మార్చాను' : 'పెట్టాను'}. క్లినిక్ అపాయింట్మెంట్ మారలేదు.`), 'appointment-reminder', 'visit');
+  }
+  if (state.appointmentContext?.expiresAt >= now.getTime() && /\bremind\b.*\b(?:minutes?|hours?)\b/.test(t)) {
+    return finish(s('Please repeat, for example “remind me 30 minutes before”.', 'మళ్లీ చెప్పండి. ఉదాహరణకు “remind me 30 minutes before” అని చెప్పండి.'), 'appointment-reminder-invalid');
+  }
   if (/remind|reminder|move|change|reschedule|గుర్తు|రిమైండర్/.test(t) || (state.pending && state.pending.kind === 'reminder' && isTimeFragment(t))) {
     const moving = /move|change|reschedule|మార్చు/.test(t);
     const pending = state.pending?.kind === 'reminder' ? state.pending : null;
     const draft = pending ? { ...pending.draft } : {};
-    const kind = moving && state.reminders[0] ? state.reminders[0].kind : pending?.reminderType || reminderKind(t);
+    const ordinaryReminder = state.reminders.find(r => r.kind !== 'appointment');
+    if (moving && (/appointment|clinic|visit|అపాయింట్/.test(t) || (!ordinaryReminder && state.reminders.some(r => r.kind === 'appointment')))) {
+      return finish(s('To change it, say “remind me one hour before my appointment”.', 'మార్చడానికి “remind me one hour before my appointment” అని చెప్పండి.'), 'appointment-reminder-invalid');
+    }
+    const kind = moving && ordinaryReminder ? ordinaryReminder.kind : pending?.reminderType || reminderKind(t);
     const parsed = parseTime(t);
     if (parsed.invalid) {
       return finish(s('Please give a time between 1 and 12, with morning or evening.', 'దయచేసి ఉదయం లేదా సాయంత్రం అని, 1 నుండి 12 మధ్య సమయం చెప్పండి.'), 'reminder-invalid', 'diary');
@@ -784,6 +820,7 @@ export function respond(state, input, lang = 'en-IN', now = new Date()) {
   }
 
   if (/appointment|clinic|visit|follow.?up|అపాయింట్|క్లినిక్|శుక్రవారం/.test(t)) {
+    state.appointmentContext = { visitAt: visitDate(now).getTime(), expiresAt: now.getTime() + PENDING_TIMEOUT_MS };
     return finish(s('Your clinic visit is Friday at 9 AM. Bring your blood pressure diary.', 'మీ క్లినిక్ అపాయింట్మెంట్ శుక్రవారం ఉదయం 9 గంటలకు. మీ బీపీ డైరీ తీసుకురండి.'), 'appointment', 'visit');
   }
 
@@ -834,7 +871,7 @@ export function migrate(raw, now = new Date()) {
     if (Array.isArray(raw.reminders)) {
       state.reminders = raw.reminders.slice(0, 20).map((r, i) => ({
         id: cleanText(r?.id, 80) || `rem-m${i}`,
-        kind: ['packing', 'medicine', 'other'].includes(r?.kind) ? r.kind : 'other',
+        kind: ['packing', 'medicine', 'appointment', 'other'].includes(r?.kind) ? r.kind : 'other',
         when: cleanTime(r?.when) || 0,
         text: {
           en: cleanText(r?.text?.en, 200) || 'Sara reminder',
