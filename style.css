@@ -101,6 +101,18 @@ main { max-width: 1180px; margin: auto; padding: 2rem max(4vw, 1rem) 1rem; paddi
 }
 .orb i { display: block; width: 100%; height: 100%; border-radius: 50%; animation: breathe 5s ease-in-out infinite; }
 @keyframes breathe { 50% { transform: scale(1.05); opacity: .85; } }
+/* Voice states: each one looks different, and the status pill always names it in words. */
+.orb { position: relative; transition: transform .3s ease; }
+.orb::before, .orb::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; opacity: 0; }
+[data-state="listening"] .orb::before, [data-state="listening"] .orb::after { border: 3px solid var(--accent-ink); animation: ripple 1.8s ease-out infinite; }
+[data-state="listening"] .orb::after { animation-delay: .9s; }
+[data-state="transcribing"] .orb::before { inset: -10px; opacity: 1; border: 4px solid transparent; border-top-color: var(--accent-ink); border-right-color: var(--accent-ink); animation: spin 1s linear infinite; }
+[data-state="transcribing"] .orb i { animation: none; opacity: .7; }
+[data-state="speaking"] .orb i { animation: talk .45s ease-in-out infinite alternate; }
+[data-state="listening"] #status, [data-state="speaking"] #status, [data-state="transcribing"] #status { background: var(--accent-ink); color: #173f32; border-color: var(--accent-ink); font-weight: 700; }
+@keyframes ripple { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.7); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes talk { from { transform: scale(.96); } to { transform: scale(1.1); } }
 .conversation h2 { font-size: clamp(1.4rem, 3vw, 2.1rem); max-width: 34ch; margin: .6rem auto; color: #fff; }
 .conversation .heard { color: #d3e1d6; font-style: italic; min-height: 1.6rem; }
 .voice-row { display: flex; align-items: center; justify-content: center; gap: .8rem; flex-wrap: wrap; margin: .4rem 0; }
@@ -175,6 +187,23 @@ dialog::backdrop { background: #0b1a14aa; }
   .language select { flex: 1; }
   main { padding-top: 1.2rem; }
   .conversation { min-height: 26rem; }
+}
+/* Phone: the voice companion is the first thing on screen. */
+@media (max-width: 600px) {
+  main { display: flex; flex-direction: column; gap: 1rem; padding-top: .8rem; }
+  main > .grid { order: -1; margin-top: 0; }
+  .intro h1 { font-size: 1.7rem; }
+  .intro > p:not(.disclaimer) { display: none; }
+  header { padding-block: .5rem; }
+  .header-controls { flex-wrap: nowrap; }
+  .language > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .language { width: auto; flex: 1.3; }
+  .header-controls .ghost { font-size: .82rem; padding: .4rem .5rem; line-height: 1.15; }
+  .conversation { min-height: 0; }
+  .orb { width: 7rem; height: 7rem; margin-top: 1.2rem; }
+  #mic { min-height: 56px; font-size: 1.1rem; }
+  .conversation .examples { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; margin-inline: -1rem; padding: 0 1rem .3rem; scroll-snap-type: x proximity; }
+  .conversation .examples button { flex: none; scroll-snap-align: start; }
 }
 @media (max-width: 480px) {
   .brand { font-size: 2rem; }

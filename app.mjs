@@ -409,7 +409,10 @@ function draw() {
   drawDrill();
 }
 
-function setStatus(key) { $('status').textContent = t(key); }
+function setStatus(key) {
+  $('status').textContent = t(key);
+  document.querySelector('.conversation').dataset.state = key; // drives the orb's listening, thinking and speaking looks
+}
 
 function loadVoices() {
   voices = synth ? synth.getVoices() : [];
