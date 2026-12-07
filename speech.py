@@ -9,6 +9,7 @@ import json
 import os
 import threading
 import time
+import wave
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
 
@@ -26,6 +27,20 @@ models = {}
 statuses = {"en": "loading", "te": "loading"}
 lock = threading.Lock()
 
+# Natural reply voices (Piper, local, free). Override with SARA_VOICE_EN / SARA_VOICE_TE.
+VOICE_REPO = "rhasspy/piper-voices"
+VOICE_REVISION = os.environ.get("SARA_VOICE_REVISION", "main")
+VOICE_FILES = {
+    "te": os.environ.get("SARA_VOICE_TE", "te/te_IN/padmavathi/medium/te_IN-padmavathi-medium"),
+    "en": os.environ.get("SARA_VOICE_EN", "en/en_US/lessac/medium/en_US-lessac-medium"),
+}
+# Slightly slower than default so older listeners can follow.
+VOICE_PACE = float(os.environ.get("SARA_VOICE_PACE", "1.12"))
+MAX_SPEAK_CHARS = 1200
+voices = {}
+voice_statuses = {"en": "loading", "te": "loading"}
+voice_lock = threading.Lock()
+
 
 try:
     from faster_whisper import WhisperModel
@@ -36,6 +51,41 @@ except Exception as error:  # missing optional local dependencies
     av = None
     statuses = dict.fromkeys(statuses, "unavailable")
     print(f"Sara speech dependency error: {type(error).__name__}", flush=True)
+
+try:
+    try:
+        from piper_tts import PiperVoice, SynthesisConfig
+    except ImportError:
+        from piper import PiperVoice, SynthesisConfig
+except Exception as error:  # optional: replies fall back to eSpeak NG
+    PiperVoice = None
+    voice_statuses = dict.fromkeys(voice_statuses, "unavailable")
+    print(f"Sara voice dependency error: {type(error).__name__}", flush=True)
+
+
+def load_voice(language):
+    if PiperVoice is None:
+        return
+    try:
+        base = VOICE_FILES[language]
+        root = snapshot_download(
+            VOICE_REPO, revision=VOICE_REVISION,
+            allow_patterns=[base + ".onnx", base + ".onnx.json"],
+        )
+        voices[language] = PiperVoice.load(os.path.join(root, base + ".onnx"))
+        voice_statuses[language] = "ready"
+        print(f"Sara voice ready ({language}).", flush=True)
+    except Exception as error:
+        voice_statuses[language] = "unavailable"
+        print(f"Sara {language} voice error: {type(error).__name__}", flush=True)
+
+
+def synthesize(language, text):
+    """Return WAV bytes for one short reply. Text is never stored."""
+    buffer = io.BytesIO()
+    with wave.open(buffer, "wb") as out:
+        voices[language].synthesize_wav(text, out, syn_config=SynthesisConfig(length_scale=VOICE_PACE))
+    return buffer.getvalue()
 
 
 def load_model(language):
@@ -93,6 +143,7 @@ class Handler(BaseHTTPRequestHandler):
             "status": status,
             "detail": f"Local {language} speech: {status}.",
             "model": TELUGU_MODEL if language == "te" else MODEL_NAME,
+            "voice": voice_statuses[language],
             "uptime": int(time.time() - STARTED),
         }
         if path == "/health":
@@ -101,6 +152,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         request = urlsplit(self.path)
+        if request.path == "/speak":
+            return self.speak()
         if request.path != "/transcribe":
             return self.reply(404, {"error": "Not found."})
         if not self.authorized():
@@ -155,6 +208,37 @@ class Handler(BaseHTTPRequestHandler):
         finally:
             lock.release()
 
+    def speak(self):
+        if not self.authorized():
+            return self.reply(401, {"error": "Unauthorized."})
+        language = requested_language(self.path)
+        if voice_statuses[language] != "ready":
+            return self.reply(503, {"error": "Natural voice is not ready."})
+        try:
+            size = int(self.headers.get("Content-Length", 0))
+        except ValueError:
+            size = 0
+        if not 0 < size <= 8192:
+            return self.reply(413, {"error": "Use a shorter reply."})
+        text = self.rfile.read(size).decode("utf-8", "replace").strip()
+        if not text or len(text) > MAX_SPEAK_CHARS:
+            return self.reply(413, {"error": "Use a shorter reply."})
+        if not voice_lock.acquire(timeout=6):
+            return self.reply(429, {"error": "Voice busy."})
+        try:
+            wav = synthesize(language, text)
+        except Exception:
+            return self.reply(500, {"error": "Voice failed."})
+        finally:
+            voice_lock.release()
+        self.send_response(200)
+        self.send_header("Content-Type", "audio/wav")
+        self.send_header("Content-Length", str(len(wav)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.end_headers()
+        self.wfile.write(wav)
+
     def log_message(self, format, *args):
         pass
 
@@ -167,5 +251,6 @@ class Server(ThreadingHTTPServer):
 if __name__ == "__main__":
     for language in statuses:
         threading.Thread(target=load_model, args=(language,), daemon=True).start()
+        threading.Thread(target=load_voice, args=(language,), daemon=True).start()
     print(f"Sara speech service on http://{BIND}:{PORT}", flush=True)
     Server((BIND, PORT), Handler).serve_forever()

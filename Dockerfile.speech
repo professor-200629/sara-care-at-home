@@ -5,7 +5,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     SARA_SPEECH_BIND=0.0.0.0 \
     SARA_SPEECH_PORT=3031 \
     SARA_MODEL=base
-RUN pip install --no-cache-dir faster-whisper==1.2.1 \
+RUN pip install --no-cache-dir faster-whisper==1.2.1 piper-tts==1.9.0 \
     && useradd --create-home --uid 10001 sara \
     && mkdir -p /models \
     && chown -R sara:sara /models

@@ -166,3 +166,28 @@ test('local playback rejects cross-origin and oversized text before synthesis', 
     assert.equal((await fetch(url, { method: 'POST', body: 'a'.repeat(8193) })).status, 413);
   } finally { await close(server); }
 });
+
+test('playback prefers the natural voice from the speech service and passes the token', async () => {
+  const seen = [];
+  const voice = http.createServer((req, res) => {
+    const chunks = [];
+    req.on('data', c => chunks.push(c));
+    req.on('end', () => {
+      seen.push({ url: req.url, token: req.headers['x-sara-token'], text: Buffer.concat(chunks).toString('utf8') });
+      res.writeHead(200, { 'Content-Type': 'audio/wav' }).end(Buffer.from('RIFFfake'));
+    });
+  });
+  const speechUrl = await listen(voice);
+  const sara = createServer({ speechUrl, speechToken: 'secret' });
+  const base = await listen(sara);
+  try {
+    const res = await fetch(base + '/api/playback?lang=te', { method: 'POST', body: 'మీ అపాయింట్‌మెంట్ శుక్రవారం' });
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get('x-sara-voice'), 'natural');
+    assert.equal(Buffer.from(await res.arrayBuffer()).toString(), 'RIFFfake');
+    assert.deepEqual(seen, [{ url: '/speak?lang=te', token: 'secret', text: 'మీ అపాయింట్‌మెంట్ శుక్రవారం' }]);
+  } finally {
+    await close(sara);
+    await close(voice);
+  }
+});

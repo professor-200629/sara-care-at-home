@@ -111,13 +111,27 @@ export function createServer(options = {}) {
     }
 
     if (playback) {
+      const langCode = url.searchParams.get('lang') === 'te' ? 'te' : 'en';
+      // Prefer the natural local voice in the speech service; eSpeak NG is the fallback.
+      try {
+        const headers = { 'Content-Type': 'text/plain; charset=utf-8' };
+        if (speechToken) headers['X-Sara-Token'] = speechToken;
+        const upstream = await fetch(speechUrl + '/speak?lang=' + langCode, {
+          method: 'POST', headers, body: Buffer.concat(chunks), signal: AbortSignal.timeout(15000)
+        });
+        if (upstream.ok && (upstream.headers.get('content-type') || '').startsWith('audio/')) {
+          const wav = Buffer.from(await upstream.arrayBuffer());
+          res.writeHead(200, { ...SECURITY_HEADERS, 'Cache-Control': 'no-store', 'Content-Type': 'audio/wav', 'X-Sara-Voice': 'natural' });
+          return res.end(wav);
+        }
+      } catch { /* speech service down: use eSpeak NG */ }
       if (synthesizing) return sendJson(res, 429, { error: 'Playback busy.' });
       synthesizing = true;
-      const child = execFile('espeak-ng', ['--stdout', '--stdin', '-v', url.searchParams.get('lang') === 'te' ? 'te' : 'en', '-s', '155'],
+      const child = execFile('espeak-ng', ['--stdout', '--stdin', '-v', langCode, '-s', '155'],
         { encoding: 'buffer', timeout: 8000, maxBuffer: 12 * 1024 * 1024 }, (error, wav) => {
           synthesizing = false;
           if (error) return sendJson(res, 503, { error: 'Local playback unavailable.' });
-          res.writeHead(200, { ...SECURITY_HEADERS, 'Cache-Control': 'no-store', 'Content-Type': 'audio/wav' }).end(wav);
+          res.writeHead(200, { ...SECURITY_HEADERS, 'Cache-Control': 'no-store', 'Content-Type': 'audio/wav', 'X-Sara-Voice': 'espeak' }).end(wav);
         });
       child.stdin.on('error', () => {}); // Missing optional binary closes stdin.
       child.stdin.end(Buffer.concat(chunks));

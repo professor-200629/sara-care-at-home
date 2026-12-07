@@ -483,6 +483,26 @@ function speak(text) {
       done();
     }
   };
+  const deviceVoice = () => {
+    if (token !== generation) return;
+    clearPlayer();
+    if (phone) {
+      phonePlayback = { done, fallback: () => { $('notice').textContent = t('ttsError'); done(); } };
+      phone.speak(token, lang, text);
+      return;
+    }
+    const v = voices.find(x => x.lang.replace('_', '-').toLowerCase().startsWith(lang.slice(0, 2)));
+    if (!synth || !v) { $('notice').textContent = t('ttsError'); done(); return; }
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang; u.rate = 0.94; u.voice = v; u.onend = done;
+    u.onerror = () => { $('notice').textContent = t('ttsError'); done(); };
+    synth.speak(u);
+  };
+  // The natural local voice sounds best: use it first when the speech service has it ready.
+  if (speechInfo.voice === 'ready') {
+    naturalPlayback(token, text, done, deviceVoice);
+    return;
+  }
   if (phone) {
     phonePlayback = { done, fallback: localPlayback };
     phone.speak(token, lang, text);
@@ -497,6 +517,21 @@ function speak(text) {
   utterance.onend = done;
   utterance.onerror = localPlayback;
   synth.speak(utterance);
+}
+
+async function naturalPlayback(token, text, done, fallback) {
+  try {
+    const res = await fetch('/api/playback?lang=' + lang.slice(0, 2), { method: 'POST', body: text });
+    if (!res.ok || res.headers.get('X-Sara-Voice') !== 'natural') throw new Error('voice');
+    const blob = await res.blob();
+    if (token !== generation) return;
+    player = new Audio(URL.createObjectURL(blob));
+    player.onended = () => { if (token === generation) { clearPlayer(); done(); } };
+    player.onerror = () => { if (token === generation) fallback(); };
+    await player.play();
+  } catch {
+    if (token === generation) fallback();
+  }
 }
 
 function submit(raw, source = 'typed') {
