@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- true only in the test build (app/src/logtexts): no text leaves the phone, it is written into the log. -->
+    <bool name="texts_only_in_log">false</bool>
+</resources>

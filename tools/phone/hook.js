@@ -1,0 +1,3 @@
+if(!window.__log){window.__log=[];const f=window.saraNativeEvent;window.saraNativeEvent=e=>{const o=typeof e==='string'?JSON.parse(e):e; if(o.type==='stt'&&o.state!=='level')window.__log.push([Math.round(performance.now()),o.state,o.error??(o.text?o.text.length+' letters':''),o.offline??'']); if(o.type==='tts'||o.type==='location'||o.type==='permissions')window.__log.push([Math.round(performance.now()),o.type,o.state??o.error??'']); return f(e)};
+const b=document.body; b.addEventListener('pointerdown',()=>window.__log.push([Math.round(performance.now()),'TAP']),true)}
+window.__log.length=0; return 'hooked'

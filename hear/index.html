@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#F2F2F5">
+<title>Sara</title>
+<!-- Sara's "Hear Sara" page. The emergency text links here; everything it shows comes from the part after # in the link,
+     which the browser never sends to the server. No outside requests at all: no fonts, no analytics (the CSP above enforces it). -->
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #F2F2F5; --card: #FFFFFF; --ink: #111114; --ink-2: #5C5C66; --bad: #B4231B;
+    --go: linear-gradient(#FFC3A4, #FF9674);
+    /* Same letters as the app's final look: the phone's own (Roboto on Android), which also has Telugu. */
+    font: 18px/1.45 system-ui, Roboto, 'Noto Sans Telugu', 'Nirmala UI', sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body { margin: 0; }
+  main { max-width: 520px; margin: 0 auto; padding: calc(28px + env(safe-area-inset-top, 0px)) 20px calc(36px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 16px; }
+  [hidden] { display: none !important; }
+  .top { display: flex; align-items: center; gap: 10px; }
+  .tag { color: var(--bad); font-weight: 700; }
+  h1 { font-size: 28px; line-height: 1.2; margin: 0 0 4px; font-weight: 700; letter-spacing: -.01em; }
+  .msg { background: var(--card); border-radius: 22px; padding: 20px; box-shadow: 0 1px 2px rgba(16, 16, 24, .04), 0 8px 24px -14px rgba(16, 16, 24, .14); }
+  .msg p { margin: 0 0 12px; }
+  .msg p:last-child { margin: 0; font-weight: 700; }
+  .key { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 64px; padding: 0 20px; border: 0; border-radius: 28px;
+         font: inherit; font-size: 20px; font-weight: 700; color: var(--ink); text-decoration: none; cursor: pointer; }
+  #hear { background: var(--go); }
+  #map { background: var(--card); box-shadow: inset 0 0 0 1.5px rgba(17, 17, 20, .18); }
+  .key svg { flex: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+  .small { color: var(--ink-2); margin: 4px 0 0; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .key { transition: transform .15s cubic-bezier(.2, .8, .2, 1); }
+    .key:active { transform: scale(.97); }
+  }
+</style>
+</head>
+<body>
+<main id="ok" hidden>
+  <div class="top">
+    <svg width="36" height="36" viewBox="0 0 100 100" fill="none" stroke-width="17" stroke-linecap="round" aria-hidden="true">
+      <path d="M50 50a18 18 0 1 1 0 36c-7.5 0-13.5-4-16.5-10" stroke="#9DB8FF"/>
+      <path d="M50 50a18 18 0 1 1 0-36c7.5 0 13.5 4 16.5 10" stroke="#FFB27F"/>
+    </svg>
+    <span class="tag" id="tag"></span>
+  </div>
+  <h1 id="title"></h1>
+  <div class="msg" id="msg" aria-live="polite"></div>
+  <button class="key" id="hear" type="button" hidden>
+    <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.8 9.4v5.2h3.4l5 4.2V5.2l-5 4.2z"/><path d="M15.8 9.2a4 4 0 0 1 0 5.6M18.4 6.6a7.6 7.6 0 0 1 0 10.8"/></svg>
+    <span id="hearText"></span>
+  </button>
+  <p class="small" id="mute" hidden></p>
+  <a class="key" id="map" hidden rel="noopener noreferrer">
+    <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.2c4.6-4.6 7-8 7-11.2a7 7 0 1 0-14 0c0 3.2 2.4 6.6 7 11.2z"/><circle cx="12" cy="10" r="2.4"/></svg>
+    <span id="mapText"></span>
+  </a>
+  <p class="small" id="app"></p>
+</main>
+
+<main id="broken" hidden>
+  <h1>This link is incomplete.</h1>
+  <p>Please call the person who sent it.</p>
+  <h1 lang="te">ఈ లింక్ పూర్తిగా లేదు.</h1>
+  <p lang="te">దయచేసి దీన్ని పంపిన వారికి ఫోన్ చేయండి.</p>
+</main>
+
+<noscript><main><p>Please turn on JavaScript to read this message. Or call the person who sent it.</p></main></noscript>
+
+<script>
+// The decoder must stay the same as readHear in app/src/emergency/hear.ts (hear.test.ts runs both on the same links).
+// decode:start
+function readHear(hash) {
+  try {
+    var bin = atob(hash.replace(/^#/, '').replace(/-/g, '+').replace(/_/g, '/'))
+    var o = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(bin, function (c) { return c.charCodeAt(0) })))
+    if (!o || typeof o.n !== 'string' || !o.n.trim() || typeof o.r !== 'string' || !Number.isFinite(o.t)) return null
+    var d = { name: o.n.slice(0, 60), reason: o.r.slice(0, 200), at: o.t * 60000, lang: o.l === 'te' ? 'te' : 'en' }
+    if (Number.isFinite(o.a) && Number.isFinite(o.o) && Math.abs(o.a) <= 90 && Math.abs(o.o) <= 180) {
+      d.lat = o.a
+      d.lon = o.o
+      if (Number.isFinite(o.c) && o.c >= 0) d.accuracy = o.c
+      if (Number.isFinite(o.p)) d.placeAt = o.p * 60000
+    }
+    if (typeof o.d === 'string' && o.d.trim()) d.address = o.d.slice(0, 100)
+    return d
+  } catch (e) {
+    return null
+  }
+}
+// decode:end
+
+(function () {
+  var d = readHear(location.hash)
+  if (!d) { document.getElementById('broken').hidden = false; return }
+  var te = d.lang === 'te', P = function (en, tel) { return te ? tel : en }
+  var $ = function (id) { return document.getElementById(id) }
+  var n = d.name.trim(), reason = d.reason.trim().replace(/[.!?।]+$/, '')
+
+  // A time the way Sara says it in the app: "9:41 AM", "ఉదయం 9:41"; with the day when it is not today.
+  function clock(ms) {
+    var x = new Date(ms), h = x.getHours(), m = String(x.getMinutes()).padStart(2, '0'), h12 = h % 12 || 12
+    return te ? (h < 12 ? 'ఉదయం' : h < 16 ? 'మధ్యాహ్నం' : h < 19 ? 'సాయంత్రం' : 'రాత్రి') + ' ' + h12 + ':' + m
+      : h12 + ':' + m + ' ' + (h < 12 ? 'AM' : 'PM')
+  }
+  function day(ms) {
+    var x = new Date(ms)
+    return x.toDateString() === new Date().toDateString() ? '' : x.toLocaleDateString(te ? 'te-IN' : 'en-IN', { day: 'numeric', month: 'long' })
+  }
+  function when(ms) { var dd = day(ms); return te ? (dd ? dd + ' ' : '') + clock(ms) + ' గంటలకు' : (dd ? 'On ' + dd + ' at ' : 'At ') + clock(ms) }
+  function from(ms) { var dd = day(ms); return (dd ? dd + ', ' : '') + clock(ms) }
+
+  var place = d.lat != null
+  var dist = d.accuracy == null ? '' : d.accuracy < 1000 ? Math.round(d.accuracy) + P(' metres', ' మీటర్ల') : (d.accuracy / 1000).toFixed(1) + P(' kilometres', ' కిలోమీటర్ల')
+
+  // What Sara says, made to be heard. Sara sent the alert in every case (also when nobody answered a check), so the
+  // sentence says that, not "the person asked". Never a word about an ambulance coming, no diagnosis, no advice but go or call.
+  var lines = [
+    P('Hello. I am Sara, the health companion app of ' + n + '.', 'నమస్కారం. నేను సారా, ' + n + ' ఫోన్‌లోని ఆరోగ్య సహాయకురాలిని.'),
+    P(when(d.at) + ', I asked for help for ' + n + '.', when(d.at) + ' ' + n + ' కోసం సహాయం కోరాను.') + (reason ? P(' Reason: ', ' కారణం: ') + reason + '.' : ''),
+  ]
+  if (d.address) lines.push(P('The saved address is: ', 'సేవ్ చేసిన చిరునామా: ') + d.address + '.')
+  if (place) lines.push(P('The map button shows where the phone was' + (dist ? ', within about ' + dist : '') + '.',
+    'మ్యాప్ బటన్ ఫోన్ ఉన్న చోటు చూపిస్తుంది' + (dist ? ', సుమారు ' + dist + ' తేడాతో' : '') + '.'))
+  if (place && d.placeAt != null && d.at - d.placeAt > 2 * 60000) lines.push(P('This place is from ' + from(d.placeAt) + ' and may be old.', 'ఈ చోటు ' + from(d.placeAt) + ' నాటిది, ఇప్పుడు మారి ఉండవచ్చు.'))
+  if (!place && !d.address) lines.push(P('I do not know the place.', 'చోటు నాకు తెలియదు.'))
+  lines.push(P('Please go to ' + n + ' now, or call ' + n + '.', 'దయచేసి ఇప్పుడే ' + n + ' దగ్గరికి వెళ్ళండి, లేదా ' + n + ' కి ఫోన్ చేయండి.'))
+
+  document.documentElement.lang = d.lang
+  $('tag').textContent = P('Emergency', 'అత్యవసరం')
+  $('title').textContent = P('Sara, health companion of ' + n, 'సారా, ' + n + ' ఆరోగ్య సహాయి')
+  lines.slice(1).forEach(function (t) { var p = document.createElement('p'); p.textContent = t; $('msg').appendChild(p) })
+  $('app').textContent = P('Sara is an app. She cannot see whether an ambulance is coming.', 'సారా ఒక యాప్. అంబులెన్స్ వస్తోందో లేదో ఆమె చూడలేదు.')
+  if (place) {
+    $('map').href = 'https://www.google.com/maps/search/?api=1&query=' + d.lat + ',' + d.lon
+    $('mapText').textContent = P('Open map', 'మ్యాప్ తెరవండి')
+    $('map').hidden = false
+  }
+  $('ok').hidden = false
+
+  // The voice: browsers speak only after a tap. A female en-IN / te-IN voice when the phone has one, else that language's default.
+  var synth = window.speechSynthesis
+  if (!synth || !window.SpeechSynthesisUtterance) return // no speech here: the text above stays
+  var want = te ? 'te-IN' : 'en-IN', speaking = false, btn = $('hear'), label = $('hearText')
+  function voice() {
+    var vs = synth.getVoices().filter(function (v) { return v.lang.replace('_', '-').toLowerCase() === want.toLowerCase() })
+    return vs.filter(function (v) { return /female|woman/i.test(v.name) })[0] || vs.filter(function (v) { return !/\bmale\b/i.test(v.name) })[0] || vs[0] || null
+  }
+  function done() { speaking = false; label.textContent = P('Hear Sara', 'సారా మాట వినండి') }
+  synth.getVoices() // starts loading the list, so it is ready at the tap
+  done()
+  btn.hidden = false
+  btn.addEventListener('click', function () {
+    var was = speaking
+    synth.cancel()
+    done()
+    if (was) return // the same key stops her
+    speaking = true
+    label.textContent = P('Stop', 'ఆపండి')
+    var v = voice()
+    lines.forEach(function (t, i) { // one sentence at a time: some browsers stop a long text after about 15 seconds
+      var u = new SpeechSynthesisUtterance(t)
+      u.lang = want
+      if (v) u.voice = v
+      u.rate = 0.9
+      if (i === lines.length - 1) u.onend = done
+      u.onerror = function (e) {
+        if (e.error === 'canceled' || e.error === 'interrupted') return
+        $('mute').textContent = P('This phone could not read it aloud. Please read the message above.', 'ఈ ఫోన్ దీన్ని చదివి వినిపించలేకపోయింది. దయచేసి పైన ఉన్న మెసేజ్ చదవండి.')
+        $('mute').hidden = false
+        synth.cancel()
+        done()
+      }
+      synth.speak(u)
+    })
+  })
+})()
+</script>
+</body>
+</html>

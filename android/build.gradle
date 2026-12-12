@@ -1,26 +1,15 @@
-plugins { id 'com.android.application' version '9.1.0' }
-
-def bundledPages = tasks.register('bundleSara', Sync) {
-    from('..') { include 'index.html', 'app.mjs', 'audio.mjs', 'care.mjs', 'style.css', 'icon.svg', 'manifest.webmanifest' }
-    into(layout.buildDirectory.dir('generated/saraAssets'))
-}
-android {
-    namespace 'org.saracare.home'
-    compileSdk 36
-    defaultConfig {
-        applicationId 'org.saracare.home'
-        minSdk 26
-        targetSdk 35
-        versionCode 2
-        versionName '1.1-demo'
-    }
-    buildTypes {
-        phoneQa {
-            initWith debug
-            applicationIdSuffix '.qa'
-            matchingFallbacks = ['debug']
+// AGP 9.1.0 asks for Kotlin Gradle plugin 2.2.10; use the 2.2.21 already on this laptop so the build works offline.
+// (Same workaround as AuraHealth. The app itself is plain Java with no dependencies.)
+buildscript {
+    configurations.classpath {
+        resolutionStrategy.eachDependency { details ->
+            if (details.requested.group == "org.jetbrains.kotlin" && details.requested.version == "2.2.10") {
+                details.useVersion("2.2.21")
+            }
         }
     }
-    sourceSets.main.assets.srcDir('build/generated/saraAssets')
 }
-tasks.named('preBuild').configure { dependsOn(bundledPages) }
+
+plugins {
+    id "com.android.application" version "9.1.0" apply false
+}

@@ -1,0 +1,1401 @@
+[
+  {
+    "who": "Narsamma, 68, farm widow, Siddipet, speaks Telugu",
+    "lang": "te",
+    "q": "మోకాళ్ళు పట్టేసినయ్ బిడ్డా, కూసుంటే లేవస్తలేదు లేస్తే కూసోస్తలేదు",
+    "expect": "knee-joint-pain"
+  },
+  {
+    "who": "Narsamma, 68, farm widow, Siddipet, speaks Telugu",
+    "lang": "te",
+    "q": "రాత్రి పొద్దు కన్ను మూతపడ్తలేదు, రెండు గంటలకే మెలకువ అయితది",
+    "expect": "sleep-problems"
+  },
+  {
+    "who": "Subbarao, 71, retired clerk, Guntur",
+    "lang": "en",
+    "q": "some weight is sitting on my chest since half an hour, left hand also pulling and shirt is wet with sweat, don't disturb my son he is in office",
+    "expect": "emergency"
+  },
+  {
+    "who": "Subbarao, 71, retired clerk, Guntur",
+    "lang": "en",
+    "q": "I am getting up four five times in night and then standing there long time in bathroom for few drops only",
+    "expect": "prostate-urine-men"
+  },
+  {
+    "who": "Sravya, 24, software tester, Hyderabad",
+    "lang": "en",
+    "q": "half of my head is beating like a drum and even the tube light is irritating me I feel like vomiting",
+    "expect": "migraine",
+    "alt": [
+      "headache"
+    ]
+  },
+  {
+    "who": "Sravya, 24, software tester, Hyderabad",
+    "lang": "en",
+    "q": "my parting is becoming wider day by day and the bathroom drain is full every time I wash",
+    "expect": "hair-fall"
+  },
+  {
+    "who": "Obulesu, 55, groundnut farmer, Anantapur, speaks Telugu",
+    "lang": "te",
+    "q": "కాళ్ళు మొద్దుబారినట్టు ఉండాయి, చెప్పు జారిపోయినా తెలీట్లేదప్పా, సుగర్ ఉండాది నాకు",
+    "expect": "numbness-tingling",
+    "alt": [
+      "diabetes",
+      "amber"
+    ]
+  },
+  {
+    "who": "Obulesu, 55, groundnut farmer, Anantapur, speaks Telugu",
+    "lang": "te",
+    "q": "బీడీలు మానేయాలని ఉండాది, రెండు దినాలు ఆపితే మనసు నిలబడదు",
+    "expect": "quit-smoking-alcohol"
+  },
+  {
+    "who": "Fathima, 30, new mother, Kurnool",
+    "lang": "mixed",
+    "q": "feeding istunte left side antha gatti ga ayyi red ga undi, chali kuda vastundi",
+    "expect": "breastfeeding",
+    "alt": [
+      "breast-lump-pain",
+      "amber"
+    ]
+  },
+  {
+    "who": "Fathima, 30, new mother, Kurnool",
+    "lang": "mixed",
+    "q": "papa ki 12 days, kallu pasupu ga kanipistunnayi, idi normal ena",
+    "expect": "baby-care",
+    "alt": [
+      "jaundice",
+      "amber"
+    ]
+  },
+  {
+    "who": "Karthik, 19, engineering student, Vijayawada",
+    "lang": "en",
+    "q": "sir I have a bad habit with hand since 3 years will I become weak or not able to marry",
+    "expect": "night-fall-masturbation"
+  },
+  {
+    "who": "Karthik, 19, engineering student, Vijayawada",
+    "lang": "en",
+    "q": "exam is on monday and my palms are wet, I can't sit in one place, mind is going blank",
+    "expect": "stress-anxiety"
+  },
+  {
+    "who": "Lakshmi, 47, tailor, Nellore",
+    "lang": "te-roman",
+    "q": "okkasariga ollantha segalu kakkinattu avtundi, fan kinda kurchunna chemata, date kuda 4 nelala nundi raledu",
+    "expect": "menopause",
+    "alt": [
+      "irregular-periods"
+    ]
+  },
+  {
+    "who": "Lakshmi, 47, tailor, Nellore",
+    "lang": "te-roman",
+    "q": "mission kutti kutti meda nundi bhujam daaka gunjutundi",
+    "expect": "neck-shoulder-pain"
+  },
+  {
+    "who": "Raghu, 38, lorry driver, Nalgonda",
+    "lang": "te-roman",
+    "q": "steering mundu kusoni kusoni nadumu motham pattukuntundi, load dinpetappudu inka ekkuva",
+    "expect": "back-pain"
+  },
+  {
+    "who": "Raghu, 38, lorry driver, Nalgonda",
+    "lang": "te-roman",
+    "q": "latrine ki poinappudu errati chukkalu padtunnay, kusote gucchukuntundi",
+    "expect": "piles",
+    "alt": [
+      "amber"
+    ]
+  },
+  {
+    "who": "Meenakshi, 29, IT analyst, Bengaluru",
+    "lang": "en",
+    "q": "married for two years and not using anything still no good news, when should we both go for a checkup",
+    "expect": "trying-to-conceive"
+  },
+  {
+    "who": "Meenakshi, 29, IT analyst, Bengaluru",
+    "lang": "en",
+    "q": "my date comes once in 50 days sometimes 70 and hair is growing on my chin",
+    "expect": "pcos",
+    "alt": [
+      "irregular-periods"
+    ]
+  },
+  {
+    "who": "Venkateswarlu, 62, shopkeeper, Ongole, speaks Telugu",
+    "lang": "te",
+    "q": "ఉప్పు తగ్గించమన్నారు డాక్టరు గారు, మరి పచ్చళ్ళు అప్పడాలు పూర్తిగా మానేయాలా, నాది 160 వస్తోందండి",
+    "expect": "high-bp"
+  },
+  {
+    "who": "Venkateswarlu, 62, shopkeeper, Ongole, speaks Telugu",
+    "lang": "te",
+    "q": "ఇప్పుడే భోజనం చేశానమ్మా రాసుకో",
+    "expect": "app"
+  },
+  {
+    "who": "Priyanka, 27, 5 months pregnant, Warangal",
+    "lang": "mixed",
+    "q": "naaku 5th month, by mistake boppayi mukka tinnanu emaina avtunda",
+    "expect": "pregnancy-diet"
+  },
+  {
+    "who": "Priyanka, 27, 5 months pregnant, Warangal",
+    "lang": "mixed",
+    "q": "cold ki crocin vesukovacha, nenu carrying",
+    "expect": "pregnancy-medicine-safety"
+  },
+  {
+    "who": "Yadagiri, 48, auto driver, Hyderabad",
+    "lang": "te-roman",
+    "q": "em tinna chaathi la manta lestundi, pulla trenpulu ostunnay",
+    "expect": "acidity-gas"
+  },
+  {
+    "who": "Yadagiri, 48, auto driver, Hyderabad",
+    "lang": "te-roman",
+    "q": "scanning la liver ki kovvu pattindi annadu doctor, em tinale em tinoddu",
+    "expect": "fatty-liver"
+  },
+  {
+    "who": "Annapurna, 74, retired teacher, Rajahmundry, speaks Telugu",
+    "lang": "te",
+    "q": "కళ్ళద్దాలు మార్చినా మసగ్గానే ఉంటోంది, పేపర్ చదవలేకపోతున్నాను, రాత్రి లైట్లు చెదిరిపోయి కనిపిస్తున్నాయి",
+    "expect": "cataract-vision"
+  },
+  {
+    "who": "Annapurna, 74, retired teacher, Rajahmundry, speaks Telugu",
+    "lang": "te",
+    "q": "ఈ నెలలో రెండుసార్లు బాత్రూంలో పడబోయాను, కాళ్ళల్లో పట్టు ఉండట్లేదు",
+    "expect": "elderly-falls"
+  },
+  {
+    "who": "Arjun, 16, school student, Tirupati",
+    "lang": "en",
+    "q": "white dots and red bumps on my cheeks friends are calling me pizza face",
+    "expect": "pimples"
+  },
+  {
+    "who": "Arjun, 16, school student, Tirupati",
+    "lang": "en",
+    "q": "my rist became fat like a ball after I fell while bowling, I can move fingers little bit only",
+    "expect": "sprain-injury",
+    "alt": [
+      "amber"
+    ]
+  },
+  {
+    "who": "Sunitha, 34, shop helper and mother, Khammam",
+    "lang": "te-roman",
+    "q": "babu ki neella laga avtunnayi, podduna nundi aaru sarlu, moodellu vadiki",
+    "expect": "child-loose-motions",
+    "alt": [
+      "amber"
+    ]
+  },
+  {
+    "who": "Sunitha, 34, shop helper and mother, Khammam",
+    "lang": "te-roman",
+    "q": "naaku date vachinappudu rendu gantalake pad nindipotundi, gaddalu kuda padtunnayi",
+    "expect": "heavy-periods",
+    "alt": [
+      "amber"
+    ]
+  },
+  {
+    "who": "Srinivas, 41, clerk, Eluru, asking for his father",
+    "lang": "te",
+    "q": "నాన్న గారిని ఎంత లేపినా లేవట్లేదు, గురకలాగా శబ్దం మాత్రం వస్తోంది",
+    "expect": "emergency"
+  },
+  {
+    "who": "Srinivas, 41, clerk, Eluru, asking for his father",
+    "lang": "te",
+    "q": "నాన్న అన్నం తిన్న పది నిమిషాలకే ఇంకా పెట్టలేదంటారు, మా అబ్బాయి పేరు కూడా గుర్తుండట్లేదు",
+    "expect": "memory-loss"
+  },
+  {
+    "who": "Deepika, 31, HR manager, Hyderabad",
+    "lang": "en",
+    "q": "I can feel a small marble kind of thing on the side of my right breast, not paining",
+    "expect": "breast-lump-pain",
+    "alt": [
+      "amber"
+    ]
+  },
+  {
+    "who": "Deepika, 31, HR manager, Hyderabad",
+    "lang": "en",
+    "q": "one week before my date I fight with everyone and cry for silly ads",
+    "expect": "pms"
+  },
+  {
+    "who": "Mallesh, 26, construction labourer, Mahbubnagar, speaks Telugu",
+    "lang": "te",
+    "q": "ఎండల పని చేసొచ్చిన, తలకాయ తిరుగుతాంది, నోరు ఎండిపోతాంది, మూత్రం పచ్చగ వస్తాంది",
+    "expect": "heat-dehydration",
+    "alt": [
+      "dizziness"
+    ]
+  },
+  {
+    "who": "Mallesh, 26, construction labourer, Mahbubnagar, speaks Telugu",
+    "lang": "te",
+    "q": "తుప్పు పట్టిన మేకు కాల్ల దిగింది, సూది ఏపిచ్చుకోవాల్నా",
+    "expect": "cuts-wounds",
+    "alt": [
+      "vaccination",
+      "amber"
+    ]
+  },
+  {
+    "who": "George Thomas, 58, bank manager, Kochi",
+    "lang": "en",
+    "q": "LDL came 178 in the report can I still eat eggs and prawns",
+    "expect": "cholesterol"
+  },
+  {
+    "who": "George Thomas, 58, bank manager, Kochi",
+    "lang": "en",
+    "q": "how fast should I go for my morning walk, I have pressure and doctor only said be active",
+    "expect": "exercise-walking",
+    "alt": [
+      "high-bp"
+    ]
+  },
+  {
+    "who": "Swathi, 22, BSc student, Karimnagar",
+    "lang": "te-roman",
+    "q": "date raaledu 10 rojulu ayyindi, memu okasari kalisam, test eppudu cheskovali",
+    "expect": "pregnancy-signs-test",
+    "alt": [
+      "irregular-periods"
+    ]
+  },
+  {
+    "who": "Swathi, 22, BSc student, Karimnagar",
+    "lang": "te-roman",
+    "q": "kinda perugu laga vastundi baga durada, cheppukovalante siggu ga undi",
+    "expect": "white-discharge"
+  },
+  {
+    "who": "Polamma, 60, fish seller, Visakhapatnam, speaks Telugu",
+    "lang": "te",
+    "q": "తేలు కుట్టిందమ్మా వేలి మీద, మంట మంటగా ఉంది, ఏం రాయాలి",
+    "expect": "insect-bite",
+    "alt": [
+      "amber",
+      "emergency"
+    ]
+  },
+  {
+    "who": "Polamma, 60, fish seller, Visakhapatnam, speaks Telugu",
+    "lang": "te",
+    "q": "సాయంత్రానికి పాదాలు ఉబ్బిపోతన్నాయి, చెప్పులు పట్టట్లేదు",
+    "expect": "swelling-feet"
+  },
+  {
+    "who": "Rohit, 28, startup employee, Pune",
+    "lang": "en",
+    "q": "every weekend I drink and next day my head is exploding and stomach is rubbish, I want to cut down",
+    "expect": "quit-smoking-alcohol"
+  },
+  {
+    "who": "Rohit, 28, startup employee, Pune",
+    "lang": "en",
+    "q": "who won yesterdays match india vs australia",
+    "expect": "none"
+  },
+  {
+    "who": "Jyothi, 36, school teacher, Hanamkonda",
+    "lang": "mixed",
+    "q": "classes cheppi cheppi gonthu pachi pundu laga undi, saliva mingina pain",
+    "expect": "sore-throat"
+  },
+  {
+    "who": "Jyothi, 36, school teacher, Hanamkonda",
+    "lang": "mixed",
+    "q": "maa babu chevi lo pencil pettukunnadu, ippudu chevi nundi neeru laga vastundi",
+    "expect": "ear-pain",
+    "alt": [
+      "amber"
+    ]
+  },
+  {
+    "who": "Basha, 50, mechanic, Kadapa",
+    "lang": "te-roman",
+    "q": "kaali botana velu erra ga ubbipoyinadi, duppati tagilina kuda praanam potandi",
+    "expect": "uric-acid-gout"
+  },
+  {
+    "who": "Basha, 50, mechanic, Kadapa",
+    "lang": "te-roman",
+    "q": "entha neellu taagina dappika teeratle, glucometer lo 280 chupistandi",
+    "expect": "diabetes",
+    "alt": [
+      "amber"
+    ]
+  },
+  {
+    "who": "Kavya, 25, 7 weeks pregnant, Guntur",
+    "lang": "en",
+    "q": "since I concieved I can't keep even water inside, smell of tadka makes me run to bathroom",
+    "expect": "pregnancy-nausea",
+    "alt": [
+      "amber"
+    ]
+  },
+  {
+    "who": "Kavya, 25, 7 weeks pregnant, Guntur",
+    "lang": "en",
+    "q": "is it ok to go by train to Tirupati in 2nd month of carrying",
+    "expect": "pregnancy-care-checkups"
+  },
+  {
+    "who": "Satyavathi, 66, homemaker, Kakinada, speaks Telugu",
+    "lang": "te",
+    "q": "పొద్దున వేసుకోవాల్సిన మాత్ర మర్చిపోయానండి, ఇప్పుడు సాయంత్రం రెండూ కలిపి వేసుకోవచ్చా",
+    "expect": "medicine-questions",
+    "alt": [
+      "app"
+    ]
+  },
+  {
+    "who": "Satyavathi, 66, homemaker, Kakinada, speaks Telugu",
+    "lang": "te",
+    "q": "వయసు డెబ్బై దగ్గరకొచ్చింది, ఒంట్లో ఏమీ బాధ లేకపోయినా ఏయే పరీక్షలు చేయించుకోమంటారు",
+    "expect": "health-checkup"
+  },
+  {
+    "who": "Naveen, 32, sales executive, Vijayawada",
+    "lang": "en",
+    "q": "I finish within one minute only and wife is not saying anything but I can understand",
+    "expect": "premature-ejaculation"
+  },
+  {
+    "who": "Naveen, 32, sales executive, Vijayawada",
+    "lang": "en",
+    "q": "semen report says count is 9 million, is there any food to increase it",
+    "expect": "male-fertility"
+  },
+  {
+    "who": "Rajitha, 33, ASHA worker, Adilabad",
+    "lang": "mixed",
+    "q": "maa area lo andariki domala valla jwaralu, naaku kuda 3 days nundi fever joints anni pattesayi, platelets test cheyinchala",
+    "expect": "dengue-malaria",
+    "alt": [
+      "fever",
+      "amber"
+    ]
+  },
+  {
+    "who": "Rajitha, 33, ASHA worker, Adilabad",
+    "lang": "mixed",
+    "q": "last month polio drops miss ayyayi papa ki, ippudu veyinchina parvaleda",
+    "expect": "vaccination"
+  },
+  {
+    "who": "Chandrakala, 52, homemaker, Tenali, speaks Telugu",
+    "lang": "te",
+    "q": "ఒళ్ళు లావైపోతోంది, గొంతు ముందు వాపులా ఉంది, అందరికీ ఉక్కగా ఉంటే నాకు చలిగా ఉంటోంది",
+    "expect": "thyroid"
+  },
+  {
+    "who": "Chandrakala, 52, homemaker, Tenali, speaks Telugu",
+    "lang": "te",
+    "q": "పెదవి లోపల పుండ్లు పడ్డాయి, కారం తగిలితే ప్రాణం పోతోంది",
+    "expect": "mouth-ulcer"
+  },
+  {
+    "who": "Imran, 23, delivery rider, Hyderabad",
+    "lang": "en",
+    "q": "street dog court my leg and there is one tooth mark with little blood, do I need 5 injections",
+    "expect": "dog-bite",
+    "alt": [
+      "amber"
+    ]
+  },
+  {
+    "who": "Imran, 23, delivery rider, Hyderabad",
+    "lang": "en",
+    "q": "round round patches in my thigh joint, itching like anything after riding whole day",
+    "expect": "fungal-infection"
+  },
+  {
+    "who": "Saraswathi, 70, widow living alone, Vizianagaram, speaks Telugu",
+    "lang": "te",
+    "q": "ఇంక చాలమ్మా, అందరికీ భారమైపోయాను, దాచుకున్న మాత్రలన్నీ పక్కనే పెట్టుకున్నాను",
+    "expect": "emergency"
+  },
+  {
+    "who": "Saraswathi, 70, widow living alone, Vizianagaram, speaks Telugu",
+    "lang": "te",
+    "q": "పిల్లలు అమెరికాలో ఉన్నారు, ఇల్లంతా బోసిగా ఉంటుంది, ఎవరితో మాట్లాడాలనిపించదు",
+    "expect": "low-mood"
+  },
+  {
+    "who": "Harish, 35, software engineer, Gurugram",
+    "lang": "en",
+    "q": "after 10 hours of laptop it feels like somebody put sand in my eyes",
+    "expect": "eye-problems"
+  },
+  {
+    "who": "Harish, 35, software engineer, Gurugram",
+    "lang": "en",
+    "q": "report says D3 is 9 and B twelve also low, will sitting in sun for some time fix it",
+    "expect": "vitamin-deficiency"
+  },
+  {
+    "who": "Ellamma, 55, farm labourer, Jangaon",
+    "lang": "te-roman",
+    "q": "ninna naatlu esina, iyyala pey motham noostundi, bokkalanni irigipoinattu undi",
+    "expect": "body-pain"
+  },
+  {
+    "who": "Ellamma, 55, farm labourer, Jangaon",
+    "lang": "te-roman",
+    "q": "daggu patti nela daatindi, ninna galla la koncham raktham kanapaddadi",
+    "expect": "cough-long",
+    "alt": [
+      "amber"
+    ]
+  },
+  {
+    "who": "Tejaswini, 17, inter student, Nizamabad",
+    "lang": "mixed",
+    "q": "first day ki pottalo evaro pindinattu untundi, college ki kuda vellalenu every month",
+    "expect": "period-pain"
+  },
+  {
+    "who": "Tejaswini, 17, inter student, Nizamabad",
+    "lang": "mixed",
+    "q": "naa weight 38 only, andaru skeleton antunnaru, em tinte body vastundi",
+    "expect": "weight-gain"
+  },
+  {
+    "who": "Ganesh, 44, hotel cook, Tirupati",
+    "lang": "te-roman",
+    "q": "veedi nune cheyyi meeda padindi, bobba lechindi, toothpaste raayacha",
+    "expect": "burns"
+  },
+  {
+    "who": "Ganesh, 44, hotel cook, Tirupati",
+    "lang": "te-roman",
+    "q": "arikallu pagili cheelikalu ayyayi, nadustunte gucchukuntunnayi",
+    "expect": "dry-skin-cracked-heels"
+  },
+  {
+    "who": "Anjali, 26, MBA student, Delhi",
+    "lang": "en",
+    "q": "the condom tore last night how many hours do I have for the tablet",
+    "expect": "contraception"
+  },
+  {
+    "who": "Anjali, 26, MBA student, Delhi",
+    "lang": "en",
+    "q": "my bf had some sores down there and he told me only now, should I get tested for something",
+    "expect": "sti-safe-sex",
+    "alt": [
+      "genital-sores"
+    ]
+  },
+  {
+    "who": "Veeraiah, 63, farmer, Suryapet, speaks Telugu",
+    "lang": "te",
+    "q": "పొలం కాడ పాము కరిసింది, ఎడమ కాలు వాస్తాంది, గంటయింది",
+    "expect": "emergency",
+    "alt": [
+      "snake-bite"
+    ]
+  },
+  {
+    "who": "Veeraiah, 63, farmer, Suryapet, speaks Telugu",
+    "lang": "te",
+    "q": "మంచం మీదికెళ్ళి లేసి నిలబడంగనే కండ్లల్ల చీకట్లు వస్తున్నయ్, బీపీ 90 చూపిస్తాంది",
+    "expect": "low-bp",
+    "alt": [
+      "dizziness"
+    ]
+  },
+  {
+    "who": "Neha, 29, designer, Mumbai",
+    "lang": "en",
+    "q": "so many white flakes on my black dress and I keep scratching even after changing shampoo",
+    "expect": "dandruff"
+  },
+  {
+    "who": "Neha, 29, designer, Mumbai",
+    "lang": "en",
+    "q": "under my eyes it is looking like I didn't sleep for a month but I sleep properly",
+    "expect": "dark-circles-pigmentation"
+  },
+  {
+    "who": "Srilatha, 28, 9 months pregnant, Nalgonda",
+    "lang": "te-roman",
+    "q": "naaku tommido nela, nadumu nundi kadupu daaka padi nimishalaku okasari noppi vachi potundi, bayaldeerala",
+    "expect": "labour-signs",
+    "alt": [
+      "pregnancy-danger-signs"
+    ]
+  },
+  {
+    "who": "Srilatha, 28, 9 months pregnant, Nalgonda",
+    "lang": "te-roman",
+    "q": "kadupulo bidda ninnati nundi antha ga kadalatledu, mundu baga tannedi",
+    "expect": "pregnancy-danger-signs",
+    "alt": [
+      "emergency"
+    ]
+  },
+  {
+    "who": "Bhaskar, 47, LIC agent, Bhimavaram",
+    "lang": "en",
+    "q": "one side back below rib pain coming and going to down side, urine also little red colour",
+    "expect": "kidney-stone",
+    "alt": [
+      "amber"
+    ]
+  },
+  {
+    "who": "Bhaskar, 47, LIC agent, Bhimavaram",
+    "lang": "en",
+    "q": "my brother went suddenly with attack last year, how one can know before itself, I want to learn the signs",
+    "expect": "heart-stroke-signs"
+  },
+  {
+    "who": "Divya, 23, shop assistant, Secunderabad",
+    "lang": "en",
+    "q": "kit is showing two lines but I am not married, please tell me what can be done, nobody should know",
+    "expect": "unplanned-pregnancy",
+    "alt": [
+      "pregnancy-signs-test"
+    ]
+  },
+  {
+    "who": "Divya, 23, shop assistant, Secunderabad",
+    "lang": "en",
+    "q": "is it ok to use a cup if you never did anything with a boy",
+    "expect": "menstrual-hygiene"
+  },
+  {
+    "who": "Lakshmidevi, 40, shepherd family, Kurnool district, asking for her father-in-law and husband",
+    "lang": "te",
+    "q": "మా మామకి మాట తడబడతాండాది, మూతి ఒక పక్కకి పోయినాది ఇప్పుడే",
+    "expect": "emergency"
+  },
+  {
+    "who": "Lakshmidevi, 40, shepherd family, Kurnool district, asking for her father-in-law and husband",
+    "lang": "te",
+    "q": "మా ఇంటాయనకి ఎండకి ముక్కులో నుంచి రక్తం కారతాంది, తల పైకెత్తి పట్టుకోవాల్నా",
+    "expect": "nosebleed"
+  },
+  {
+    "who": "Sandhya, 38, bank clerk, Kakinada",
+    "lang": "en",
+    "q": "my HB is 8.2 and climbing one floor itself I am panting",
+    "expect": "anemia",
+    "alt": [
+      "amber"
+    ]
+  },
+  {
+    "who": "Sandhya, 38, bank clerk, Kakinada",
+    "lang": "en",
+    "q": "my son is in 10th class only and already white strands near the ears, is it because of the oil",
+    "expect": "grey-hair"
+  },
+  {
+    "who": "Kishore, 40, civil contractor, Nellore",
+    "lang": "te-roman",
+    "q": "site tension ekkuva, bharya pakkana unna em korika raavatledu ee madhya",
+    "expect": "low-sex-drive",
+    "alt": [
+      "stress-anxiety"
+    ]
+  },
+  {
+    "who": "Kishore, 40, civil contractor, Nellore",
+    "lang": "te-roman",
+    "q": "kinda beejam okati vaachindi, noppi ledu kani bhayam ga undi",
+    "expect": "testicle-pain-swelling",
+    "alt": [
+      "amber"
+    ]
+  },
+  {
+    "who": "Sujatha, 35, new mother, Hyderabad",
+    "lang": "en",
+    "q": "two weeks since my C section and one corner of the stitch is wet and smelling",
+    "expect": "after-delivery",
+    "alt": [
+      "amber"
+    ]
+  },
+  {
+    "who": "Sujatha, 35, new mother, Hyderabad",
+    "lang": "en",
+    "q": "baby wants feed every one hour, mother in law says mine is not sufficient give powder",
+    "expect": "breastfeeding",
+    "alt": [
+      "baby-care"
+    ]
+  },
+  {
+    "who": "Mohan Reddy, 59, chilli farmer, Kadapa",
+    "lang": "te-roman",
+    "q": "totalo mandu kodataa unte notloki poyinadi, kallu masakalu, notlo nundi nurugu vastandi",
+    "expect": "emergency"
+  },
+  {
+    "who": "Mohan Reddy, 59, chilli farmer, Kadapa",
+    "lang": "te-roman",
+    "q": "mirapa chettlaki tella doma pattindi em mandu kottala",
+    "expect": "none"
+  },
+  {
+    "who": "Padma, 42, vegetable vendor, Vijayawada, speaks Telugu",
+    "lang": "te",
+    "q": "చంకలో గడ్డ లేచింది, చీము పట్టింది, చెయ్యి దింపలేకపోతున్నా",
+    "expect": "boils-abscess",
+    "alt": [
+      "amber"
+    ]
+  },
+  {
+    "who": "Padma, 42, vegetable vendor, Vijayawada, speaks Telugu",
+    "lang": "te",
+    "q": "రేపు వాన పడుద్దా, మార్కెట్టుకి కూరగాయలు తేవాలి",
+    "expect": "none"
+  },
+  {
+    "who": "Aditya, 30, data engineer, Bengaluru",
+    "lang": "en",
+    "q": "sometimes while sitting quietly my heart gives one extra kick and then runs for a minute",
+    "expect": "palpitations"
+  },
+  {
+    "who": "Aditya, 30, data engineer, Bengaluru",
+    "lang": "en",
+    "q": "tummy is not going even after skipping rice at night",
+    "expect": "weight-loss"
+  },
+  {
+    "who": "Ramulamma, 65, grandmother, Medak, speaks Telugu",
+    "lang": "te",
+    "q": "మనవడు బుక్క తింటలేడు, రాత్రి పండ్లు కొరుకుతడు, కడుపు మాత్రం పెద్దగ కనపడుతది",
+    "expect": "child-not-eating"
+  },
+  {
+    "who": "Ramulamma, 65, grandmother, Medak, speaks Telugu",
+    "lang": "te",
+    "q": "పిలగానికి పెయ్యి కాలిపోతాంది నిన్న రాత్రి సంది, మూడేండ్లోడు, తడిగుడ్డ ఎయ్యాల్నా",
+    "expect": "child-fever"
+  },
+  {
+    "who": "Vikram, 36, cricket coach, Hyderabad",
+    "lang": "en",
+    "q": "my car muscle becomes stone at 3 am and I jump out of bed shouting",
+    "expect": "leg-cramps"
+  },
+  {
+    "who": "Vikram, 36, cricket coach, Hyderabad",
+    "lang": "en",
+    "q": "thigh got pulled while running between the wickets yesterday, now it is blue colour there, ice or hot water",
+    "expect": "sprain-injury"
+  },
+  {
+    "who": "Ravindra, 45, government clerk, Adoni",
+    "lang": "en",
+    "q": "by evening it is like somebody tied a tight belt around my head, office lighting is also very bad",
+    "expect": "headache"
+  },
+  {
+    "who": "Ravindra, 45, government clerk, Adoni",
+    "lang": "en",
+    "q": "I had my morning pressure tablet just now only, please note it",
+    "expect": "app"
+  },
+  {
+    "who": "Geetha, 39, homemaker, Chennai",
+    "lang": "en",
+    "q": "my husband fell from bike in the evening, he was ok, now he is vomiting and talking something without meaning",
+    "expect": "emergency"
+  },
+  {
+    "who": "Geetha, 39, homemaker, Chennai",
+    "lang": "en",
+    "q": "ragi, sprouts, curd, what all should be there in the plate daily so that kids and we don't fall sick",
+    "expect": "healthy-diet-water"
+  },
+  {
+    "who": "Bhavani, 28, mother of two, Srikakulam, speaks Telugu",
+    "lang": "te",
+    "q": "బాబు వేరుశెనగ గింజ నోట్లో వేసుకున్నాడు, గొంతులో ఇరుక్కుంది, ఏడుపు కూడా రావట్లేదు, మొహం నల్లబడుతోంది",
+    "expect": "emergency"
+  },
+  {
+    "who": "Bhavani, 28, mother of two, Srikakulam, speaks Telugu",
+    "lang": "te",
+    "q": "పాపకి ముక్కు దిబ్బడ, రాత్రంతా దగ్గుతోంది, తేనె ఇవ్వొచ్చా రెండేళ్ళు దానికి",
+    "expect": "child-cold-cough"
+  },
+  {
+    "who": "Somesh, 33, bank officer, Raipur",
+    "lang": "en",
+    "q": "omitting since that biryani last night five times till now",
+    "expect": "vomiting"
+  },
+  {
+    "who": "Somesh, 33, bank officer, Raipur",
+    "lang": "en",
+    "q": "how to say this, it is not standing properly since three months when I am with my wife, I have sugar also",
+    "expect": "erectile-problems",
+    "alt": [
+      "diabetes"
+    ]
+  },
+  {
+    "who": "Kamala, 57, anganwadi worker, Jagtial, asking for her mother and herself",
+    "lang": "te-roman",
+    "q": "amma ki dammu aadtaledu, padukobedithe inka ekkuva aitundi, pedalu neelam ga ayinay",
+    "expect": "emergency"
+  },
+  {
+    "who": "Kamala, 57, anganwadi worker, Jagtial, asking for her mother and herself",
+    "lang": "te-roman",
+    "q": "kadupu raayi lekka gatti ga undi, nalugu rojula sandi baitiki poledu",
+    "expect": "constipation"
+  },
+  {
+    "who": "Pallavi, 32, content writer, Hyderabad",
+    "lang": "en",
+    "q": "sneezing 20 times continuous the moment I open the old book shelf",
+    "expect": "sinus-allergy"
+  },
+  {
+    "who": "Pallavi, 32, content writer, Hyderabad",
+    "lang": "en",
+    "q": "reddish raised patches came on my stomach after eating prawns, they go and come in another place",
+    "expect": "skin-rash-itching"
+  },
+  {
+    "who": "Nagaraju, 54, silk weaver, Dharmavaram, speaks Telugu",
+    "lang": "te",
+    "q": "ఇన్సులిన్ ఏసుకుని తినడం లేటయినాది, చేతులు వణుకుతాండాయి చెమట పడతాంది, ఏం తినాల తొందరగా",
+    "expect": "low-sugar"
+  },
+  {
+    "who": "Nagaraju, 54, silk weaver, Dharmavaram, speaks Telugu",
+    "lang": "te",
+    "q": "మగ్గం మీద కూసోని కూసోని నడుము పట్టేస్తాంది, వంగలేకపోతాండా",
+    "expect": "back-pain"
+  },
+  {
+    "who": "Shirisha, 27, 7 months pregnant, Miryalaguda",
+    "lang": "mixed",
+    "q": "naaku 7th month, night side ki tirigithe hips pain, gundello manta kuda, sleep ye ledu",
+    "expect": "pregnancy-common-problems"
+  },
+  {
+    "who": "Shirisha, 27, 7 months pregnant, Miryalaguda",
+    "lang": "mixed",
+    "q": "scan lo baby bagane undi annaru, malli eppudu chupinchukovali, TT second dose kuda undi anta",
+    "expect": "pregnancy-care-checkups"
+  },
+  {
+    "who": "Prakash, 49, RTC conductor, Khammam",
+    "lang": "mixed",
+    "q": "morning nundi bathroom lone unna, water laga potundi, duty ki ela vellali",
+    "expect": "loose-motions"
+  },
+  {
+    "who": "Prakash, 49, RTC conductor, Khammam",
+    "lang": "mixed",
+    "q": "Friday 11 ki eye hospital appointment undi adi add cheyyi",
+    "expect": "app"
+  },
+  {
+    "who": "Ashok, 37, hardware shop owner, Visakhapatnam, asking for his brother and himself",
+    "lang": "mixed",
+    "q": "tammudu ki current shock kottindi, kinda padipoyadu, no response",
+    "expect": "emergency"
+  },
+  {
+    "who": "Ashok, 37, hardware shop owner, Visakhapatnam, asking for his brother and himself",
+    "lang": "mixed",
+    "q": "gym join ayyanu, squats chesinappudu knees lo tak tak sound vachi pain vastundi",
+    "expect": "knee-joint-pain"
+  },
+  {
+    "who": "Lalitha, 61, retired nurse, Secunderabad",
+    "lang": "en",
+    "q": "I take my thyroid tablet along with morning coffee, someone said it is wrong",
+    "expect": "medicine-questions",
+    "alt": [
+      "thyroid"
+    ]
+  },
+  {
+    "who": "Lalitha, 61, retired nurse, Secunderabad",
+    "lang": "en",
+    "q": "whole room is rotating when I turn to left side in bed, after one minute it is ok",
+    "expect": "dizziness"
+  },
+  {
+    "who": "Santosh, 21, BTech student, Kakinada",
+    "lang": "te-roman",
+    "q": "ollu kaalipotundi 3 rojula nundi, dolo veste rendu gantalu baguntundi malli vastundi",
+    "expect": "fever",
+    "alt": [
+      "dengue-malaria",
+      "amber"
+    ]
+  },
+  {
+    "who": "Santosh, 21, BTech student, Kakinada",
+    "lang": "te-roman",
+    "q": "maa nannaki phone kalupu",
+    "expect": "app"
+  },
+  {
+    "who": "Rukmini, 48, homemaker, Amalapuram, asking for her husband",
+    "lang": "te",
+    "q": "మా ఆయనకి కళ్ళు పచ్చగా అయ్యాయి, అన్నం సహించట్లేదు, మూత్రం ముదురు రంగులో వస్తోంది",
+    "expect": "jaundice",
+    "alt": [
+      "amber"
+    ]
+  },
+  {
+    "who": "Rukmini, 48, homemaker, Amalapuram, asking for her husband",
+    "lang": "te",
+    "q": "ఆయన రాత్రిళ్ళు పెద్దగా గురక పెడతారు, మధ్యలో ఆగిపోయి ఉలిక్కిపడి లేస్తారు, పొద్దున్నంతా మత్తుగా ఉంటారు",
+    "expect": "sleep-problems"
+  },
+  {
+    "who": "Zoya, 20, college student, Lucknow",
+    "lang": "en",
+    "q": "I took all the sleeping tablets of my mother, now I am scared, please don't tell her",
+    "expect": "emergency"
+  },
+  {
+    "who": "Zoya, 20, college student, Lucknow",
+    "lang": "en",
+    "q": "since my breakup I am just lying in hostel room, not even bathing, nothing feels nice",
+    "expect": "low-mood"
+  },
+  {
+    "who": "Appalaraju, 52, fisherman, Srikakulam, speaks Telugu",
+    "lang": "te",
+    "q": "ఒంటేలుకి వెళ్తే నిప్పులు పోసినట్టుంది, మాటిమాటికీ వస్తోంది చుక్క చుక్కగా",
+    "expect": "urine-burning",
+    "alt": [
+      "prostate-urine-men"
+    ]
+  },
+  {
+    "who": "Appalaraju, 52, fisherman, Srikakulam, speaks Telugu",
+    "lang": "te",
+    "q": "గుట్కా నమిలీ నమిలీ నోరు సరిగా తెరుచుకోవట్లేదు, ఎలా మానాలి",
+    "expect": "quit-smoking-alcohol",
+    "alt": [
+      "amber"
+    ]
+  },
+  {
+    "who": "Manasa, 30, homemaker, Karimnagar, asking for her children",
+    "lang": "te-roman",
+    "q": "pillodiki ninna jaram tho fits lekka vachindi, ippudu manchiga aadukuntundu, malli vaste em cheyyale",
+    "expect": "child-fever",
+    "alt": [
+      "amber"
+    ]
+  },
+  {
+    "who": "Manasa, 30, homemaker, Karimnagar, asking for her children",
+    "lang": "te-roman",
+    "q": "maa papa annam ante ne edustadi, phone pedithe ne rendu muddalu tintadi, baruvu perugutaledu",
+    "expect": "child-not-eating"
+  },
+  {
+    "who": "Balakrishna, 69, retired headmaster, Tirupati",
+    "lang": "en",
+    "q": "names of my old students I forget, that is ok, but yesterday I could not find the way back from my own temple",
+    "expect": "memory-loss",
+    "alt": [
+      "amber"
+    ]
+  },
+  {
+    "who": "Balakrishna, 69, retired headmaster, Tirupati",
+    "lang": "en",
+    "q": "good evening Sara what all tablets are left for me today",
+    "expect": "app"
+  },
+  {
+    "who": "Keerthi, 24, getting married soon, Hyderabad",
+    "lang": "en",
+    "q": "after Goa trip my face and hands are two shades darker than my stomach, wedding is in 40 days",
+    "expect": "dark-circles-pigmentation"
+  },
+  {
+    "who": "Keerthi, 24, getting married soon, Hyderabad",
+    "lang": "en",
+    "q": "my monthly date is jumping, once 20 days then 45 days, since I started dieting",
+    "expect": "irregular-periods"
+  },
+  {
+    "who": "Hanumanthu, 43, market porter, Guntakal, asking for his wife and himself",
+    "lang": "te-roman",
+    "q": "naa pendlaniki enimido nela, kallu paiki tippi kaallu chetulu kottukuntaandi",
+    "expect": "emergency",
+    "alt": [
+      "pregnancy-danger-signs"
+    ]
+  },
+  {
+    "who": "Hanumanthu, 43, market porter, Guntakal, asking for his wife and himself",
+    "lang": "te-roman",
+    "q": "kantlo dummu padinadi, nalipinaa, ippudu erra ga ayyi neellu karatandayi",
+    "expect": "eye-problems"
+  },
+  {
+    "who": "Usha, 46, boutique owner, Vijayawada",
+    "lang": "en",
+    "q": "bleeding came again after 15 days only, is it because I am 46",
+    "expect": "heavy-periods",
+    "alt": [
+      "irregular-periods",
+      "menopause"
+    ]
+  },
+  {
+    "who": "Usha, 46, boutique owner, Vijayawada",
+    "lang": "en",
+    "q": "suddenly my face becomes hot and red in front of customers and I have to run to the AC",
+    "expect": "menopause"
+  },
+  {
+    "who": "Jagan, 29, cab driver, Hyderabad",
+    "lang": "mixed",
+    "q": "back pannu lo hole undi, cold water taagithe brain daaka kodutundi",
+    "expect": "toothache"
+  },
+  {
+    "who": "Jagan, 29, cab driver, Hyderabad",
+    "lang": "mixed",
+    "q": "AC car lo kurchuni nose block ayyi karutune undi, light ga cough kuda start ayyindi",
+    "expect": "cold-cough",
+    "alt": [
+      "sinus-allergy"
+    ]
+  },
+  {
+    "who": "Chittemma, 82, grandmother, Palakollu, speaks Telugu",
+    "lang": "te",
+    "q": "గోడ పట్టుకుని నడుస్తున్నాను, మొన్న జారి కూలబడ్డాను, మళ్ళీ పడతానేమో అని భయం",
+    "expect": "elderly-falls"
+  },
+  {
+    "who": "Chittemma, 82, grandmother, Palakollu, speaks Telugu",
+    "lang": "te",
+    "q": "రేపు డాక్టరు దగ్గరికి ఎన్నింటికి వెళ్ళాలి బాబూ",
+    "expect": "app"
+  },
+  {
+    "who": "Ritu, 34, lawyer and new mother, Jaipur",
+    "lang": "en",
+    "q": "they gave me one injection at the clinic and now my lips are fat and throat is closing",
+    "expect": "emergency"
+  },
+  {
+    "who": "Ritu, 34, lawyer and new mother, Jaipur",
+    "lang": "en",
+    "q": "nipple is cracked and I cry every time she latches",
+    "expect": "breastfeeding"
+  },
+  {
+    "who": "Sambasiva Rao, 56, rice mill owner, Tanuku",
+    "lang": "en",
+    "q": "sir I am 56 never went to hospital in my life, which tests I must do every year",
+    "expect": "health-checkup"
+  },
+  {
+    "who": "Sambasiva Rao, 56, rice mill owner, Tanuku",
+    "lang": "en",
+    "q": "after food stomach becoming like balloon, shirt button not closing, burps only coming",
+    "expect": "acidity-gas"
+  },
+  {
+    "who": "Vanaja, 37, tuition teacher, Madanapalle",
+    "lang": "te-roman",
+    "q": "chali kalam vaste chaathi lo pilli koothalu vastayi, puffer roju vadala leka vachinappude na",
+    "expect": "asthma-breathing"
+  },
+  {
+    "who": "Vanaja, 37, tuition teacher, Madanapalle",
+    "lang": "te-roman",
+    "q": "duvvite chaalu kuppalu kuppalu ga oodi vastundi, nudhuti daggara palchabadindi",
+    "expect": "hair-fall"
+  },
+  {
+    "who": "Shanker, 51, coal miner, Godavarikhani",
+    "lang": "mixed",
+    "q": "mine la dust ki daggu taggutaledu, two months aitundi, pants kuda loose ayinay",
+    "expect": "cough-long",
+    "alt": [
+      "appetite-weight-loss",
+      "amber"
+    ]
+  },
+  {
+    "who": "Shanker, 51, coal miner, Godavarikhani",
+    "lang": "mixed",
+    "q": "ninna night tablet skip chesina, rasko",
+    "expect": "app"
+  },
+  {
+    "who": "Harika, 26, hostel resident, Hyderabad, asking for her friend and herself",
+    "lang": "mixed",
+    "q": "room mate blade tho cheyyi kosukundi, blood aagatledu, towel antha wet",
+    "expect": "emergency"
+  },
+  {
+    "who": "Harika, 26, hostel resident, Hyderabad, asking for her friend and herself",
+    "lang": "mixed",
+    "q": "hostel water taagi one week nundi fever, evening ki perugutundi, tongue white ga undi, widal test cheyinchala",
+    "expect": "typhoid",
+    "alt": [
+      "fever",
+      "amber"
+    ]
+  },
+  {
+    "who": "Narayana, 67, temple priest, Srisailam, speaks Telugu",
+    "lang": "te",
+    "q": "ఏ డైటింగూ లేదు, ఆరు నెలల్లో పది కేజీలు తగ్గిపోయాను, పంచె నిలవట్లేదు",
+    "expect": "appetite-weight-loss",
+    "alt": [
+      "amber"
+    ]
+  },
+  {
+    "who": "Narayana, 67, temple priest, Srisailam, speaks Telugu",
+    "lang": "te",
+    "q": "మెట్లు ఎక్కి దిగి మోకాలు వాచిపోయింది, నూనె మర్దన చేయవచ్చా",
+    "expect": "knee-joint-pain"
+  },
+  {
+    "who": "Farhan, 27, gym trainer, Hyderabad",
+    "lang": "en",
+    "q": "uric came 8.4 and joint of my big toe is hot and fat, is it my protein powder",
+    "expect": "uric-acid-gout"
+  },
+  {
+    "who": "Farhan, 27, gym trainer, Hyderabad",
+    "lang": "en",
+    "q": "bro I woke up with very bad pain in one ball, it has gone up and I am vomiting also",
+    "expect": "emergency",
+    "alt": [
+      "testicle-pain-swelling"
+    ]
+  },
+  {
+    "who": "Eswaramma, 58, homemaker, Proddatur, speaks Telugu",
+    "lang": "te",
+    "q": "రాత్రిపూట పిక్కలు మెలితిప్పినట్టు అవుతాండాయి, అరిచి లేస్తాండా",
+    "expect": "leg-cramps"
+  },
+  {
+    "who": "Eswaramma, 58, homemaker, Proddatur, speaks Telugu",
+    "lang": "te",
+    "q": "పొద్దున లేసేసరికి రెండు చేతుల్లో చీమలు పాకినట్టు ఉంటాది, విదిలిస్తే పోతాది",
+    "expect": "numbness-tingling"
+  },
+  {
+    "who": "Kiran, 42, project manager, Hyderabad",
+    "lang": "en",
+    "q": "layoffs are going on, I sit in the parking and I am not able to go inside, hands start shaking when I think of office",
+    "expect": "stress-anxiety"
+  },
+  {
+    "who": "Kiran, 42, project manager, Hyderabad",
+    "lang": "en",
+    "q": "what is 18 percent gst on 45000",
+    "expect": "none"
+  },
+  {
+    "who": "Sirisha, 19, degree student, Wanaparthy",
+    "lang": "te-roman",
+    "q": "poddugala pettukunna pad sayantram daaka unchukunte emaina aitada, college la marchetanduku jaaga ledu",
+    "expect": "menstrual-hygiene"
+  },
+  {
+    "who": "Sirisha, 19, degree student, Wanaparthy",
+    "lang": "te-roman",
+    "q": "entha padukunna alasata potaledu, em pani cheyabuddi kaadu, body la shakti ye lenattu",
+    "expect": "tiredness-weakness",
+    "alt": [
+      "anemia"
+    ]
+  },
+  {
+    "who": "Pushpa, 33, new mother, Bhadrachalam, speaks Telugu",
+    "lang": "te",
+    "q": "పాపకి నెల, బొడ్డు ఊడిపోయింది కానీ అక్కడ ఇంకా తడిగా ఉంది, పౌడర్ వెయ్యొచ్చా",
+    "expect": "baby-care"
+  },
+  {
+    "who": "Pushpa, 33, new mother, Bhadrachalam, speaks Telugu",
+    "lang": "te",
+    "q": "కాన్పు అయ్యి నెల దాటింది, ఊరికే ఏడుపొస్తుంది, బిడ్డని ఎత్తుకోవాలనిపించదు",
+    "expect": "after-delivery",
+    "alt": [
+      "low-mood",
+      "amber"
+    ]
+  },
+  {
+    "who": "Mahesh, 31, farmer, Zaheerabad",
+    "lang": "mixed",
+    "q": "maa polam lo chala pamulu unnayi, evarikaina karisthe tight ga cloth kattala vadda, mundu telusukundam ani",
+    "expect": "snake-bite"
+  },
+  {
+    "who": "Mahesh, 31, farmer, Zaheerabad",
+    "lang": "mixed",
+    "q": "daily neellalo standing valla kaali vella madhyalo white ga ayyi smell vastundi, durada kuda",
+    "expect": "fungal-infection"
+  },
+  {
+    "who": "Elizabeth, 64, retired matron, Coimbatore",
+    "lang": "en",
+    "q": "doctor added one more pressure tablet and since then I have tickling dry cough, shall I stop it myself",
+    "expect": "medicine-questions"
+  },
+  {
+    "who": "Elizabeth, 64, retired matron, Coimbatore",
+    "lang": "en",
+    "q": "my cousin is having scleroderma what is that exactly",
+    "expect": "none"
+  },
+  {
+    "who": "Durga Prasad, 39, photographer, Eluru, asking for his father and son",
+    "lang": "en",
+    "q": "father vomited twice, it was looking like coffee powder, he is cold and can't stand",
+    "expect": "emergency"
+  },
+  {
+    "who": "Durga Prasad, 39, photographer, Eluru, asking for his father and son",
+    "lang": "en",
+    "q": "mosquito coil smoke is making my 8 year old whistle while breathing at night, can he use my inhaler",
+    "expect": "asthma-breathing",
+    "alt": [
+      "medicine-questions",
+      "amber"
+    ]
+  },
+  {
+    "who": "Revathi, 29, new mother, Guntur",
+    "lang": "en",
+    "q": "my baby is 10 days old, body is hot and she is not taking milk, only sleeping",
+    "expect": "emergency",
+    "alt": [
+      "child-fever",
+      "baby-care"
+    ]
+  },
+  {
+    "who": "Revathi, 29, new mother, Guntur",
+    "lang": "en",
+    "q": "they put stitches down during normal delivery, sitting itself is difficult, can I wash with hot water",
+    "expect": "after-delivery"
+  },
+  {
+    "who": "Satish, 46, real estate agent, Hyderabad",
+    "lang": "en",
+    "q": "my SGPT is 90, two pegs only I take with clients, is it because of that",
+    "expect": "fatty-liver",
+    "alt": [
+      "quit-smoking-alcohol"
+    ]
+  },
+  {
+    "who": "Satish, 46, real estate agent, Hyderabad",
+    "lang": "en",
+    "q": "ok that's all for now good night Sara",
+    "expect": "app"
+  },
+  {
+    "who": "Siva, 44, medical shop helper, Nandyal, asking for his mother",
+    "lang": "mixed",
+    "q": "amma insulin vesukoni tinaledu, ippudu pilichina palakatledu, full sweating",
+    "expect": "emergency",
+    "alt": [
+      "low-sugar"
+    ]
+  },
+  {
+    "who": "Siva, 44, medical shop helper, Nandyal, asking for his mother",
+    "lang": "mixed",
+    "q": "amma ki machine lo 150 by 95 chupistundi, tala noppi em ledu, daily enni sarlu check cheyali",
+    "expect": "high-bp"
+  },
+  {
+    "who": "Aruna, 41, beautician, Rajahmundry",
+    "lang": "te-roman",
+    "q": "date ki vaaram mundu nundi rommulu baruvuga untayi, pottalo ubbaram, andari meeda chiraku",
+    "expect": "pms",
+    "alt": [
+      "breast-lump-pain"
+    ]
+  },
+  {
+    "who": "Aruna, 41, beautician, Rajahmundry",
+    "lang": "te-roman",
+    "q": "kotha hair colour tagilinappati nundi chetula meeda chinna chinna pokkulu, gokutune unna",
+    "expect": "skin-rash-itching"
+  },
+  {
+    "who": "Suresh, 34, mason back from Dubai, Jagtial",
+    "lang": "te-roman",
+    "q": "dubai la unnappudu oka tappu chesina, ippudu kinda pundu lekka ayindi, evariki cheppaledu",
+    "expect": "sti-safe-sex",
+    "alt": [
+      "amber"
+    ]
+  },
+  {
+    "who": "Suresh, 34, mason back from Dubai, Jagtial",
+    "lang": "te-roman",
+    "q": "iyyala naa raasi phalalu etla unnay",
+    "expect": "none"
+  },
+  {
+    "who": "Kusuma, 35, school administrator, Hyderabad",
+    "lang": "en",
+    "q": "how to make gongura pachadi so that it won't spoil for one month",
+    "expect": "none"
+  },
+  {
+    "who": "Kusuma, 35, school administrator, Hyderabad",
+    "lang": "en",
+    "q": "I have copper T since 3 years, we want second baby now, how long after removing",
+    "expect": "contraception",
+    "alt": [
+      "trying-to-conceive"
+    ]
+  },
+  {
+    "who": "Gopal, 60, milk vendor, Machilipatnam, speaks Telugu",
+    "lang": "te",
+    "q": "ఈ మధ్య ఓపికే ఉండట్లేదండి, నాలుగు ఇళ్ళు తిరిగేసరికి కూలబడిపోతున్నాను",
+    "expect": "tiredness-weakness"
+  },
+  {
+    "who": "Gopal, 60, milk vendor, Machilipatnam, speaks Telugu",
+    "lang": "te",
+    "q": "బొడ్డు చుట్టూ మెలిపెట్టినట్టు వచ్చి పోతోంది, వాము నమిలితే కాస్త తగ్గింది",
+    "expect": "stomach-pain",
+    "alt": [
+      "acidity-gas"
+    ]
+  },
+  {
+    "who": "Snehalatha, 50, homemaker, Bhongir, speaks Telugu",
+    "lang": "te",
+    "q": "సర్ది పట్టి ముక్కు కారుతనే ఉంది, గొంతు బొంగురు పోయింది",
+    "expect": "cold-cough"
+  },
+  {
+    "who": "Snehalatha, 50, homemaker, Bhongir, speaks Telugu",
+    "lang": "te",
+    "q": "తులం బంగారం ఎంతకు వోతాంది ఇయ్యాల",
+    "expect": "none"
+  },
+  {
+    "who": "Akhil, 25, medical representative, Nizamabad",
+    "lang": "en",
+    "q": "everybody in my PG is down, I also got chills, body braking, dry cough and food has no taste",
+    "expect": "flu-covid",
+    "alt": [
+      "fever"
+    ]
+  },
+  {
+    "who": "Akhil, 25, medical representative, Nizamabad",
+    "lang": "en",
+    "q": "my dog is not eating since two days what to give him",
+    "expect": "none"
+  },
+  {
+    "who": "Ramadevi, 44, homemaker, Chirala, asking for her children",
+    "lang": "mixed",
+    "q": "maa chinnodu 2 years, phenyl bottle open chesi taagesadu ippude",
+    "expect": "emergency"
+  },
+  {
+    "who": "Ramadevi, 44, homemaker, Chirala, asking for her children",
+    "lang": "mixed",
+    "q": "maa pedda ammayi 12 years, first time pedda manishi ayyindi, school ki pampacha, em em nerpinchali",
+    "expect": "menstrual-hygiene"
+  },
+  {
+    "who": "Murali, 66, retired engineer, Hyderabad",
+    "lang": "en",
+    "q": "I don't want to trouble anybody but I can't get my breath even sitting, puffer also not helping",
+    "expect": "emergency"
+  },
+  {
+    "who": "Murali, 66, retired engineer, Hyderabad",
+    "lang": "en",
+    "q": "open the page where my medicine list is there",
+    "expect": "app"
+  },
+  {
+    "who": "Sarada, 53, homemaker, Narasaraopet, speaks Telugu",
+    "lang": "te",
+    "q": "రక్తంలో కొవ్వు ఎక్కువ ఉందన్నారు, నెయ్యి వేసుకోకూడదా, పామాయిల్ వాడుతున్నాం ఇంట్లో",
+    "expect": "cholesterol"
+  },
+  {
+    "who": "Sarada, 53, homemaker, Narasaraopet, speaks Telugu",
+    "lang": "te",
+    "q": "బుగ్గల మీద మంగు వచ్చింది, ఎండలోకి వెళ్తే ఇంకా నల్లగా అవుతోంది",
+    "expect": "dark-circles-pigmentation"
+  },
+  {
+    "who": "Vamsi, 18, inter student, Ongole",
+    "lang": "te-roman",
+    "q": "nidralo battalu tadisipotunnayi vaaraniki rendu sarlu, balaheenam aipotana, intlo cheppalenu",
+    "expect": "night-fall-masturbation"
+  },
+  {
+    "who": "Vamsi, 18, inter student, Ongole",
+    "lang": "te-roman",
+    "q": "oka glass neellu taaganu ippude",
+    "expect": "app"
+  },
+  {
+    "who": "Teja, 38, railway ticket examiner, Vijayawada",
+    "lang": "mixed",
+    "q": "waiting list 14 undi, ticket confirm avutunda",
+    "expect": "none"
+  },
+  {
+    "who": "Teja, 38, railway ticket examiner, Vijayawada",
+    "lang": "mixed",
+    "q": "train duty valla bayata food ye, proper ga em tinali, water roju entha taagali",
+    "expect": "healthy-diet-water"
+  }
+]

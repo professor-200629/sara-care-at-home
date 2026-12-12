@@ -1,41 +1,4 @@
-# Local secrets and personal configuration
-.env
-.env.*
-!.env.example
-
-# Runtime caches and build artifacts
-__pycache__/
-*.py[cod]
-*.log
 node_modules/
-.cache/
-models/
-*.onnx
-*.bin
-*.pt
-*.safetensors
-
-# Audio, video and browser test artifacts (never commit real recordings)
-*.wav
-!test/fake-mic.wav
-!test/speech-sample.wav
-*.mp3
-*.m4a
-*.webm
-*.mp4
-*.mov
-work/
-test/.chrome-profile/
-test-results/
-playwright-report/
-coverage/
-
-# OS and editor noise
-.DS_Store
-Thumbs.db
-desktop.ini
-.vscode/
-.idea/
-android/.gradle/
-android/build/
-android/local.properties
+app/dist/
+*.tsbuildinfo
+.claude/

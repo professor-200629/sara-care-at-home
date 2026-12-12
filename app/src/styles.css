@@ -1,0 +1,643 @@
+/* Sara's final look (Balu, 12 Dec 2026, 1 AM: "this is final no more changes"; docs/DECISIONS.md, last entry).
+   Pages: light and clean. A light grey ground, white cards with soft large corners, near-black words, one violet for small icons
+   and switches, black keys with white words, red only for danger. A floating white pill at the bottom with a round black microphone.
+   The voice screen, the Night Guide and the emergency page stay dark: they set their own colours further down (.talk, .night, .emergency). */
+
+:root {
+  color-scheme: light;
+  --paper: #F2F2F5; /* the ground of every page; the phone's own bars have the same colour (PAGE_LIGHT in App.tsx) */
+  --card: #FFFFFF;
+  --ink: #111114;
+  --ink-2: #5C5C66; /* 5.9 on the ground, 6.6 on white */
+  --accent: #6C47FF; /* small icons, switches, text keys: 4.7 on the ground, 5.3 on white */
+  --accent-soft: #EFEBFF;
+  --key: #111114; /* a main key: black with white words */
+  --on-key: #FFFFFF;
+  --ok: #1E7A46;
+  --warn: #8A5300;
+  --bad: #B4231B;
+  --red: #CE3230;
+  --line: rgba(17, 17, 20, .09);
+  --line-2: rgba(17, 17, 20, .18);
+  --fill: #F2F2F5;
+  --sheet: #FFFFFF;
+  --hair: inset 0 0 0 1px rgba(17, 17, 20, .08);
+  --shadow: 0 1px 2px rgba(16, 16, 24, .04), 0 8px 24px -14px rgba(16, 16, 24, .14);
+  --lift: 0 1px 2px rgba(16, 16, 24, .06), 0 6px 18px -8px rgba(16, 16, 24, .18);
+  --now: var(--accent);
+
+  /* The light of the hour, for Sara's light on the dark screens and the rim of the disc the voice screen grows out of. */
+  --lit: 255, 140, 108;
+
+  --r: 22px;
+  --r-key: 28px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --spring: linear(0, .009, .035 2.1%, .141, .281 6.7%, .723 12.9%, .938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, .991, .977 51%, .974 53.8%, .975 57.1%, .997 69.8%, 1.003 76.9%, 1.004 83.8%, 1);
+
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --scale: 1;
+
+  /* Latin in the phone's own letters (Roboto on the A36); Telugu in the bundled Noto Sans Telugu, which Roboto does not have. */
+  font-family: system-ui, Roboto, 'Noto Sans Telugu Variable', sans-serif;
+  font-size: calc(18px * var(--scale));
+  line-height: 1.42;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+:root[data-day='morning'] { --lit: 250, 192, 104; }
+:root[data-day='afternoon'] { --lit: 70, 205, 225; }
+:root[data-day='night'] { --lit: 130, 165, 255; }
+
+/* ---------- the dark places: voice screen, Night Guide, emergency (the look of "Light of the day", kept there) ---------- */
+.talk, .night, .emergency {
+  color-scheme: dark;
+  --paper: #06142F;
+  --stage: linear-gradient(#06142F, #0A1F45 60%, #10264C);
+  --card: rgba(190, 205, 255, .09);
+  --ink: #FFFFFF;
+  --ink-2: #CFD7F2;
+  --accent: #FFB08E;
+  --go: linear-gradient(#FFC3A4, #FF9674);
+  --on-go: #2C0E06;
+  --key: var(--go);
+  --on-key: var(--on-go);
+  --ok: #A4EBD4;
+  --warn: #FFD58A;
+  --bad: #FFB9AE;
+  --line: rgba(255, 255, 255, .13);
+  --line-2: rgba(255, 255, 255, .30);
+  --fill: rgba(190, 205, 255, .09);
+  --solid: #16294F;
+  --sheet: linear-gradient(rgba(255, 255, 255, .08), transparent 220px), #0E2148;
+  --hair: inset 0 0 0 1px rgba(255, 255, 255, .22);
+  --shadow: none;
+  --lift: none;
+  --now: #FFB997;
+  --sky: rgba(255, 138, 100, .50), rgba(240, 96, 104, .20) 50%;
+  --edge: inset 0 -2px 1.5px -1px rgba(var(--lit), 1), inset 0 1.5px 1px -.5px rgba(255, 255, 255, .42), inset 1.5px 0 1px -.5px rgba(255, 255, 255, .22), inset -1.5px 0 1px -.5px rgba(255, 255, 255, .22);
+  color: var(--ink);
+}
+:root[data-day='morning'] :is(.talk, .night) { --now: #FFDC9A; }
+:root[data-day='afternoon'] :is(.talk, .night) { --now: #9BEBF2; }
+:root[data-day='night'] :is(.talk, .night) { --now: #D3DEFF; }
+/* The voice screen is darker still: near black, like the screen of a phone that is off. */
+.talk { --paper: #07080C; --sheet: #17181D; --fill: rgba(255, 255, 255, .10); --solid: #17181D; }
+
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; min-height: 100%; }
+html { background: var(--paper); }
+body { overflow-wrap: break-word; overscroll-behavior-y: none; }
+svg { flex-shrink: 0; display: block; }
+button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; text-align: inherit; touch-action: manipulation; }
+input, textarea, select { font: inherit; color: inherit; }
+::placeholder { color: #6B6B76; opacity: 1; }
+.talk ::placeholder, .night ::placeholder { color: var(--ink-2); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.talk :focus-visible, .night :focus-visible, .emergency :focus-visible { outline-color: #fff; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3, b { font-weight: 600; }
+/* No lonely last word. Text that grows while someone speaks keeps plain wrapping, so its lines do not jump. */
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+.v-words p, .night-reply { text-wrap: wrap; }
+.tnum { font-variant-numeric: tabular-nums; }
+[lang='te'] body, .lang-te { line-height: 1.55; }
+
+/* ---------- layout ---------- */
+/* clip: a page sliding in from the right sticks out 28 px; the phone then widened its page to 412 px and the fixed bar fell 61 px (12 Dec, measured). */
+.app { min-height: 100dvh; display: flex; flex-direction: column; overflow-x: clip; }
+.screen { flex: 1; width: 100%; max-width: 560px; margin: 0 auto; padding: 0 18px calc(var(--sab) + 32px); display: flex; flex-direction: column; gap: 16px; }
+.tabbed .screen { padding-bottom: calc(var(--sab) + 120px); }
+
+/* The top bar: round white keys, and the page's name, small, once the large one has scrolled away under it. */
+.topbar {
+  position: sticky; top: 0; z-index: 15; display: grid; grid-template-columns: 1fr minmax(0, max-content) 1fr;
+  align-items: center; gap: 10px; min-height: 72px; margin: 0 -18px; padding: calc(var(--sat) + 8px) 18px 8px; background: var(--paper);
+}
+.topbar::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--line); opacity: 0; transition: opacity .2s; }
+.topbar.low::after { opacity: 1; }
+.topbar > :last-child { justify-self: end; }
+.tb-title { text-align: center; font-weight: 600; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; transform: translateY(8px); transition: opacity .2s, transform .3s var(--ease); }
+.topbar.low .tb-title { opacity: 1; transform: none; }
+.big-title { font-size: min(2rem, 9.4vw); line-height: 1.15; letter-spacing: -.025em; font-weight: 700; margin: -6px 2px 0; }
+.lang-te .big-title { line-height: 1.35; letter-spacing: 0; }
+.lead { color: var(--ink-2); margin: -8px 2px 0; }
+/* A small grey name above a group of cards. */
+h2.over { font-size: 1rem; line-height: 1.3; font-weight: 600; color: var(--ink-2); margin: 8px 4px -6px; }
+.split { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.split > h2.over { margin-bottom: 0; }
+
+.row { display: flex; align-items: center; gap: 12px; }
+.col { display: flex; flex-direction: column; gap: 12px; }
+.grow { flex: 1; min-width: 0; }
+.wrap { flex-wrap: wrap; }
+.nowrap { white-space: nowrap; }
+.muted { color: var(--ink-2); }
+.center { text-align: center; }
+/* How something stands, in words; the colour only underlines it. */
+.ok { color: var(--ok); }
+.warn { color: var(--warn); }
+.bad { color: var(--bad); }
+.state { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; }
+
+/* ---------- cards ---------- */
+.card { position: relative; border-radius: var(--r); padding: 18px; background: var(--card); box-shadow: var(--shadow); }
+.card h2 { font-size: 1.2rem; line-height: 1.28; letter-spacing: -.01em; }
+.card h3 { font-size: 1.05rem; line-height: 1.3; }
+button.card { width: 100%; transition: transform .15s var(--ease); }
+button.card:active { transform: scale(.98); }
+button.card:disabled { opacity: .75; }
+.card.slim { padding: 10px 12px 10px 16px; min-height: 76px; display: flex; align-items: center; gap: 14px; }
+/* Something to look at first: a warm gold, or a soft red for danger. */
+.card.at-gold { background: #FFF3DC; }
+.card.at-red { background: #FDEDEB; }
+.at-sun { --now: #9A5B00; }
+.at-dusk { --now: #B4441C; }
+.at-moon { --now: #3F4FC4; }
+.at-gold { --now: #8A5300; }
+.at-red { --now: #B4231B; }
+/* A small coloured drawing at the start of a row. */
+.ico { width: 42px; height: 42px; border-radius: 13px; flex: none; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+.ico .i .b, .ico .i .l { stroke: currentColor; }
+
+/* ---------- things to tap ---------- */
+.btn {
+  min-height: 56px; padding: 6px 22px; border-radius: var(--r-key); font-weight: 600; font-size: 1rem; line-height: 1.25; text-align: center;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; transition: transform .15s var(--ease); user-select: none;
+}
+.btn:active, .icon-btn:active, .chip:active, .round:active { transform: scale(.96); }
+.btn:disabled, .icon-btn:disabled { opacity: .5; pointer-events: none; }
+.btn.primary { background: var(--key); color: var(--on-key); }
+.btn.primary:disabled { opacity: 1; background: #E4E4EA; color: #5C5C66; }
+.btn.secondary, .btn.outline { background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line-2); }
+.btn.ghost { color: var(--accent); }
+.btn.ghost.bad { color: var(--bad); }
+.btn.danger { background: var(--red); color: #fff; }
+.btn.danger.tall { font-size: min(1.1rem, 5.4vw); }
+.btn.white { background: #fff; color: #7A1A17; }
+.btn.block { width: 100%; }
+.btn.small { min-height: 56px; padding: 6px 18px; white-space: nowrap; }
+.btn.tall { min-height: 64px; font-size: 1.1rem; border-radius: 32px; }
+/* A key in the top bar is round and white, like the bar's own. */
+.topbar .btn.secondary { background: #fff; box-shadow: var(--lift); padding: 6px 18px 6px 14px; }
+.icon-btn { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--fill); transition: transform .15s var(--ease); }
+.icon-btn.go { background: var(--key); color: var(--on-key); }
+.icon-btn.bare { background: none; }
+.round { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; flex: none; background: #fff; box-shadow: var(--lift); transition: transform .15s var(--ease); }
+.chip { min-height: 56px; padding: 6px 18px; border-radius: var(--r-key); background: var(--fill); box-shadow: var(--hair); font-weight: 500; display: inline-flex; align-items: center; gap: 8px; transition: transform .15s var(--ease); }
+.chip.on { background: var(--key); color: var(--on-key); box-shadow: none; }
+
+
+/* ---------- inputs ---------- */
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field > span:first-child { color: var(--ink-2); }
+.input { min-height: 56px; border-radius: 16px; border: 0; background: #fff; box-shadow: inset 0 0 0 1.5px #D9D9E1; padding: 0 16px; width: 100%; min-width: 0; }
+.input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--accent); }
+.input.tall { min-height: 64px; font-size: 1.2rem; }
+textarea.input { padding: 14px 16px; min-height: 120px; line-height: 1.42; resize: vertical; }
+
+.switch { width: 60px; height: 36px; border-radius: 18px; background: #DCDCE3; position: relative; flex: none; transition: background .2s; }
+.switch::before { content: ''; position: absolute; inset: -10px -4px; } /* a finger finds it in 56 px */
+.switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 30px; height: 30px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .2); transition: transform .2s var(--ease); }
+.switch.on { background: var(--accent); }
+.switch.on::after { transform: translateX(24px); }
+
+/* One of a few: the chosen one is a white key on grey. */
+.seg { display: flex; flex-wrap: wrap; padding: 4px; gap: 2px; border-radius: 24px; background: #E6E6EC; }
+.seg.wrap button { flex: 1 1 40%; }
+.seg button { flex: 1 1 15%; min-width: min-content; min-height: 56px; border-radius: 20px; padding: 6px 10px; font-weight: 500; line-height: 1.2; color: var(--ink-2); text-align: center; }
+.seg button.on { background: #fff; color: var(--ink); font-weight: 600; box-shadow: 0 1px 3px rgba(16, 16, 24, .12); }
+.seg button.on.danger { background: var(--red); color: #fff; }
+
+/* ---------- rows in one card ---------- */
+.list { padding-block: 2px; }
+.card.list { padding: 2px 16px; }
+.list-row { display: flex; align-items: center; gap: 14px; padding: 12px 0; min-height: 72px; width: 100%; }
+.list-row + .list-row { border-top: 1px solid var(--line); }
+/* Respond the moment the finger lands (Apple design review, 12 Dec): rows, tabs, choices, faces and night tiles. Colour and transform only. */
+button.list-row:active { background: var(--fill); box-shadow: 0 0 0 8px var(--fill); border-radius: 8px; }
+.tab:active:not(.on), .seg button:active:not(.on) { background: rgba(17, 17, 20, .07); }
+.face, .night-tile { transition: transform .15s var(--ease); }
+.face:active, .night-tile:active { transform: scale(.96); }
+.list-row > .i:first-child { color: var(--accent); }
+.list-row > .i:first-child .b { stroke: currentColor; }
+.list-row > .i:last-child:not(:first-child) { color: #A0A0AA; } /* the arrow at the end */
+/* With large letters or a small phone the button goes under the words instead of over them. */
+.list-row.fit { flex-wrap: wrap; }
+.list-row.fit > .grow { flex: 1 1 7rem; }
+.list-row.fit > :last-child { margin-left: auto; }
+.title { font-weight: 600; line-height: 1.3; }
+.title + .muted { line-height: 1.35; }
+span.title, span.title + .muted { display: block; }
+.kv { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; }
+.kv + .kv { border-top: 1px solid var(--line); }
+.kv > span:first-child { color: var(--ink-2); flex: 1 1 0; }
+.kv > span:last-child { text-align: right; font-weight: 500; }
+.bullets { margin: 8px 0 0; padding-left: 1.15em; display: flex; flex-direction: column; gap: 6px; }
+.bullets li::marker { color: var(--accent); }
+
+/* Settings and other lists: rows in groups, a small coloured drawing at the start of each. */
+.group { padding: 4px 16px; }
+.set-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 14px; padding: 14px 0; min-height: 72px; }
+/* What can be chosen in a row takes the row's whole width, so three choices stay on one line on a small phone too. */
+.set-more { flex: 1 0 100%; display: flex; flex-direction: column; gap: 10px; }
+.set-row + .set-row { border-top: 1px solid var(--line); }
+.set-row > .ico { margin-top: 1px; }
+.set-row > .grow { display: flex; flex-direction: column; gap: 4px; padding-top: 9px; }
+.set-row > .grow > .row { margin-top: 8px; }
+.set-row > .switch { margin-top: 3px; }
+.set-row h3 { font-size: 1rem; line-height: 1.3; font-weight: 600; }
+.set-row > .grow > button.split { margin-top: -9px; min-height: 56px; }
+
+/* ---------- Sara's drawings (ui/icons.tsx) ---------- */
+.i { stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.i .b, .i .l { stroke: currentColor; stroke-width: 2; }
+.i .l { stroke: var(--accent); }
+.i * { transform-box: fill-box; transform-origin: center; }
+/* On a filled key, in a coloured word or on red a drawing has one colour. */
+.btn .i .l, .icon-btn .i .l, .chip .i .l, .state .i .l, .round .i .l { stroke: currentColor; }
+.icon-btn.go .i-phone .b, .icon-btn.go .i-send .b { fill: currentColor; stroke-width: 1; }
+.i.on .b { fill: currentColor; }
+.i.on .l { stroke: var(--paper); }
+.i-family.on .l, .i-dusk.on .l, .i-sun.on .l { stroke: currentColor; }
+
+/* ---------- the bar: a floating white pill with the tabs, and a round black microphone beside it ---------- */
+.dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; max-width: 560px; margin: 0 auto; padding: 0 8px calc(var(--sab) + 12px); display: flex; align-items: center; gap: 8px; pointer-events: none; }
+.dock > * { pointer-events: auto; }
+/* The only part of the app that blurs what lies behind it (one blur keeps scrolling cheap on the A36). */
+.pill {
+  flex: 0 1 auto; min-width: 0; margin-right: auto; display: flex; align-items: center; padding: 4px;
+  background: rgba(255, 255, 255, .86); -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6);
+  box-shadow: 0 0 0 .5px rgba(16, 16, 24, .08), 0 12px 30px -12px rgba(16, 16, 24, .32); will-change: transform;
+}
+/* A tab is its drawing; the chosen one is a black pill with its name too. When the name does not fit beside the drawing,
+   it wraps to a second line, which is cut off: so a name is either whole or not there, never cut in half. */
+.tab {
+  position: relative; flex: none; width: 56px; height: 56px; border-radius: 28px; display: flex; flex-wrap: wrap; align-content: flex-start;
+  justify-content: center; column-gap: 7px; overflow: hidden; color: var(--ink); will-change: transform;
+}
+.tab > svg { margin-block: 15px; }
+.tab.on { flex: 0 1 auto; width: auto; min-width: 56px; padding: 0 12px 0 10px; color: #fff; } /* 16/14 left "Medicines" 1 px short of room at 411 px */
+.tab.on:not(:has(.tab-name)) { padding: 0; }
+.tab-bg { position: absolute; inset: 0; border-radius: 28px; background: var(--key); }
+.tab > :not(.tab-bg) { position: relative; }
+.tab-name { font-weight: 600; line-height: 56px; white-space: nowrap; }
+.tab .i .l { stroke: currentColor; }
+.tab .i.on .l { stroke: var(--key); }
+.tab .i-family.on .l { stroke: currentColor; }
+/* A part of the drawing moves once when its tab is chosen. */
+.tab.on > svg { animation: pop .5s var(--ease); }
+.tab.on .i-home .l { transform-origin: 0 100%; animation: door .9s var(--ease); }
+.tab.on .i-clock .l { transform-box: view-box; animation: round 1.1s var(--ease); }
+.tab.on .i-pill .b, .tab.on .i-pill .l { animation: tilt .8s var(--ease); }
+.tab.on .i-family .l { animation: near .8s var(--ease); }
+.tab.on .i-me .b { animation: nod .8s var(--ease); }
+@keyframes pop { 30% { transform: scale(.82); } 65% { transform: scale(1.08); } }
+@keyframes door { 40% { transform: scaleX(.35) skewY(-9deg); } }
+@keyframes round { from { transform: rotate(-360deg); } }
+@keyframes tilt { 40% { transform: rotate(-14deg); } }
+@keyframes near { from { transform: translateX(4px); opacity: 0; } }
+@keyframes nod { 30% { transform: translateY(1.8px); } 62% { transform: translateY(-.8px); } }
+/* The microphone. The voice screen grows out of it (core/grow.ts looks for .speak and its .mini-orb). */
+.speak { position: relative; flex: none; width: 64px; height: 64px; border-radius: 50%; background: var(--key); color: var(--on-key); box-shadow: 0 12px 26px -12px rgba(16, 16, 24, .6); transition: transform .35s var(--spring); -webkit-touch-callout: none; user-select: none; }
+.speak:active { transform: scale(.93); }
+.mini-orb { position: relative; display: grid; place-items: center; border-radius: 50%; }
+.speak .mini-orb { position: absolute; inset: 0; }
+.mini-orb .orb { position: relative; display: block; }
+.mini-orb .i .l { stroke: currentColor; }
+/* Hold the microphone: two more ways to Sara. */
+.hold-scrim { position: fixed; inset: 0; z-index: 31; background: rgba(16, 16, 24, .14); }
+.hold { position: absolute; right: 8px; bottom: calc(var(--sab) + 86px); z-index: 32; min-width: 250px; max-width: calc(100% - 20px); padding: 6px; border-radius: 24px; background: #fff; box-shadow: 0 0 0 .5px rgba(16, 16, 24, .08), 0 24px 50px -16px rgba(16, 16, 24, .4); transform-origin: 90% 100%; }
+.hold button { width: 100%; min-height: 60px; padding: 0 16px; border-radius: 18px; display: flex; align-items: center; gap: 14px; font-weight: 500; line-height: 1.25; }
+.hold button:active, .hold button:focus-visible { background: var(--fill); outline: none; }
+.hold button + button { box-shadow: 0 -1px 0 var(--line); }
+
+/* ---------- sheets and messages ---------- */
+.scrim { position: fixed; inset: 0; background: rgba(10, 10, 16, .42); z-index: 60; }
+.talk .scrim, .night .scrim { background: rgba(2, 7, 18, .66); }
+.sheet {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 61; max-height: 92dvh; overflow: auto; max-width: 560px; margin: 0 auto;
+  border-radius: 30px 30px 0 0; padding: 10px 20px calc(var(--sab) + 24px); background: var(--sheet); color: var(--ink);
+}
+.sheet .grabber { width: 44px; height: 5px; border-radius: 9px; background: var(--line-2); margin: 4px auto 14px; }
+.sheet-title { font-size: 1.35rem; line-height: 1.25; margin-bottom: 16px; }
+/* The top of a sheet is its handle: drag it down to close. */
+.sheet-handle { margin: -10px -20px 0; padding: 10px 20px 0; touch-action: none; user-select: none; cursor: grab; }
+.toast {
+  position: fixed; left: 50%; bottom: calc(var(--sab) + 104px); transform: translateX(-50%); z-index: 80; width: max-content; max-width: calc(100% - 32px); /* max-content: left 50% would otherwise squeeze it to half the screen */
+  display: flex; gap: 8px; align-items: center; padding: 6px 20px; min-height: 60px; border-radius: 22px; font-weight: 500; line-height: 1.3; color: #fff; background: #1C1C1F; box-shadow: 0 20px 40px -18px rgba(0, 0, 0, .5);
+}
+.toast.top { top: calc(var(--sat) + 80px); bottom: auto; }
+.toast button { color: #B9A8FF; font-weight: 600; min-height: 56px; padding: 0 12px; margin-right: -12px; }
+
+/* ---------- the living light (voice/Light.tsx) ---------- */
+.light { position: absolute; left: 0; bottom: 0; width: 100%; display: block; pointer-events: none; }
+/* No WebGL: a still glow in the colour of the hour stands in. */
+.light[data-fallback] { background: radial-gradient(70% 34% at 50% 100%, rgba(var(--lit), .85), transparent 78%); }
+
+/* ---------- the move into the voice page (core/grow.ts) ---------- */
+/* The voice page opens out of the microphone that was tapped and closes back into it. .vt is on <html> only while that runs.
+   Over the two pages lies a dark disc with a rim of light that grows out of the key, and (on the way back) the microphone itself.
+   They move with transform and opacity only: the phone draws those by itself, so the move stays smooth while the page is busy
+   building the next one. A circle cut into the screen (clip-path) stood still on the A36 for as long as that took. */
+.vt { --vt-d: .5s; --vt-ease: cubic-bezier(.215, .61, .355, 1); --vt-swap: .55; }
+.vt-back { --vt-d: .36s; --vt-ease: cubic-bezier(.4, 0, .2, 1); --vt-swap: .18; } /* leaving is quicker than arriving */
+/* Solid to 60% of its size (grow.ts counts on that number), then a rim of light that fades out. The picture is tiny and gets
+   stretched some forty times: a soft edge stays round, a hard one would turn into steps. Its dark is the voice screen's. */
+.vt .vt-orb::before { content: ''; position: absolute; inset: 0; background: radial-gradient(closest-side, #07080C 60%, rgba(var(--lit), .7) 67%, rgba(var(--lit), .28) 73%, transparent 81%); view-transition-name: room; }
+.vt-back .vt-orb .orb { view-transition-name: orb-home; }
+.vt::view-transition-group(*), .vt::view-transition-old(*), .vt::view-transition-new(*) { animation: none; mix-blend-mode: normal; }
+.vt::view-transition-group(room) { z-index: 1; }
+.vt::view-transition-group(orb-home) { z-index: 2; }
+/* The next page takes the place of the last one at the moment the disc hides both (--vt-swap, a part of the move's time). */
+.vt::view-transition-new(root) { animation: vt-in 1ms calc(var(--vt-d) * var(--vt-swap)) both; }
+/* Opening: the disc grows past the farthest corner, then fades and leaves the room lit. */
+.vt::view-transition-image-pair(room) { animation: room-in var(--vt-d) var(--vt-ease) both; }
+.vt::view-transition-group(room) { animation: vt-out calc(var(--vt-d) * (1 - var(--vt-swap))) linear calc(var(--vt-d) * var(--vt-swap)) both; }
+/* Closing: the room goes dark, the dark shrinks into the key, and the microphone takes over. */
+.vt-back::view-transition-image-pair(room) { animation-name: room-out; }
+.vt-back::view-transition-group(room) { animation: vt-in calc(var(--vt-d) * var(--vt-swap)) linear both; }
+.vt::view-transition-new(orb-home) { animation: vt-in calc(var(--vt-d) * .3) linear calc(var(--vt-d) * .7) both; }
+@keyframes vt-in { from { opacity: 0; } }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes room-in { to { transform: scale(var(--vt-s)); } }
+@keyframes room-out { from { transform: scale(var(--vt-s)); } }
+
+/* ---------- home: the person's day ---------- */
+/* The big black key the finale speech names: "Tap 'Talk to Sara'". The voice screen grows out of its microphone. */
+.talk-cta {
+  position: relative; width: 100%; min-height: 76px; padding: 10px 22px 10px 12px; border-radius: 38px; display: flex; align-items: center; gap: 14px;
+  background: var(--key); color: var(--on-key); font-weight: 600; font-size: min(1.2rem, 5.6vw); line-height: 1.2; box-shadow: 0 14px 30px -16px rgba(16, 16, 24, .55);
+  transition: transform .35s var(--spring);
+}
+.talk-cta:active { transform: scale(.97); }
+.talk-cta .mini-orb { width: 54px; height: 54px; flex: none; background: #fff; color: var(--key); }
+.talk-cta small { display: block; font-size: min(1rem, 5vw); font-weight: 400; color: #C9C9D2; margin-top: 2px; }
+.two { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.two > .btn { padding: 6px 16px; }
+.two > .grow { flex: 99 1 auto; }
+.two > .outline { flex: 1 0 auto; } /* beside the first key, or below it when the words are long */
+.card > p { color: var(--ink-2); margin-top: 2px; }
+.card > p.bad { color: var(--bad); }
+.card > p.warn { color: var(--warn); }
+/* Three beside each other; a long word goes to a new row before it breaks or touches its edge. */
+.feel3 { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.feel3 button { flex: 1 1 28%; min-width: min-content; padding: 0 6px; min-height: 92px; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: min(1rem, 5vw); font-weight: 500; line-height: 1.2; text-align: center; background: var(--fill); transition: transform .15s var(--ease); }
+.feel3 button:active { transform: scale(.95); }
+/* "I took it" is a lid: it swings up, and what Sara wrote down lies below it, with a way back. */
+.lid { position: relative; flex: 99 1 auto; min-height: 64px; perspective: 700px; display: grid; grid-template-columns: minmax(0, 1fr); } /* the words below the lid must not widen it */
+.lid > * { grid-area: 1 / 1; width: 100%; }
+.lid-top { padding: 6px 12px; }
+.lid-top { transform-origin: 50% 0; transition: transform .6s var(--ease), opacity .25s .12s; }
+.lid-in { width: 0; min-width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-left: 4px; visibility: hidden; }
+.lid-in button { min-height: 56px; min-width: 60px; padding: 0 12px; color: var(--accent); font-weight: 600; visibility: hidden; }
+.lid.open .lid-top { transform: rotateX(105deg) translateY(-8px); opacity: 0; pointer-events: none; }
+.lid.open .lid-in { visibility: visible; }
+.lid.open .lid-in button { visibility: visible; transition: visibility 0s .7s; } /* not under a finger that taps twice */
+/* Everything else Sara keeps: one card, two columns, thin lines between. */
+.more { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; }
+.more button { min-height: 108px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 10px; line-height: 1.25; font-weight: 500; }
+.more button:active { background: var(--fill); border-radius: 18px; }
+.more button:nth-child(even) { border-left: 1px solid var(--line); }
+.more button:nth-child(n+3) { border-top: 1px solid var(--line); }
+
+/* ---------- the voice screen: dark, Sara's light rising from the lower edge, the words in the middle ---------- */
+.talk, .night { position: fixed; inset: 0; z-index: 40; overflow: hidden; background: var(--paper); }
+.talk { display: flex; flex-direction: column; padding: calc(var(--sat) + 10px) 16px calc(var(--sab) + 18px); }
+.talk > :not(.light, .scrim, .sheet) { position: relative; }
+.v-top { flex: none; display: grid; grid-template-columns: 56px minmax(0, 1fr) 56px; align-items: center; gap: 8px; min-height: 56px; }
+.v-round { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .10); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); transition: transform .15s var(--ease); }
+.v-round:active, .v-pill:active, .v-x:active { transform: scale(.94); }
+.v-round:disabled, .v-pill:disabled { opacity: .45; pointer-events: none; }
+.v-round .i .l, .v-pill .i .l, .v-x .i .l, .v-mic .i .l { stroke: currentColor; }
+.talk-state { font-size: min(1rem, 5vw); display: flex; align-items: center; justify-content: center; gap: 10px; text-align: center; font-weight: 500; line-height: 1.3; min-height: 26px; color: var(--ink-2); }
+/* Signs that cannot be mixed up: a red dot records, a ring turns while Sara thinks, bars move while she speaks. Each moves only while it is true. */
+.rec-dot { position: relative; flex: none; width: 11px; height: 11px; border-radius: 50%; background: #FF6B5E; }
+.rec-dot::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: #FF6B5E; animation: rec 1.4s infinite; }
+@keyframes rec { from { opacity: .6; } to { transform: scale(3.2); opacity: 0; } }
+.talk-spin { flex: none; width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .28); border-top-color: #fff; animation: spin .9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { animation: spin 1s linear infinite; }
+.talk-bars { flex: none; display: flex; align-items: center; gap: 3px; height: 16px; }
+.talk-bars i { width: 3px; height: 100%; border-radius: 3px; background: var(--now); animation: bar .9s ease-in-out infinite; }
+.talk-bars i:nth-child(2) { animation-delay: -.3s; }
+.talk-bars i:nth-child(3) { animation-delay: -.6s; }
+@keyframes bar { 0%, 100% { transform: scaleY(.35); } 50% { transform: scaleY(1); } }
+.talk-net { flex: none; color: var(--ink-2); text-align: center; padding-top: 6px; line-height: 1.35; }
+
+/* The words: one turn at a time, in the middle. What the person says, then what Sara says. */
+.v-words { flex: 1 1 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; margin: 6px -16px 0; padding: 12px 24px 16px; }
+/* will-change: the answer comes in with a move. Without it the A36 drew it from scratch for each picture (measured 9 Dec 2026). */
+.v-words > div { margin-block: auto; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; will-change: transform; }
+/* A long answer is read, not glanced at: it stands left, in a column of its own. */
+.v-words > div.v-long { align-items: stretch; text-align: left; }
+/* A long answer fades out at the bottom until it is scrolled to its end, so nobody takes the first part for all of it. */
+@property --fade { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --fade-top { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@supports (animation-timeline: scroll()) {
+  .v-words, .night-words { mask-image: linear-gradient(transparent, #000 var(--fade-top), #000 calc(100% - var(--fade)), transparent); animation: more-below linear both; animation-timeline: scroll(self); }
+  @keyframes more-below { 0% { --fade: 72px; --fade-top: 0px; } 20% { --fade-top: 28px; } 80% { --fade: 72px; } 100% { --fade: 0px; --fade-top: 28px; } }
+}
+.v-big { font-size: min(1.9rem, 8.6vw); line-height: 1.24; font-weight: 600; letter-spacing: -.02em; max-width: 460px; }
+.v-big.mid { font-size: min(1.45rem, 6.8vw); line-height: 1.32; letter-spacing: -.01em; }
+.v-big.dim { color: #A9A9B4; } /* a colour, not see-through: the light behind would shine through the letters */
+.lang-te .v-big { font-size: min(1.55rem, 7vw); line-height: 1.5; letter-spacing: 0; }
+.lang-te .v-big.mid { font-size: min(1.25rem, 6vw); }
+/* A word comes in grey and turns white: opacity only, over the dark. */
+.w { animation: word .6s var(--ease) both; }
+@keyframes word { from { opacity: .3; } }
+.talk-asked { color: var(--ink-2); font-size: 1.05rem; max-width: 460px; }
+.talk-note { color: var(--warn); max-width: 440px; text-align: center; margin: 0 auto 4px; }
+.v-photo { width: 156px; height: 156px; object-fit: cover; border-radius: 26px; }
+.v-photo.small { width: 88px; height: 88px; border-radius: 20px; }
+.v-long .v-photo { align-self: center; }
+/* What one can say to her, as whole sentences. */
+.v-say { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 440px; }
+.v-say button { min-height: 56px; padding: 10px 18px; border-radius: 22px; font-size: 1.02rem; line-height: 1.3; text-align: center; color: var(--ink-2); background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .10); transition: transform .15s var(--ease); }
+.v-say button:active { transform: scale(.97); }
+.v-say button:first-child { color: var(--ink); }
+.talk-answer { display: flex; flex-direction: column; gap: 14px; }
+.talk-answer > p { font-size: 1.28rem; line-height: 1.38; font-weight: 500; letter-spacing: -.004em; }
+.talk-answer.long > p { font-size: 1.13rem; line-height: 1.46; letter-spacing: 0; }
+.lang-te .talk-answer > p { line-height: 1.6; }
+/* The part that says when to go: warning signs in red first, the doctor after. */
+.talk-when { padding: 14px 18px 16px; border-radius: var(--r); background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
+/* Danger is seen first: this one box is red through and through (Balu's rule, 10 Dec). */
+.talk-when.at-red { --now: #FFC2B8; background: linear-gradient(rgba(255, 255, 255, .10), transparent 45%), rgba(178, 34, 40, .7); box-shadow: inset 0 0 0 1px rgba(255, 160, 150, .35); }
+.talk-when h3 { font-size: 1.08rem; line-height: 1.3; color: var(--now); display: flex; align-items: center; gap: 8px; }
+.talk-when h3 .i .l { stroke: currentColor; }
+.talk-when p { margin-top: 4px; }
+
+.v-foot { flex: none; padding-top: 10px; }
+.v-keys { display: flex; align-items: center; gap: 10px; }
+/* Over Sara's light the keys are dark glass, so their words stay readable. */
+.v-pill { flex: 0 1 auto; min-width: 0; min-height: 60px; margin-right: auto; padding: 6px 20px 6px 16px; border-radius: 30px; display: inline-flex; align-items: center; gap: 10px; font-weight: 500; line-height: 1.2; background: rgba(12, 12, 18, .8); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); transition: transform .15s var(--ease); }
+.v-mic { position: relative; flex: none; width: 66px; height: 66px; border-radius: 33px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #fff; color: #07080C; font-weight: 600; box-shadow: 0 10px 34px -8px rgba(var(--lit), .6); transition: transform .35s var(--spring); }
+.v-mic.wide { width: auto; padding: 0 24px 0 18px; }
+/* While Sara writes or a long answer is read, her light steps back behind the words. */
+.talk .light { transition: opacity .6s; }
+.talk.reading .light { opacity: .45; }
+.v-mic.off { background: rgba(12, 12, 18, .8); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); }
+.v-mic:active { transform: scale(.93); }
+/* The ring moves only while the microphone is really open. */
+.v-mic.open::after { content: ''; position: absolute; inset: -6px; border-radius: 40px; border: 2px solid rgba(255, 255, 255, .6); animation: ping 1.8s var(--ease) infinite; }
+@keyframes ping { from { transform: scale(.97); opacity: .8; } to { transform: scale(1.22); opacity: 0; } }
+.v-x { flex: none; width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; background: rgba(12, 12, 18, .8); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); transition: transform .15s var(--ease); }
+.talk-input { display: flex; align-items: center; gap: 8px; padding: 6px; border-radius: 36px; background: rgba(12, 12, 18, .8); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2); }
+.talk-input input { flex: 1; min-width: 0; min-height: 60px; padding: 0 4px; border: 0; background: none; outline: none; }
+.talk-input .v-round { width: 60px; height: 60px; }
+.talk-input .v-round.go { background: #fff; color: #07080C; box-shadow: none; }
+.talk-input .v-round.go .i-send .b { fill: currentColor; stroke-width: 1; }
+.bubble { padding: 12px 16px; border-radius: 22px; max-width: 88%; }
+.bubble.user { align-self: flex-end; background: rgba(255, 176, 142, .18); border-bottom-right-radius: 8px; }
+.bubble.sara { align-self: flex-start; background: rgba(255, 255, 255, .10); border-bottom-left-radius: 8px; }
+@media (max-height: 700px) {
+  .v-big { font-size: min(1.6rem, 7.6vw); }
+  .v-say { gap: 6px; }
+  .v-mic, .v-x { width: 60px; height: 60px; }
+}
+
+/* ---------- emergency: the one red room ---------- */
+.emergency { position: fixed; inset: 0; z-index: 50; padding-top: var(--sat); display: flex; flex-direction: column; background: radial-gradient(120% 80% at 50% 0%, #8E1F1B 0%, #4A0F0D 55%, #14090A 100%); }
+.emergency .i .l { stroke: currentColor; }
+.em-inner { flex: 1; overflow: auto; padding: 20px 20px 16px; display: flex; flex-direction: column; gap: 16px; max-width: 560px; width: 100%; margin: 0 auto; }
+.em-sim { align-self: flex-start; padding: 8px 16px; border-radius: 18px; background: #FFD7A3; color: #4A2600; font-weight: 600; line-height: 1.3; }
+.em-count { font-size: min(7rem, 19vh); font-weight: 700; line-height: 1; }
+.em-title { font-size: min(1.6rem, 8vw); line-height: 1.2; letter-spacing: -.01em; }
+.em-order { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; text-align: left; }
+.em-order li { display: flex; align-items: center; gap: 12px; min-height: 44px; line-height: 1.25; font-size: min(1.15rem, 5.6vw); font-weight: 500; }
+.em-order b, .em-step > b { width: 24px; text-align: center; font-size: 1.25rem; flex: none; }
+.em-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.em-step { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: var(--r); background: rgba(255, 255, 255, .07); transition: background .3s; }
+.em-step.active { background: rgba(255, 255, 255, .17); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .4) inset; }
+.em-card { background: rgba(0, 0, 0, .25); border-radius: var(--r); padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; }
+.em-card h2 { font-size: 1.15rem; line-height: 1.3; }
+.em-log summary { cursor: pointer; font-weight: 600; min-height: 56px; display: flex; align-items: center; }
+.em-foot { padding: 12px 20px calc(var(--sab) + 20px); max-width: 560px; width: 100%; margin: 0 auto; }
+.em-cancel { background: rgba(255, 255, 255, .14); color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .4); }
+/* While an emergency runs and another page is open. */
+.em-banner { position: fixed; left: 12px; right: 12px; top: calc(var(--sat) + 8px); z-index: 60; min-height: 60px; padding: 8px 16px; border-radius: var(--r-key); background: var(--red); color: #fff; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 12px 30px -10px rgba(0, 0, 0, .5); }
+.em-banner .i .l { stroke: currentColor; }
+
+/* ---------- inner pages ---------- */
+.words summary { min-height: 56px; display: flex; align-items: center; font-weight: 600; color: var(--accent); cursor: pointer; }
+.words p { white-space: pre-line; }
+.progress { height: 8px; background: #E6E6EC; border-radius: 4px; overflow: hidden; }
+.progress > div { height: 100%; background: var(--accent); border-radius: 4px; }
+.sticky-actions { position: sticky; bottom: calc(var(--sab) + 8px); display: flex; flex-direction: column; gap: 4px; padding: 10px; margin: 0 -10px; border-radius: 34px; background: #fff; box-shadow: 0 0 0 .5px rgba(16, 16, 24, .08), 0 20px 40px -18px rgba(16, 16, 24, .35); }
+/* The shape of an answer while Sara reads a photo. */
+.skeleton i { display: block; height: 16px; border-radius: 8px; background: #E6E6EC; animation: wait 1.2s ease-in-out infinite alternate; }
+.skeleton i:nth-child(even) { animation-delay: -.6s; }
+@keyframes wait { to { opacity: .35; } }
+.record-img { width: 100%; max-height: 320px; object-fit: contain; border-radius: var(--r); background: #E6E6EC; }
+.summary { white-space: pre-wrap; font-family: inherit; line-height: 1.5; background: var(--fill); padding: 14px 16px; border-radius: 18px; margin: 0; max-height: 50vh; overflow: auto; }
+.stat { font-size: 2.1rem; line-height: 1.1; font-weight: 700; letter-spacing: -.03em; }
+
+/* Seven days side by side: a bar, and its number in words below. */
+.list-row > button.grow, .card > button.grow { min-height: 56px; }
+.bars { display: flex; gap: 8px; margin-top: 14px; }
+.bars > div { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: min(1rem, 5vw); line-height: 1.2; }
+.bars i { width: 100%; max-width: 30px; height: 92px; border-radius: 9px; background: #ECECF1; display: flex; align-items: flex-end; overflow: hidden; }
+.bars i > span { width: 100%; border-radius: 9px; background: var(--accent); }
+
+/* A part of the day in its own colour. */
+.when { display: flex; align-items: center; gap: 10px; color: var(--now); }
+.when .i .l { stroke: currentColor; }
+
+.date { width: 58px; flex: none; text-align: center; line-height: 1.15; color: var(--ink-2); }
+.date b { display: block; font-size: 1.6rem; color: var(--ink); }
+
+.faces { display: flex; flex-wrap: wrap; gap: 8px; } /* three, then two */
+.face { flex: 1 1 29%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 10px 2px; border-radius: 20px; font-size: min(1rem, 5vw); line-height: 1.2; text-align: center; min-height: 88px; background: var(--fill); }
+.face.on { background: var(--key); color: var(--on-key); }
+.face.on .i .l { stroke: currentColor; }
+
+/* Water: a glass that fills. */
+.tumbler { width: 104px; height: 128px; overflow: hidden; color: var(--ink); }
+.tumbler .fill { fill: var(--accent); opacity: .85; transform-box: view-box; transform-origin: 50% 100%; transition: transform .7s var(--spring); }
+
+.leaves ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.leaves li + li { border-top: 1px solid var(--line); padding-top: 14px; }
+.leaves b { display: block; }
+
+/* In an emergency Sara calls in this order: the number of each in a small circle. */
+.who em { width: 1.8em; height: 1.8em; line-height: 1; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 700; font-size: 1.05rem; color: var(--accent); background: var(--accent-soft); flex: none; }
+.who.at-red em { color: #fff; background: var(--red); }
+
+/* ---------- night guide (dark, as it was) ---------- */
+.night { display: flex; flex-direction: column; background: var(--stage); } /* square: the page behind is light now (review of 12 Dec) */
+.night > :not(.light, .scrim, .sheet) { position: relative; }
+.night .topbar { position: relative; margin: 0; padding: calc(var(--sat) + 12px) 20px 0; background: none; }
+.night .topbar::after, .night .big-title { display: none; }
+.night .tb-title { opacity: 1; transform: none; font-size: 1.2rem; }
+.night .round { background: var(--fill); box-shadow: var(--hair); }
+.night .card { background: var(--solid); box-shadow: var(--edge), 0 24px 50px -20px #000; }
+.night-body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 20px; min-height: 0; }
+/* A long answer scrolls here too: the microphone and "I need help now" never leave the screen. */
+.night-talk { align-items: center; gap: 16px; min-height: 0; max-height: 100%; width: 100%; max-width: 560px; }
+.night-words { min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-bottom: 8px; }
+.night-talk .talk-state, .night-talk .talk-mic { flex: none; }
+.night .talk-state { color: var(--ink); }
+.night-reply { text-align: center; font-size: 1.3rem; line-height: 1.4; font-weight: 500; max-width: 440px; min-height: 2.9em; flex: none; }
+.talk-mic { position: relative; width: 116px; height: 112px; border-radius: 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-weight: 600; font-size: min(1.1rem, 5.2vw); line-height: 1.2; background: var(--go); color: var(--on-go); box-shadow: 0 10px 40px -8px rgba(var(--lit), .6); transition: transform .35s var(--spring); }
+.talk-mic .i .l { stroke: currentColor; }
+.talk-mic:active { transform: scale(.93); }
+.talk-mic.on::after { content: ''; position: absolute; inset: -6px; border-radius: 45px; border: 2px solid rgba(255, 255, 255, .55); animation: ping 1.8s var(--ease) infinite; }
+.talk-big { font-size: 1.75rem; line-height: 1.28; font-weight: 500; letter-spacing: -.012em; }
+.talk-big.mid { font-size: 1.4rem; line-height: 1.34; letter-spacing: -.005em; }
+.night-foot { padding: 12px 20px calc(var(--sab) + 18px); display: flex; flex-direction: column; gap: 12px; max-width: 560px; width: 100%; margin: 0 auto; }
+/* While there is a long answer to read, the keys give it their room. */
+.night-talk.long .talk-mic { width: 100px; height: 76px; border-radius: 28px; gap: 0; }
+.night-talk.long .talk-mic::after { border-radius: 33px; }
+.night-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.night-tile { min-height: 96px; border-radius: var(--r); background: rgba(4, 11, 27, .84); box-shadow: inset 0 1.5px 1px -.5px rgba(255, 255, 255, .5), inset 0 0 0 1px rgba(255, 255, 255, .18); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-weight: 500; font-size: min(1rem, 5vw); line-height: 1.2; text-align: center; padding: 8px 4px; }
+.night-tile.on { background: var(--go); color: var(--on-go); }
+.night-tile.on .i .l { stroke: currentColor; }
+.night-note { flex: none; align-self: center; max-width: 440px; color: var(--ink-2); text-align: center; }
+.night-ask { display: flex; flex-direction: column; gap: 10px; text-align: center; }
+/* A low screen: smaller buttons, so Sara's words keep room. */
+@media (max-height: 740px) {
+  .night-talk { gap: 8px; }
+  .night-reply { font-size: 1.1rem; }
+  .night-talk .talk-mic { width: 108px; height: 72px; border-radius: 28px; }
+  .em-inner { gap: 8px; padding-top: 12px; }
+  .em-count { font-size: 13vh; }
+  .em-title { font-size: min(1.6rem, 6.4vw); }
+  .em-order li { min-height: 36px; }
+  .night-foot { gap: 8px; padding: 8px 16px calc(var(--sab) + 12px); }
+  .night-tile { min-height: 60px; }
+  .night-tile svg { display: none; }
+}
+.breath { width: 160px; height: 160px; border-radius: 50%; background: radial-gradient(circle at 50% 100%, rgba(var(--lit), .95), rgba(var(--lit), .28) 62%, rgba(255, 255, 255, .14)); box-shadow: var(--edge), 0 0 80px rgba(var(--lit), .35); }
+
+/* ---------- welcome ---------- */
+.onboard { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; padding: calc(var(--sat) + 28px) 22px calc(var(--sab) + 24px); }
+.onboard-step { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 16px; flex: 1; }
+.onboard h1 { font-size: 1.7rem; line-height: 1.2; letter-spacing: -.02em; font-weight: 700; }
+.onboard h1.name { font-size: 3.4rem; line-height: 1; letter-spacing: -.04em; }
+.onboard .icon-btn { background: #fff; box-shadow: var(--lift); }
+.onboard .logo { margin: 7vh 0 0 -31px; } /* the S begins where the words begin */
+/* The logo is drawn once: first the day, then the night. */
+.logo path { stroke-dasharray: 130; animation: draw .8s var(--ease) both; }
+.logo .night-half { animation-delay: .55s; }
+@keyframes draw { from { stroke-dashoffset: 130; opacity: 0; } 12% { opacity: 1; } to { stroke-dashoffset: 0; } }
+.push { margin-top: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* Smooth continuous corners (squircles) where the WebView has them (Chrome 139+). A squircle hugs its corner
+   tighter than a circle of the same radius, so the radius grows with it. */
+@supports (corner-shape: squircle) {
+  :root { --r: 30px; }
+  .card, .talk-when, .record-img, .night-tile, .face, .feel3 button, .ico { corner-shape: squircle; }
+  .ico { border-radius: 17px; }
+}
+.card.slim > .i:last-child { color: #A0A0AA; }
+.talk .card.slim > .i:last-child, .night .card.slim > .i:last-child { color: var(--ink-2); }
+.v-keys > :first-child { margin-right: auto; }
+.v-keys .v-round { width: 66px; height: 66px; }

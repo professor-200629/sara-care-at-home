@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sara shell test page</title>
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; font: 17px/1.45 system-ui, sans-serif; background: #F5F3EE; color: #17302D; }
+  header { padding: 16px 18px 8px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 22px 0 8px; color: #0E5E57; text-transform: uppercase; letter-spacing: .04em; }
+  main { padding: 0 18px 120px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0; }
+  button { min-height: 48px; padding: 0 16px; border-radius: 12px; border: 1px solid #0E5E57; background: #fff;
+           color: #0E5E57; font: inherit; font-weight: 600; }
+  button:active { background: #E3EFEC; }
+  button.danger { border-color: #9B2C2C; color: #9B2C2C; }
+  input[type=text], input[type=tel], input[type=password], textarea, select {
+    min-height: 44px; border-radius: 10px; border: 1px solid #A9B8B4; padding: 0 10px; font: inherit; background: #fff; }
+  textarea { width: 100%; min-height: 70px; padding: 8px 10px; box-sizing: border-box; }
+  .owner { border: 2px dashed #9B2C2C; border-radius: 14px; padding: 10px 12px; margin-top: 10px; background: #FFF7F5; }
+  .owner p { margin: 0 0 6px; color: #9B2C2C; font-size: 15px; }
+  #status { font-size: 15px; color: #42615C; }
+  #log { position: fixed; left: 0; right: 0; bottom: 0; max-height: 34vh; overflow: auto; margin: 0; padding: 8px 12px;
+         background: #102A27; color: #D9F2EC; font: 12px/1.4 ui-monospace, monospace; white-space: pre-wrap; }
+  #level { width: 160px; height: 10px; background: #D6E2DF; border-radius: 6px; overflow: hidden; }
+  #level > i { display: block; height: 100%; width: 0; background: #0E5E57; transition: width .1s; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Sara shell test page</h1>
+  <div id="status">Loading…</div>
+</header>
+<main>
+  <h2>Basics</h2>
+  <div class="row">
+    <button onclick="out('isNative', N().isNative())">isNative</button>
+    <button onclick="out('appVersion', N().appVersion())">appVersion</button>
+    <button onclick="out('drainEvents', N().drainEvents())">drainEvents</button>
+    <button onclick="document.getElementById('log').textContent=''">Clear log</button>
+  </div>
+
+  <h2>Speech out</h2>
+  <div class="row">
+    <button onclick="N().speak('Hello, I am Sara. I will remind you about your medicines.', 'en', 'en1', 1)">Speak English</button>
+    <button onclick="N().speak('నమస్తే, నేను సారా. మీ మందుల గురించి గుర్తు చేస్తాను.', 'te', 'te1', 1)">Speak Telugu</button>
+    <button onclick="N().stopSpeaking()">stopSpeaking</button>
+    <button onclick="out('ttsLanguages', N().ttsLanguages())">ttsLanguages</button>
+  </div>
+
+  <h2>Speech in</h2>
+  <div class="row">
+    <button onclick="out('canListen', N().canListen())">canListen</button>
+    <button onclick="N().startListening('en')">Listen English</button>
+    <button onclick="N().startListening('te')">Listen Telugu</button>
+    <button onclick="N().stopListening()">stopListening</button>
+    <span id="level"><i></i></span>
+  </div>
+  <div class="row"><button onclick="micTest()">getUserMedia mic (WebView permission)</button></div>
+
+  <h2>Reminders</h2>
+  <div class="row">
+    <button onclick="reminderIn(1, 'med')">Medicine in 1 min</button>
+    <button onclick="reminderIn(1, 'water')">Water in 1 min</button>
+    <button onclick="reminderIn(1, 'med', 'te')">Telugu medicine in 1 min</button>
+    <button onclick="out('syncReminders []', N().syncReminders('[]'))">Clear all reminders</button>
+  </div>
+
+  <h2>Location</h2>
+  <div class="row"><button onclick="N().requestLocation()">requestLocation (up to 20 s)</button></div>
+
+  <h2>Device</h2>
+  <div class="row">
+    <button onclick="out('permissions', N().permissions())">permissions</button>
+    <select id="perms" multiple size="4" style="min-height:120px">
+      <option>mic</option><option>notifications</option><option>calls</option><option>sms</option>
+      <option>location</option><option>callLog</option><option>camera</option>
+    </select>
+    <button onclick="askPerms()">requestPermissions (selected)</button>
+  </div>
+  <div class="row">
+    <button onclick="N().openSettings('app')">Settings: app</button>
+    <button onclick="N().openSettings('battery')">battery</button>
+    <button onclick="N().openSettings('notifications')">notifications</button>
+    <button onclick="N().openSettings('exact_alarm')">exact_alarm</button>
+  </div>
+  <div class="row">
+    <button onclick="N().keepScreenOn(true)">keepScreenOn on</button>
+    <button onclick="N().keepScreenOn(false)">off</button>
+    <button onclick="N().vibrate(300)">vibrate 300 ms</button>
+    <button onclick="N().share('Shared from the Sara shell test page')">share</button>
+  </div>
+  <div class="row">
+    <button onclick="N().setBarColors('#F5F3EE', '#F5F3EE', false); document.body.style.background='#F5F3EE'">Bars: light page</button>
+    <button onclick="N().setBarColors('#0B1F1D', '#0B1F1D', true); document.body.style.background='#0B1F1D'">Bars: dark voice screen</button>
+  </div>
+  <div class="row">
+    <input type="file" accept="image/*" onchange="out('file chosen', [...this.files].map(f => f.name + ' ' + f.size + ' bytes').join(', '))">
+  </div>
+  <div class="row">
+    <label><input type="checkbox" id="backTrap"> Back key handled by the page (saraBack returns true)</label>
+  </div>
+
+  <h2>Storage</h2>
+  <div class="row">
+    <input type="password" id="key" placeholder="AI key" autocomplete="off">
+    <button onclick="out('setAiKey', N().setAiKey(document.getElementById('key').value)); document.getElementById('key').value=''">setAiKey</button>
+    <button onclick="const k = N().getAiKey(); out('getAiKey', k ? 'a key is saved (' + k.length + ' characters)' : 'no key')">getAiKey (length only)</button>
+  </div>
+  <div class="row">
+    <button onclick="out('saveBackup', N().saveBackup(JSON.stringify({test: true, at: Date.now()})))">saveBackup</button>
+    <button onclick="out('loadBackup', N().loadBackup())">loadBackup</button>
+  </div>
+
+  <h2>Phone and texts</h2>
+  <div class="owner">
+    <p><b>Owner only.</b> These place real calls and send real texts. Type the number by hand; nothing is filled in.</p>
+    <div class="row">
+      <input type="tel" id="phone" placeholder="Phone number (type it)" autocomplete="off">
+      <label><input type="checkbox" id="speaker"> speaker</label>
+    </div>
+    <div class="row">
+      <button class="danger" onclick="ownerOnly('Open the dialer with this number?') && out('dialEmergency', N().dialEmergency(phone()))">dialEmergency (dialer only)</button>
+      <button class="danger" onclick="ownerOnly('Place a REAL call to this number?') && out('placeCall', N().placeCall(phone(), document.getElementById('speaker').checked))">placeCall</button>
+      <button class="danger" onclick="N().speakIntoCall('This is Sara. Please call back now.', 'en')">speakIntoCall</button>
+    </div>
+    <textarea id="smsText" placeholder="Text message (type it)"></textarea>
+    <div class="row">
+      <button class="danger" onclick="ownerOnly('Send a REAL text to this number?') && out('sendSms', N().sendSms(phone(), document.getElementById('smsText').value))">sendSms</button>
+      <button class="danger" onclick="ownerOnly('Schedule a medicine reminder in 1 min that TEXTS this number 2 min after it rings if not taken?') && reminderIn(1, 'med', 'en', true)">Reminder with escalation (texts 2 min after it rings)</button>
+    </div>
+  </div>
+</main>
+<pre id="log"></pre>
+<script>
+  function N() {
+    if (!window.SaraNative) throw new Error('window.SaraNative is missing: open this page inside the Sara app');
+    return window.SaraNative;
+  }
+  function log(line) {
+    const el = document.getElementById('log');
+    const t = new Date().toTimeString().slice(0, 8);
+    el.textContent = t + '  ' + line + '\n' + el.textContent;
+  }
+  function out(name, value) { log(name + ' → ' + (typeof value === 'string' ? value : JSON.stringify(value))); return value; }
+  window.__events = [];
+  window.saraNativeEvent = function (e) {
+    window.__events.push(e);
+    if (e.type === 'stt' && e.state === 'level') {
+      document.querySelector('#level > i').style.width = Math.round(e.level * 100) + '%';
+      return;
+    }
+    log('event ' + JSON.stringify(e));
+  };
+  window.saraBack = function () {
+    const trap = document.getElementById('backTrap').checked;
+    log('saraBack() → ' + trap);
+    return trap;
+  };
+  window.onerror = function (msg) { log('error ' + msg); };
+
+  function phone() {
+    const v = document.getElementById('phone').value.trim();
+    if (!v) throw new Error('type a number first');
+    return v;
+  }
+  function ownerOnly(question) {
+    if (!document.getElementById('phone').value.trim()) { log('type a number first'); return false; }
+    return confirm(question + '\n' + document.getElementById('phone').value);
+  }
+  function reminderIn(min, kind, lang, withEscalation) {
+    lang = lang || 'en';
+    const at = Date.now() + min * 60000;
+    const d = new Date(at);
+    const te = lang === 'te';
+    const item = {
+      id: 'test-' + kind + '-' + at, kind, at, lang,
+      medId: kind === 'med' ? 'test-med' : undefined,
+      time: d.toTimeString().slice(0, 5), date: d.toISOString().slice(0, 10),
+      title: kind === 'med' ? (te ? 'మందు సమయం' : 'Medicine time (test)') : 'Water (test)',
+      body: kind === 'med' ? (te ? 'పరీక్ష రిమైండర్' : 'Test reminder from the shell test page') : 'Drink a glass of water',
+      spoken: kind === 'med' ? (te ? 'ఇది పరీక్ష రిమైండర్.' : 'This is a test medicine reminder from Sara.') : 'Time for a glass of water.'
+    };
+    if (withEscalation) item.escalate = { afterMin: 2, text: 'TEST from Sara: a test dose was not marked taken. No action needed.', contacts: [{ name: 'Test', phone: phone() }] };
+    out('syncReminders', N().syncReminders(JSON.stringify([item])));
+  }
+  function askPerms() {
+    const names = [...document.getElementById('perms').selectedOptions].map(o => o.value);
+    N().requestPermissions(JSON.stringify(names));
+    log('requestPermissions ' + JSON.stringify(names));
+  }
+  async function micTest() {
+    try {
+      const s = await navigator.mediaDevices.getUserMedia({ audio: true });
+      log('getUserMedia ok: ' + s.getAudioTracks().length + ' track');
+      s.getTracks().forEach(t => t.stop());
+    } catch (e) { log('getUserMedia failed: ' + e.name); }
+  }
+
+  const status = document.getElementById('status');
+  if (window.SaraNative) {
+    status.textContent = 'Native shell ' + SaraNative.appVersion() + ' at ' + location.href;
+    out('drainEvents at start', SaraNative.drainEvents());
+  } else {
+    status.textContent = 'No SaraNative here (plain browser).';
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && window.SaraNative) {
+      const q = SaraNative.drainEvents();
+      if (q !== '[]') out('drainEvents on return', q);
+    }
+  });
+</script>
+</body>
+</html>
