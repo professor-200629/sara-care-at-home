@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://ntfy.sh; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#F2F2F5">
+<title>Sara Responder</title>
+<!-- Sara Responder, pilot (12 Dec 2026): the ambulance team's screen. It stays open "on duty"; when Sara asks for help in practice mode,
+     a sealed request arrives through the free relay ntfy.sh, this screen rings and speaks it, and the driver accepts or declines.
+     Sara tells the person "accepted" only after that Accept. Only the pairing code opens the messages; the relay sees noise.
+     The only outside requests are to ntfy.sh (the CSP above allows nothing else). -->
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #F2F2F5; --card: #FFFFFF; --ink: #111114; --ink-2: #5C5C66; --bad: #B4231B; --ok: #1F7A3A;
+    --go: linear-gradient(#FFC3A4, #FF9674);
+    font: 18px/1.45 system-ui, Roboto, 'Noto Sans Telugu', 'Nirmala UI', sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body { margin: 0; }
+  main { max-width: 560px; margin: 0 auto; padding: calc(28px + env(safe-area-inset-top, 0px)) 20px calc(36px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 16px; }
+  [hidden] { display: none !important; }
+  .top { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+  .tag { color: var(--bad); font-weight: 700; }
+  h1 { font-size: 28px; line-height: 1.2; margin: 0; font-weight: 700; letter-spacing: -.01em; }
+  p { margin: 0; }
+  .card { background: var(--card); border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 1px 2px rgba(16, 16, 24, .04), 0 8px 24px -14px rgba(16, 16, 24, .14); }
+  label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
+  input { font: inherit; font-size: 20px; min-height: 56px; padding: 0 16px; border-radius: 16px; border: 1.5px solid rgba(17, 17, 20, .22); background: #fff; color: var(--ink); }
+  #code { letter-spacing: .12em; text-transform: uppercase; }
+  .key { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 64px; padding: 0 20px; border: 0; border-radius: 28px;
+         font: inherit; font-size: 20px; font-weight: 700; color: var(--ink); text-decoration: none; cursor: pointer; background: var(--card);
+         box-shadow: inset 0 0 0 1.5px rgba(17, 17, 20, .18); }
+  .key.go { background: var(--go); box-shadow: none; }
+  .key.small { min-height: 56px; font-size: 18px; }
+  .key svg { flex: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+  .muted { color: var(--ink-2); }
+  .bad { color: var(--bad); font-weight: 600; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .row > * { flex: 1 1 200px; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; background: #B9B9C2; flex: none; }
+  .dot.on { background: var(--ok); }
+  .line { display: flex; align-items: center; gap: 10px; }
+  #state { font-weight: 700; }
+  #state.ok { color: var(--ok); }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .key { transition: transform .15s cubic-bezier(.2, .8, .2, 1); }
+    .key:active { transform: scale(.97); }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <svg width="36" height="36" viewBox="0 0 100 100" fill="none" stroke-width="17" stroke-linecap="round" aria-hidden="true">
+      <path d="M50 50a18 18 0 1 1 0 36c-7.5 0-13.5-4-16.5-10" stroke="#9DB8FF"/>
+      <path d="M50 50a18 18 0 1 1 0-36c7.5 0 13.5 4 16.5 10" stroke="#FFB27F"/>
+    </svg>
+    <span>Sara Responder</span><span class="muted">· pilot</span>
+  </div>
+
+  <section id="setup" class="card">
+    <h1>Ambulance team screen</h1>
+    <p class="muted">When Sara asks for help in practice mode, this screen rings and Sara tells you who needs help and where. She tells the person only after you accept.</p>
+    <label>Pairing code from Sara <span class="muted" style="font-weight:400">Sara: Settings, Safety, Ambulance team</span>
+      <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="11" placeholder="ABCD 2345"></label>
+    <label>Your name, as Sara will say it
+      <input id="name" autocomplete="off" maxlength="40" placeholder="Ravi"></label>
+    <p class="bad" id="setupErr" hidden></p>
+    <button class="key go" id="start" type="button">Start duty</button>
+  </section>
+
+  <section id="duty" class="card" hidden>
+    <div class="line"><span class="dot" id="dot"></span><b id="dutyTitle"></b></div>
+    <p class="muted" id="conn">Connecting…</p>
+    <div class="row">
+      <button class="key small" id="test" type="button">Test the sound</button>
+      <button class="key small" id="stopDuty" type="button">Stop duty</button>
+    </div>
+  </section>
+
+  <section id="req" hidden>
+    <div class="card">
+      <span class="tag" id="reqTag"></span>
+      <h1 id="reqTitle"></h1>
+      <div id="reqMsg" style="display:flex;flex-direction:column;gap:12px" aria-live="polite"></div>
+      <div id="reqMore" class="muted" style="display:flex;flex-direction:column;gap:4px"></div>
+    </div>
+    <p id="state" aria-live="assertive" style="margin:16px 0 0"></p>
+    <p class="muted" id="heard" style="margin:8px 0 0" hidden></p>
+    <div class="row" id="answer" style="margin-top:16px">
+      <button class="key go" id="accept" type="button">
+        <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Accept</button>
+      <button class="key" id="decline" type="button">Cannot come</button>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <a class="key small" id="map" hidden rel="noopener noreferrer" target="_blank">
+        <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.2c4.6-4.6 7-8 7-11.2a7 7 0 1 0-14 0c0 3.2 2.4 6.6 7 11.2z"/><circle cx="12" cy="10" r="2.4"/></svg>Open map</a>
+      <button class="key small" id="again" type="button">Hear again</button>
+    </div>
+    <button class="key small" id="done" type="button" style="margin-top:12px;width:100%" hidden>Back on duty</button>
+  </section>
+
+  <p class="muted" id="foot">Pilot: practice requests from Sara only. In a real emergency call 112.</p>
+</main>
+
+<noscript><main><p>Please turn on JavaScript for the Sara Responder screen.</p></main></noscript>
+
+<script>
+// relay:start (the same as in app/src/emergency/responder.ts; responder.test.ts checks that each side opens what the other sealed)
+var ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'
+var enc = new TextEncoder()
+function sha(s) { return crypto.subtle.digest('SHA-256', enc.encode(s)).then(function (b) { return new Uint8Array(b) }) }
+function b64u(b) { return btoa(String.fromCharCode.apply(null, b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') }
+function unb64u(s) { return Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), function (c) { return c.charCodeAt(0) }) }
+function cleanCode(s) {
+  var c = String(s).toUpperCase().replace(/[\s-]/g, '')
+  return c.length === 8 && c.split('').every(function (x) { return ABC.indexOf(x) >= 0 }) ? c : null
+}
+async function pair(code) {
+  var t = await sha('sara-responder/topic/' + code)
+  return {
+    topic: 'sara-r-' + Array.from(t.slice(0, 16), function (b) { return b.toString(16).padStart(2, '0') }).join(''),
+    key: await crypto.subtle.importKey('raw', await sha('sara-responder/key/' + code), 'AES-GCM', false, ['encrypt', 'decrypt']),
+  }
+}
+async function seal(key, o) {
+  var iv = crypto.getRandomValues(new Uint8Array(12))
+  var ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, enc.encode(JSON.stringify(o))))
+  var all = new Uint8Array(12 + ct.length)
+  all.set(iv)
+  all.set(ct, 12)
+  return b64u(all)
+}
+async function unseal(key, s) {
+  try {
+    var b = unb64u(s)
+    var o = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, key, b.slice(12))))
+    return o && typeof o === 'object' ? o : null
+  } catch (e) {
+    return null
+  }
+}
+// relay:end
+
+// voice:start (tested in responder.test.ts) Did the driver say yes? A false Accept is the one thing that must never happen.
+// Only a short answer that is nothing but a yes counts ("accept", "yes I accept", "I'm coming", "on my way"). Anything else,
+// "I won't accept", "did you say accept", "I accept nothing", is no Accept (ChatGPT review, 12 Dec): the button is the sure way.
+// Only punctuation is dropped: a word in another script may be the "no" ("నేను accept చేయలేను", "Accept కాదు"; ChatGPT's retest, 12 Dec).
+function saysAccept(t) {
+  t = String(t).toLowerCase().replace(/[‘’`]/g, "'").replace(/[.,!?;:"]/g, ' ').replace(/\s+/g, ' ').trim()
+  if (/[^a-z' ]/.test(t)) return false
+  return /^(?:yes|yeah)(?: yes)?$/.test(t) ||
+    /^(?:(?:yes|yeah|ok|okay) )?(?:accept|accepted|accepting|i accept|we accept|i will accept|i'll accept|i'm coming|i am coming|we're coming|we are coming|coming|on my way|we are on our way)$/.test(t)
+}
+// voice:end
+
+/** What the request says, made to be heard: the same sentences as the Hear Sara page, then the question. */
+function requestLines(d) {
+  var te = d.lang === 'te', P = function (en, tel) { return te ? tel : en }
+  var n = d.name, reason = d.reason.replace(/[.!?।]+$/, '')
+  function clock(ms) {
+    var x = new Date(ms), h = x.getHours(), m = String(x.getMinutes()).padStart(2, '0'), h12 = h % 12 || 12
+    return te ? (h < 12 ? 'ఉదయం' : h < 16 ? 'మధ్యాహ్నం' : h < 19 ? 'సాయంత్రం' : 'రాత్రి') + ' ' + h12 + ':' + m : h12 + ':' + m + ' ' + (h < 12 ? 'AM' : 'PM')
+  }
+  var place = d.lat != null
+  var dist = d.accuracy == null ? '' : d.accuracy < 1000 ? Math.round(d.accuracy) + P(' metres', ' మీటర్ల') : (d.accuracy / 1000).toFixed(1) + P(' kilometres', ' కిలోమీటర్ల')
+  var who = !d.age ? '' : d.sex === 'female' ? P(', a ' + d.age + ' year old woman', ' (' + d.age + ' ఏళ్ళ మహిళ)') : d.sex === 'male' ? P(', a ' + d.age + ' year old man', ' (' + d.age + ' ఏళ్ళ పురుషుడు)') : P(', ' + d.age + ' years old', ' (' + d.age + ' ఏళ్ళు)')
+  var lines = [
+    P('Hello, I am Sara. This is an emergency request.', 'నమస్కారం, నేను సారా. ఇది అత్యవసర అభ్యర్థన.'),
+    P('At ' + clock(d.at) + ', I asked for help for ' + n + who + '.', clock(d.at) + ' గంటలకు ' + n + who + ' కోసం సహాయం కోరాను.') + (reason ? P(' Reason: ', ' కారణం: ') + reason + '.' : ''),
+  ]
+  if (d.address) lines.push(P('The saved address is: ', 'సేవ్ చేసిన చిరునామా: ') + d.address + '.')
+  if (place) lines.push(P('The map button shows where the phone was' + (dist ? ', within about ' + dist : '') + '.', 'మ్యాప్ బటన్ ఫోన్ ఉన్న చోటు చూపిస్తుంది' + (dist ? ', సుమారు ' + dist + ' తేడాతో' : '') + '.'))
+  if (place && d.old) lines.push(P('This place is from ' + clock(d.placeAt) + ' and may be old.', 'ఈ చోటు ' + clock(d.placeAt) + ' నాటిది, ఇప్పుడు మారి ఉండవచ్చు.'))
+  if (!place && !d.address) lines.push(P('I do not know the place.', 'చోటు నాకు తెలియదు.'))
+  lines.push(P('Can you accept this emergency request? Say accept, or press Accept.', 'మీరు ఈ అత్యవసర అభ్యర్థనను అంగీకరించగలరా? Accept నొక్కండి.'))
+  return lines
+}
+
+/** A request from the relay, checked like anything from outside: wrong types give null; text is cut and only ever shown as text. */
+function readRequest(m) {
+  if (!m || m.k !== 'req' || !Number.isFinite(m.id) || !Number.isFinite(m.at) || typeof m.name !== 'string' || !m.name.trim() || typeof m.reason !== 'string') return null
+  var s = function (x, n) { return typeof x === 'string' && x.trim() ? x.trim().slice(0, n) : undefined }
+  var d = { id: m.id, at: m.at, lang: m.lang === 'te' ? 'te' : 'en', name: m.name.trim().slice(0, 60), reason: m.reason.trim().slice(0, 200),
+    age: Number.isInteger(m.age) && m.age > 0 && m.age < 130 ? m.age : undefined, sex: m.sex === 'female' || m.sex === 'male' ? m.sex : undefined,
+    address: s(m.address, 100), conditions: s(m.conditions, 160), allergies: s(m.allergies, 160), medicines: s(m.medicines, 160) }
+  if (Number.isFinite(m.lat) && Number.isFinite(m.lon) && Math.abs(m.lat) <= 90 && Math.abs(m.lon) <= 180) {
+    d.lat = m.lat; d.lon = m.lon
+    if (Number.isFinite(m.accuracy) && m.accuracy >= 0) d.accuracy = m.accuracy
+    if (Number.isFinite(m.placeAt)) d.placeAt = m.placeAt
+    d.old = m.old === true && d.placeAt != null
+  }
+  return d
+}
+
+(function () {
+  if (typeof document === 'undefined') return // loaded by the tests
+  var $ = function (id) { return document.getElementById(id) }
+  var RELAY = 'https://ntfy.sh/'
+  var synth = window.speechSynthesis, Rec = window.SpeechRecognition || window.webkitSpeechRecognition
+  var link = null, es = null, me = '', ac = null, seen = {}, ended = {}, cur = null, rec = null
+
+  function clock(ms) { var x = new Date(ms), h = x.getHours(); return (h % 12 || 12) + ':' + String(x.getMinutes()).padStart(2, '0') + ' ' + (h < 12 ? 'AM' : 'PM') }
+  function show(id) { ['setup', 'duty', 'req'].forEach(function (x) { $(x).hidden = x !== id && !(id === 'req' && x === 'duty') }) }
+  function state(t, ok) { $('state').textContent = t; $('state').className = ok ? 'ok' : '' }
+
+  // Sara's voice: a female en-IN / te-IN voice when there is one. One sentence at a time (some browsers stop long texts).
+  function speak(lines, lang, then) {
+    if (!synth || !window.SpeechSynthesisUtterance) { if (then) then(); return }
+    synth.cancel()
+    var want = lang === 'te' ? 'te-IN' : 'en-IN'
+    var vs = synth.getVoices().filter(function (v) { return v.lang.replace('_', '-').toLowerCase() === want.toLowerCase() })
+    var v = vs.filter(function (x) { return /female|woman|heera|swara/i.test(x.name) })[0] || vs.filter(function (x) { return !/\bmale\b/i.test(x.name) })[0] || vs[0] || null
+    lines.forEach(function (t, i) {
+      var u = new SpeechSynthesisUtterance(t)
+      u.lang = want
+      if (v) u.voice = v
+      u.rate = 0.95
+      if (i === lines.length - 1) { u.onend = function () { if (then) then() }; u.onerror = function () { if (then) then() } }
+      synth.speak(u)
+    })
+  }
+
+  // Three two-tone rings, from the sound made at "Start duty" (browsers allow sound only after a click).
+  function ring() {
+    return new Promise(function (done) {
+      if (!ac) { done(); return }
+      var t = ac.currentTime + 0.05
+      for (var i = 0; i < 3; i++) [880, 660].forEach(function (f, j) {
+        var o = ac.createOscillator(), g = ac.createGain(), s = t + i * 0.6 + j * 0.2
+        o.frequency.value = f
+        g.gain.setValueAtTime(0.0001, s); g.gain.exponentialRampToValueAtTime(0.3, s + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, s + 0.18)
+        o.connect(g); g.connect(ac.destination); o.start(s); o.stop(s + 0.2)
+      })
+      setTimeout(done, 1900)
+    })
+  }
+
+  function post(o) {
+    return seal(link.key, o).then(function (body) { return fetch(RELAY + link.topic, { method: 'POST', body: body }) })
+      .then(function (r) { return r.ok }, function () { return false })
+  }
+
+  // "Say accept": the microphone listens twice for a few seconds after Sara's question, English only. The buttons always work.
+  function listen(tries) {
+    if (!Rec || !cur || cur.answered || cur.lang !== 'en') return
+    var id = cur.id
+    try { rec = new Rec() } catch (e) { return }
+    rec.lang = 'en-IN'; rec.interimResults = false; rec.maxAlternatives = 1
+    $('heard').textContent = 'Listening: say “accept”'; $('heard').hidden = false
+    rec.onresult = function (e) {
+      var heard = e.results[e.results.length - 1][0].transcript // only the best guess: a second guess never turns "cannot" into an Accept
+      if (saysAccept(heard)) { if (cur && cur.id === id) { $('heard').textContent = 'Heard: “' + heard + '”'; answer('acc') } return }
+      $('heard').textContent = 'Heard: “' + heard + '”. Say “accept”, or press Accept.'
+    }
+    rec.onerror = function () {}
+    rec.onend = function () { rec = null; if (cur && cur.id === id && !cur.answered && tries > 1) listen(tries - 1); else if (cur && !cur.answered && /^Listening/.test($('heard').textContent)) $('heard').hidden = true }
+    try { rec.start() } catch (e) { rec = null }
+  }
+  function stopListening() { if (rec) { try { rec.abort() } catch (e) {} rec = null } }
+
+  function render(d) {
+    var lines = requestLines(d)
+    $('reqTag').textContent = 'Emergency request · ' + clock(d.at)
+    $('reqTitle').textContent = d.name + (d.age ? ', ' + d.age + ',' : '') + ' needs help'
+    $('reqMsg').textContent = ''
+    lines.slice(1, -1).forEach(function (t) { var p = document.createElement('p'); p.textContent = t; $('reqMsg').appendChild(p) })
+    $('reqMore').textContent = ''
+    ;[['Conditions', d.conditions], ['Allergies', d.allergies], ['Medicines', d.medicines]].forEach(function (x) {
+      if (!x[1]) return
+      var p = document.createElement('p'); p.textContent = x[0] + ': ' + x[1]; $('reqMore').appendChild(p)
+    })
+    if (d.lat != null) { $('map').href = 'https://www.google.com/maps/search/?api=1&query=' + d.lat + ',' + d.lon; $('map').hidden = false } else $('map').hidden = true
+    $('answer').hidden = false; $('done').hidden = true; $('heard').hidden = true
+    state('Waiting for your answer.')
+    return lines
+  }
+
+  function arrive(d) {
+    if (ended[d.id] || (cur && cur.id === d.id) || Date.now() - d.at > 30 * 60000) return // closed, already here, or older than 30 minutes
+    stopListening()
+    cur = d
+    var lines = render(d)
+    show('req')
+    ring().then(function () { if (cur === d && !d.answered) speak(lines, d.lang, function () { if (cur === d) listen(2) }) })
+  }
+
+  function answer(k) {
+    if (!cur || cur.answered) return
+    var d = cur
+    d.answered = k
+    stopListening()
+    if (synth) synth.cancel()
+    $('answer').hidden = true
+    state(k === 'acc' ? 'Sending your Accept…' : 'Sending…')
+    post({ k: k, id: d.id, by: me, at: Date.now() }).then(function (ok) {
+      if (cur !== d) return
+      if (!ok) { d.answered = null; $('answer').hidden = false; state('Could not send. Check the internet and try again.'); return }
+      state(k === 'acc' ? 'You accepted at ' + clock(Date.now()) + '. Sara is telling ' + d.name + '.' : 'Sent: you cannot come. Sara tells ' + d.name + ' to call 112.', k === 'acc')
+      $('done').hidden = false
+      if (k === 'acc') speak(['Thank you. I am telling ' + d.name + ' that you accepted.'], 'en')
+    })
+  }
+
+  function onMessage(m) {
+    if (m.k === 'req') { var d = readRequest(m); if (d) arrive(d); return }
+    if (!Number.isFinite(m.id)) return
+    if (m.k === 'end') {
+      ended[m.id] = true
+      if (cur && cur.id === m.id) {
+        stopListening(); if (synth) synth.cancel()
+        $('answer').hidden = true; $('done').hidden = false; $('heard').hidden = true
+        var they = cur.sex === 'female' ? 'she is' : cur.sex === 'male' ? 'he is' : 'they are'
+        state(cur.name + ' told Sara that ' + they + ' OK (' + clock(m.at || Date.now()) + ').')
+        speak(['Update: ' + cur.name + ' told Sara that ' + they + ' OK.'], 'en')
+      }
+    }
+    if (m.k === 'told' && cur && cur.id === m.id && cur.answered === 'acc') state('You accepted. Sara told ' + cur.name + ' at ' + clock(m.at || Date.now()) + '.', true)
+  }
+
+  function connect(since) {
+    if (es) es.close()
+    es = new EventSource(RELAY + link.topic + '/sse?since=' + Math.floor(since / 1000))
+    $('conn').textContent = 'Connecting…'; $('dot').className = 'dot'
+    es.onopen = function () { $('conn').textContent = 'Connected. Waiting for requests from Sara.'; $('dot').className = 'dot on' }
+    es.onerror = function () { $('conn').textContent = 'No connection. Trying again…'; $('dot').className = 'dot' }
+    es.onmessage = function (e) {
+      var m; try { m = JSON.parse(e.data) } catch (x) { return }
+      if (m.event !== 'message' || typeof m.message !== 'string' || seen[m.id]) return
+      seen[m.id] = true
+      unseal(link.key, m.message).then(function (o) { if (o) onMessage(o) })
+    }
+  }
+
+  $('code').value = localStorage.getItem('sara.responder.code') || ''
+  $('name').value = localStorage.getItem('sara.responder.name') || ''
+  $('start').addEventListener('click', function () {
+    var code = cleanCode($('code').value)
+    me = $('name').value.replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 40)
+    if (!code) { $('setupErr').textContent = 'The code has 8 letters and digits, as Sara shows it.'; $('setupErr').hidden = false; return }
+    if (!window.crypto || !crypto.subtle || typeof EventSource === 'undefined') { $('setupErr').textContent = 'This browser cannot open Sara’s requests. Please use Chrome.'; $('setupErr').hidden = false; return }
+    $('setupErr').hidden = true
+    localStorage.setItem('sara.responder.code', code)
+    localStorage.setItem('sara.responder.name', me)
+    try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume() } catch (e) { ac = null }
+    if (Rec && navigator.mediaDevices) navigator.mediaDevices.getUserMedia({ audio: true }).then(function (s) { s.getTracks().forEach(function (t) { t.stop() }) }, function () { Rec = null }) // ask for the microphone now, not in the middle of a request
+    if (synth) synth.getVoices()
+    pair(code).then(function (p) {
+      link = p
+      $('dutyTitle').textContent = 'On duty' + (me ? ' as ' + me : '')
+      show('duty')
+      connect(Date.now() - 2 * 60000) // a request from the last two minutes still counts (the page was opened late or reloaded)
+    })
+  })
+  $('stopDuty').addEventListener('click', function () { if (es) es.close(); es = null; stopListening(); if (synth) synth.cancel(); cur = null; show('setup') })
+  $('test').addEventListener('click', function () { ring().then(function () { speak(['This is how Sara sounds on this screen.'], 'en') }) })
+  $('accept').addEventListener('click', function () { answer('acc') })
+  $('decline').addEventListener('click', function () { answer('no') })
+  $('again').addEventListener('click', function () { if (cur) speak(requestLines(cur), cur.lang) })
+  $('done').addEventListener('click', function () { stopListening(); if (synth) synth.cancel(); cur = null; show('duty') })
+})()
+</script>
+</body>
+</html>

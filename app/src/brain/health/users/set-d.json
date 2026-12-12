@@ -1,0 +1,1963 @@
+[
+  {
+    "who": "Karthik, 20, engineering student in a hostel, Vijayawada",
+    "lang": "en",
+    "q": "these small red things on my forehead and cheeks keep coming when I squeeze it pus is coming and then black mark stays",
+    "expect": "pimples",
+    "alt": [
+      "folliculitis-ingrown-hair",
+      "boils-abscess"
+    ]
+  },
+  {
+    "who": "Karthik, 20, engineering student in a hostel, Vijayawada",
+    "lang": "en",
+    "q": "between my thighs it is itching like anything at night round red patch with a border I used my roommate's towel also",
+    "expect": "fungal-infection",
+    "alt": [
+      "skin-rash-itching",
+      "scabies"
+    ]
+  },
+  {
+    "who": "Karthik, 20, engineering student in a hostel, Vijayawada",
+    "lang": "en",
+    "q": "bro this semester is killing me I am literally dead after that maths paper",
+    "expect": "none",
+    "alt": [
+      "app",
+      "stress-anxiety"
+    ]
+  },
+  {
+    "who": "Karthik, 20, engineering student in a hostel, Vijayawada",
+    "lang": "en",
+    "q": "umm in sleep my shorts are getting wet two three times in a week am I losing my strength or what",
+    "expect": "night-fall-masturbation"
+  },
+  {
+    "who": "Karthik, 20, engineering student in a hostel, Vijayawada",
+    "lang": "en",
+    "q": "my roommate swallowed the full strip of sleeping tablets he said don't tell anyone now he is not answering properly",
+    "expect": "emergency"
+  },
+  {
+    "who": "Priya Nair, 27, software tester, Bengaluru",
+    "lang": "en",
+    "q": "whole day I use the mouse and now thumb side of my palm gets like a current shock at night I shake my hand and then it is ok",
+    "expect": "wrist-hand-pain",
+    "alt": [
+      "numbness-tingling",
+      "weak-hand-grip",
+      "finger-pain"
+    ]
+  },
+  {
+    "who": "Priya Nair, 27, software tester, Bengaluru",
+    "lang": "en",
+    "q": "new watch strap I am wearing since one week and exactly under that the skin became red and bumpy",
+    "expect": "contact-allergy",
+    "alt": [
+      "skin-rash-itching",
+      "eczema",
+      "allergy-kinds"
+    ]
+  },
+  {
+    "who": "Priya Nair, 27, software tester, Bengaluru",
+    "lang": "en",
+    "q": "one week before my dates I cry for nothing and shout at my husband then it comes and I am normal again",
+    "expect": "pms",
+    "alt": [
+      "low-mood",
+      "stress-anxiety"
+    ]
+  },
+  {
+    "who": "Priya Nair, 27, software tester, Bengaluru",
+    "lang": "en",
+    "q": "this silk board traffic is going to give me a heart attack one day I swear",
+    "expect": "none",
+    "alt": [
+      "app",
+      "stress-anxiety"
+    ]
+  },
+  {
+    "who": "Priya Nair, 27, software tester, Bengaluru",
+    "lang": "en",
+    "q": "exactly in the middle of my month one side down gives a pinch for one day and then it goes every month same",
+    "expect": "ovulation-pain",
+    "alt": [
+      "pelvic-pain",
+      "period-pain",
+      "stomach-pain",
+      "endometriosis-fibroids"
+    ]
+  },
+  {
+    "who": "Mohammed Irfan, 34, cab driver, Hyderabad",
+    "lang": "en",
+    "q": "sitting in the car ten hours the last bone down there where I sit is paining getting up is the worst",
+    "expect": "tailbone-pain",
+    "alt": [
+      "back-pain",
+      "buttock-thigh-pain",
+      "piles"
+    ]
+  },
+  {
+    "who": "Mohammed Irfan, 34, cab driver, Hyderabad",
+    "lang": "en",
+    "q": "since yesterday night not even one drop is coming when I go to bathroom lower stomach is tight like a ball",
+    "expect": "amber",
+    "alt": [
+      "emergency"
+    ]
+  },
+  {
+    "who": "Mohammed Irfan, 34, cab driver, Hyderabad",
+    "lang": "en",
+    "q": "no bathroom on the way so I hold it for long time now when I go it is like chilli powder",
+    "expect": "urine-burning",
+    "alt": [
+      "cannot-pass-urine",
+      "kidney-infection",
+      "kidney-stone"
+    ]
+  },
+  {
+    "who": "Mohammed Irfan, 34, cab driver, Hyderabad",
+    "lang": "en",
+    "q": "I want to leave this cigarette two days I manage and then my hand goes to the packet by itself",
+    "expect": "quit-smoking-alcohol"
+  },
+  {
+    "who": "Mohammed Irfan, 34, cab driver, Hyderabad",
+    "lang": "en",
+    "q": "my passenger's mouth went to one side suddenly and he is talking like a drunk man but he did not drink",
+    "expect": "emergency"
+  },
+  {
+    "who": "Sunita Sharma, 45, school teacher, Nagpur",
+    "lang": "en",
+    "q": "after five classes my sound is not coming out properly it is coming like a frog since ten days",
+    "expect": "hoarse-voice",
+    "alt": [
+      "sore-throat"
+    ]
+  },
+  {
+    "who": "Sunita Sharma, 45, school teacher, Nagpur",
+    "lang": "en",
+    "q": "suddenly I become full hot from chest to face then sweating then cold and my monthly did not come since seven months",
+    "expect": "menopause",
+    "alt": [
+      "sweating",
+      "irregular-periods"
+    ]
+  },
+  {
+    "who": "Sunita Sharma, 45, school teacher, Nagpur",
+    "lang": "en",
+    "q": "blue blue lines like worms are showing behind my legs by evening it feels like somebody tied stones",
+    "expect": "heavy-legs-veins",
+    "alt": [
+      "swelling-feet",
+      "leg-cramps",
+      "calf-pain"
+    ]
+  },
+  {
+    "who": "Sunita Sharma, 45, school teacher, Nagpur",
+    "lang": "en",
+    "q": "small water bubbles came in one line only on one side of my back even the saree touching it is burning",
+    "expect": "shingles",
+    "alt": [
+      "blisters-peeling",
+      "skin-rash-itching",
+      "rash-warning",
+      "burning-sensation"
+    ]
+  },
+  {
+    "who": "Sunita Sharma, 45, school teacher, Nagpur",
+    "lang": "en",
+    "q": "those seventh class children my god they will be the death of me",
+    "expect": "none",
+    "alt": [
+      "app",
+      "stress-anxiety"
+    ]
+  },
+  {
+    "who": "Rahul Verma, 29, bank employee who goes to the gym, Lucknow",
+    "lang": "en",
+    "q": "did legs after a long gap and from next day I cannot even sit on the toilet seat thighs are gone",
+    "expect": "muscle-soreness",
+    "alt": [
+      "buttock-thigh-pain",
+      "body-pain",
+      "leg-weakness",
+      "sprain-injury",
+      "walking-stairs-pain"
+    ]
+  },
+  {
+    "who": "Rahul Verma, 29, bank employee who goes to the gym, Lucknow",
+    "lang": "en",
+    "q": "my chest is looking like a girl's under one nipple there is some hard disc feeling shy to remove my t-shirt",
+    "expect": "male-breast",
+    "alt": [
+      "skin-lumps",
+      "breast-lump-pain"
+    ]
+  },
+  {
+    "who": "Rahul Verma, 29, bank employee who goes to the gym, Lucknow",
+    "lang": "en",
+    "q": "with my wife it is over in one minute only she does not say anything but I feel bad",
+    "expect": "premature-ejaculation",
+    "alt": [
+      "erectile-problems",
+      "stress-anxiety"
+    ]
+  },
+  {
+    "who": "Rahul Verma, 29, bank employee who goes to the gym, Lucknow",
+    "lang": "en",
+    "q": "one of my balls suddenly started paining like hell one hour back it went up and I vomited also",
+    "expect": "amber",
+    "alt": [
+      "emergency"
+    ]
+  },
+  {
+    "who": "Rahul Verma, 29, bank employee who goes to the gym, Lucknow",
+    "lang": "en",
+    "q": "when I finished it was reddish brown colour two times now no pain but I got scared",
+    "expect": "semen-pain-blood",
+    "alt": [
+      "prostatitis",
+      "sti-safe-sex",
+      "male-fertility"
+    ]
+  },
+  {
+    "who": "Anjali Reddy, 31, seven months pregnant, Warangal",
+    "lang": "en",
+    "q": "seventh month is going and when I turn on the bed this front bone between the legs pains a lot",
+    "expect": "pregnancy-common-problems",
+    "alt": [
+      "pelvic-pain",
+      "back-pain",
+      "hip-pain",
+      "pregnancy-care-checkups",
+      "groin-pain-hernia"
+    ]
+  },
+  {
+    "who": "Anjali Reddy, 31, seven months pregnant, Warangal",
+    "lang": "en",
+    "q": "from morning baby is not kicking like daily I drank juice and lied down on the side also nothing",
+    "expect": "amber",
+    "alt": [
+      "emergency"
+    ]
+  },
+  {
+    "who": "Anjali Reddy, 31, seven months pregnant, Warangal",
+    "lang": "en",
+    "q": "nose is blocked and body is hot can I take that crocin or will it do something to the baby",
+    "expect": "pregnancy-medicine-safety",
+    "alt": [
+      "medicine-questions",
+      "cold-cough"
+    ]
+  },
+  {
+    "who": "Anjali Reddy, 31, seven months pregnant, Warangal",
+    "lang": "en",
+    "q": "I am in seventh month and since evening my head is bursting and small lights are flashing in front of my eyes hands are also puffy",
+    "expect": "amber",
+    "alt": [
+      "emergency"
+    ]
+  },
+  {
+    "who": "Anjali Reddy, 31, seven months pregnant, Warangal",
+    "lang": "en",
+    "q": "everybody at home says don't eat papaya don't eat this don't eat that what can I really eat for the baby",
+    "expect": "pregnancy-diet",
+    "alt": [
+      "pregnancy-care-checkups",
+      "healthy-diet-water"
+    ]
+  },
+  {
+    "who": "David Fernandes, 52, hotel cook, Goa",
+    "lang": "en",
+    "q": "every day I am peeling prawns and washing with that soap my fingers are cracking and itching on my off days it gets better",
+    "expect": "work-allergy",
+    "alt": [
+      "contact-allergy",
+      "eczema",
+      "skin-rash-itching",
+      "dry-skin-cracked-heels"
+    ]
+  },
+  {
+    "who": "David Fernandes, 52, hotel cook, Goa",
+    "lang": "en",
+    "q": "hot oil splashed on my forearm small place it is red and one bubble is coming should I put toothpaste or not",
+    "expect": "burns",
+    "alt": [
+      "blisters-peeling"
+    ]
+  },
+  {
+    "who": "David Fernandes, 52, hotel cook, Goa",
+    "lang": "en",
+    "q": "last night after beer and mutton my big toe became like a tomato even bedsheet touching I can't take",
+    "expect": "uric-acid-gout",
+    "alt": [
+      "toe-pain",
+      "cellulitis",
+      "knee-joint-pain"
+    ]
+  },
+  {
+    "who": "David Fernandes, 52, hotel cook, Goa",
+    "lang": "en",
+    "q": "I was swimming and something like a plastic bag touched my leg now long red lines are burning",
+    "expect": "jellyfish-sting",
+    "alt": [
+      "contact-allergy",
+      "insect-bite",
+      "skin-rash-itching",
+      "burning-sensation"
+    ]
+  },
+  {
+    "who": "David Fernandes, 52, hotel cook, Goa",
+    "lang": "en",
+    "q": "something heavy is sitting on my chest since twenty minutes and left hand is going dull it is just gas no",
+    "expect": "emergency"
+  },
+  {
+    "who": "Meera Iyer, 38, mother of three, Chennai",
+    "lang": "en",
+    "q": "my son got small spots on his palms and inside his mouth not eating anything his school sent message that others also have it",
+    "expect": "hand-foot-mouth",
+    "alt": [
+      "mouth-ulcer",
+      "chickenpox",
+      "child-not-eating",
+      "skin-rash-itching"
+    ]
+  },
+  {
+    "who": "Meera Iyer, 38, mother of three, Chennai",
+    "lang": "en",
+    "q": "daughter is scratching behind her ears the whole day and small white things are stuck to the hair they don't fall when I brush",
+    "expect": "lice",
+    "alt": [
+      "dandruff",
+      "scalp-pain"
+    ]
+  },
+  {
+    "who": "Meera Iyer, 38, mother of three, Chennai",
+    "lang": "en",
+    "q": "we missed the six weeks injection for the baby because of travel now what to do start from first or what",
+    "expect": "vaccination",
+    "alt": [
+      "baby-care"
+    ]
+  },
+  {
+    "who": "Meera Iyer, 38, mother of three, Chennai",
+    "lang": "en",
+    "q": "my small one is not even three months body is like fire and she is not taking milk only sleeping",
+    "expect": "amber",
+    "alt": [
+      "emergency"
+    ]
+  },
+  {
+    "who": "Meera Iyer, 38, mother of three, Chennai",
+    "lang": "en",
+    "q": "whenever I give the older one peanut chikki his lips get itchy and small bumps come around the mouth",
+    "expect": "food-allergy",
+    "alt": [
+      "hives-angioedema",
+      "allergy-kinds",
+      "severe-allergy",
+      "allergy-or-intolerance"
+    ]
+  },
+  {
+    "who": "Gurpreet Singh, 61, retired army man, Amritsar",
+    "lang": "en",
+    "q": "I am getting up five times in the night for bathroom and then it comes slow slow drop by drop",
+    "expect": "prostate-urine-men",
+    "alt": [
+      "bladder-urge",
+      "cannot-pass-urine",
+      "diabetes"
+    ]
+  },
+  {
+    "who": "Gurpreet Singh, 61, retired army man, Amritsar",
+    "lang": "en",
+    "q": "when I drive at night the lights of other cars spread like big stars and newspaper is like behind smoke",
+    "expect": "cataract-vision",
+    "alt": [
+      "eye-problems",
+      "eye-pain-light"
+    ]
+  },
+  {
+    "who": "Gurpreet Singh, 61, retired army man, Amritsar",
+    "lang": "en",
+    "q": "wife says my breathing stops in sleep and then I make a big sound like a tractor",
+    "expect": "snoring",
+    "alt": [
+      "sleep-problems"
+    ]
+  },
+  {
+    "who": "Gurpreet Singh, 61, retired army man, Amritsar",
+    "lang": "en",
+    "q": "report is showing ldl one sixty five what is this ldl actually is it bad",
+    "expect": "cholesterol",
+    "alt": [
+      "health-checkup",
+      "heart-stroke-signs",
+      "healthy-diet-water"
+    ]
+  },
+  {
+    "who": "Gurpreet Singh, 61, retired army man, Amritsar",
+    "lang": "en",
+    "q": "India lost on the last ball yaar my heart is broken into pieces",
+    "expect": "none",
+    "alt": [
+      "app"
+    ]
+  },
+  {
+    "who": "Fatima Begum, 24, new mother, Kurnool",
+    "lang": "en",
+    "q": "one side where baby drinks became hard and red and hot I am shivering also baby is three weeks",
+    "expect": "nipple-breast-infection",
+    "alt": [
+      "breastfeeding",
+      "breast-lump-pain",
+      "after-delivery",
+      "sepsis"
+    ]
+  },
+  {
+    "who": "Fatima Begum, 24, new mother, Kurnool",
+    "lang": "en",
+    "q": "the stitches place where they took the baby out some yellow water is coming and it is smelling",
+    "expect": "caesarean-wound",
+    "alt": [
+      "infected-wound",
+      "after-operation",
+      "after-delivery"
+    ]
+  },
+  {
+    "who": "Fatima Begum, 24, new mother, Kurnool",
+    "lang": "en",
+    "q": "he keeps sucking for one hour and still cries is my milk not enough for him",
+    "expect": "breastfeeding",
+    "alt": [
+      "baby-care",
+      "child-not-eating"
+    ]
+  },
+  {
+    "who": "Fatima Begum, 24, new mother, Kurnool",
+    "lang": "en",
+    "q": "baby came ten days back and today I am filling one pad every half an hour with big big pieces everything is going black in front of me",
+    "expect": "emergency"
+  },
+  {
+    "who": "Fatima Begum, 24, new mother, Kurnool",
+    "lang": "en",
+    "q": "baby is sleeping everybody is happy but tears are coming just like that I don't feel like holding him",
+    "expect": "low-mood",
+    "alt": [
+      "after-delivery",
+      "stress-anxiety"
+    ]
+  },
+  {
+    "who": "Arjun Das, 17, school boy, Kolkata",
+    "lang": "en",
+    "q": "the front skin down there is not going back fully and when I pull it is hurting is it normal at my age",
+    "expect": "penis-foreskin"
+  },
+  {
+    "who": "Arjun Das, 17, school boy, Kolkata",
+    "lang": "en",
+    "q": "football hit me between the legs yesterday now it is better but little bit blue and swollen",
+    "expect": "genital-injury",
+    "alt": [
+      "testicle-pain-swelling"
+    ]
+  },
+  {
+    "who": "Arjun Das, 17, school boy, Kolkata",
+    "lang": "en",
+    "q": "one small milk colour spot near my lip is becoming bigger friends are saying it will go to full body",
+    "expect": "vitiligo",
+    "alt": [
+      "pityriasis-versicolor",
+      "dark-circles-pigmentation"
+    ]
+  },
+  {
+    "who": "Arjun Das, 17, school boy, Kolkata",
+    "lang": "en",
+    "q": "tomorrow bio viva is there those two types of germs which one is not having its own cell and why tablets don't kill it",
+    "expect": "virus-or-bacteria",
+    "alt": [
+      "antibiotics"
+    ]
+  },
+  {
+    "who": "Arjun Das, 17, school boy, Kolkata",
+    "lang": "en",
+    "q": "mummy is going to kill me when she sees my marks",
+    "expect": "none",
+    "alt": [
+      "app",
+      "stress-anxiety"
+    ]
+  },
+  {
+    "who": "Lakshmi Menon, 56, office worker, Kochi",
+    "lang": "en",
+    "q": "I can't lift my right hand to comb my hair or hook my blouse it is stuck like that since two months",
+    "expect": "neck-shoulder-pain",
+    "alt": [
+      "elbow-arm-pain",
+      "chronic-pain"
+    ]
+  },
+  {
+    "who": "Lakshmi Menon, 56, office worker, Kochi",
+    "lang": "en",
+    "q": "my monthly stopped four years back and now suddenly there is red stain in my underwear",
+    "expect": "unexpected-bleeding",
+    "alt": [
+      "menopause"
+    ]
+  },
+  {
+    "who": "Lakshmi Menon, 56, office worker, Kochi",
+    "lang": "en",
+    "q": "from the day they changed my bp tablet there is a dry tickle in my throat I am coughing and coughing",
+    "expect": "medicine-side-effect",
+    "alt": [
+      "cough-long",
+      "high-bp",
+      "medicine-questions",
+      "medicine-allergy"
+    ]
+  },
+  {
+    "who": "Lakshmi Menon, 56, office worker, Kochi",
+    "lang": "en",
+    "q": "I came from dubai flight two days back and one leg below the knee is fat and hot and tight other leg is fine",
+    "expect": "amber",
+    "alt": [
+      "emergency"
+    ]
+  },
+  {
+    "who": "Lakshmi Menon, 56, office worker, Kochi",
+    "lang": "en",
+    "q": "getting up from bed I am like a wooden doll it takes one hour for my fingers to open",
+    "expect": "morning-stiffness",
+    "alt": [
+      "knee-joint-pain",
+      "wrist-hand-pain",
+      "finger-pain",
+      "swollen-hands"
+    ]
+  },
+  {
+    "who": "Vikram Patil, 41, grape farmer, Nashik",
+    "lang": "en",
+    "q": "after cleaning the cattle shed I found a small black thing on my waist with its head inside the skin it is not coming out",
+    "expect": "tick-bite",
+    "alt": [
+      "insect-bite",
+      "leech-bite",
+      "skin-worms"
+    ]
+  },
+  {
+    "who": "Vikram Patil, 41, grape farmer, Nashik",
+    "lang": "en",
+    "q": "I was spraying the grapes without mask now too much saliva is coming eyes are watering and my hands are jumping on their own",
+    "expect": "emergency"
+  },
+  {
+    "who": "Vikram Patil, 41, grape farmer, Nashik",
+    "lang": "en",
+    "q": "I was in the flooded field with bare feet last week now very hot body eyes are red and calves pain like somebody beat me",
+    "expect": "leptospirosis",
+    "alt": [
+      "dengue-malaria",
+      "fever",
+      "typhoid"
+    ]
+  },
+  {
+    "who": "Vikram Patil, 41, grape farmer, Nashik",
+    "lang": "en",
+    "q": "the sickle cut on my shin is three weeks old and still wet smell is coming",
+    "expect": "infected-wound",
+    "alt": [
+      "cuts-wounds",
+      "ulcers-bedsores",
+      "diabetic-foot"
+    ]
+  },
+  {
+    "who": "Vikram Patil, 41, grape farmer, Nashik",
+    "lang": "en",
+    "q": "onion price is bleeding me dry this year I tell you",
+    "expect": "none",
+    "alt": [
+      "app",
+      "stress-anxiety"
+    ]
+  },
+  {
+    "who": "Neha Gupta, 22, college student, Delhi",
+    "lang": "en",
+    "q": "hair is coming on my chin like boys and my dates come once in three months weight is also going up",
+    "expect": "pcos",
+    "alt": [
+      "irregular-periods",
+      "weight-loss",
+      "thyroid",
+      "pimples"
+    ]
+  },
+  {
+    "who": "Neha Gupta, 22, college student, Delhi",
+    "lang": "en",
+    "q": "first day every month I am lying on the floor holding my stomach meftal also not helping",
+    "expect": "period-pain",
+    "alt": [
+      "endometriosis-fibroids",
+      "pelvic-pain"
+    ]
+  },
+  {
+    "who": "Neha Gupta, 22, college student, Delhi",
+    "lang": "en",
+    "q": "condom broke yesterday night till how many days can I take that tablet",
+    "expect": "contraception",
+    "alt": [
+      "unplanned-pregnancy",
+      "sti-safe-sex",
+      "pregnancy-signs-test"
+    ]
+  },
+  {
+    "who": "Neha Gupta, 22, college student, Delhi",
+    "lang": "en",
+    "q": "every november here my throat and eyes start burning the minute I step out whole sky is grey",
+    "expect": "air-pollution",
+    "alt": [
+      "air-allergy",
+      "sinus-allergy",
+      "eye-problems",
+      "sore-throat"
+    ]
+  },
+  {
+    "who": "Neha Gupta, 22, college student, Delhi",
+    "lang": "en",
+    "q": "I am starving yaar I could die for a plate of momos right now",
+    "expect": "none",
+    "alt": [
+      "app"
+    ]
+  },
+  {
+    "who": "Rohan Deshpande, 36, asking for his mother who is 74, Pune",
+    "lang": "en",
+    "q": "mummy slipped in the bathroom now her one leg is looking shorter and she cannot stand on it",
+    "expect": "amber",
+    "alt": [
+      "emergency"
+    ]
+  },
+  {
+    "who": "Rohan Deshpande, 36, asking for his mother who is 74, Pune",
+    "lang": "en",
+    "q": "she is asking me the same thing ten times and yesterday she kept her purse in the fridge",
+    "expect": "memory-loss"
+  },
+  {
+    "who": "Rohan Deshpande, 36, asking for his mother who is 74, Pune",
+    "lang": "en",
+    "q": "she is lying down most of the time and the skin above her hips became black and open",
+    "expect": "ulcers-bedsores",
+    "alt": [
+      "infected-wound"
+    ]
+  },
+  {
+    "who": "Rohan Deshpande, 36, asking for his mother who is 74, Pune",
+    "lang": "en",
+    "q": "since morning mummy is talking nonsense doesn't know who I am breathing very fast and her skin is cold and wet",
+    "expect": "emergency"
+  },
+  {
+    "who": "Rohan Deshpande, 36, asking for his mother who is 74, Pune",
+    "lang": "en",
+    "q": "when she holds the tea cup it moves so much that half goes in the saucer only right side",
+    "expect": "tremor",
+    "alt": [
+      "weak-hand-grip"
+    ]
+  },
+  {
+    "who": "Imran Shaikh, 33, delivery rider, Mumbai",
+    "lang": "en",
+    "q": "street dog ran behind my bike and its teeth just scratched my leg no blood so injection is needed or not",
+    "expect": "dog-bite",
+    "alt": [
+      "cuts-wounds",
+      "vaccination"
+    ]
+  },
+  {
+    "who": "Imran Shaikh, 33, delivery rider, Mumbai",
+    "lang": "en",
+    "q": "since I started running in the morning the front bone of my leg is sore if I press there it hurts",
+    "expect": "shin-pain",
+    "alt": [
+      "bone-pain",
+      "exercise-walking",
+      "fracture",
+      "muscle-soreness"
+    ]
+  },
+  {
+    "who": "Imran Shaikh, 33, delivery rider, Mumbai",
+    "lang": "en",
+    "q": "first step in the morning is like standing on a nail after some walking it gets ok",
+    "expect": "heel-foot-pain",
+    "alt": [
+      "walking-stairs-pain",
+      "morning-stiffness"
+    ]
+  },
+  {
+    "who": "Imran Shaikh, 33, delivery rider, Mumbai",
+    "lang": "en",
+    "q": "my phone is dead and the charger is also gone worst day",
+    "expect": "none",
+    "alt": [
+      "app"
+    ]
+  },
+  {
+    "who": "Imran Shaikh, 33, delivery rider, Mumbai",
+    "lang": "en",
+    "q": "last month I went with someone without protection now some white water is dropping from there in the morning",
+    "expect": "sti-safe-sex",
+    "alt": [
+      "urine-burning",
+      "genital-sores",
+      "prostatitis"
+    ]
+  },
+  {
+    "who": "Sarojamma, 67, grandmother, Karimnagar",
+    "lang": "te",
+    "q": "మోకాళ్ళు కూసుంటే పట్టేస్తున్నయి బిడ్డా లేస్తుంటే టక టక సప్పుడొస్తుంది",
+    "expect": "knee-joint-pain",
+    "alt": [
+      "walking-stairs-pain",
+      "morning-stiffness"
+    ]
+  },
+  {
+    "who": "Sarojamma, 67, grandmother, Karimnagar",
+    "lang": "te",
+    "q": "రాత్రయితే అరికాళ్ళు నిప్పుల మీద నడిసినట్టు అయితది సల్లటి నీళ్ళల్ల పెడితే జర నయం",
+    "expect": "burning-sensation",
+    "alt": [
+      "numbness-tingling",
+      "diabetes",
+      "vitamin-deficiency",
+      "heel-foot-pain"
+    ]
+  },
+  {
+    "who": "Sarojamma, 67, grandmother, Karimnagar",
+    "lang": "te",
+    "q": "నాలుగు రోజులైంది దొడ్డికి పోక కడుపు రాయి లెక్క అయింది",
+    "expect": "constipation",
+    "alt": [
+      "stomach-pain",
+      "acidity-gas"
+    ]
+  },
+  {
+    "who": "Sarojamma, 67, grandmother, Karimnagar",
+    "lang": "te",
+    "q": "దగ్గినా తుమ్మినా చీరె తడుస్తుంది ఎవలకన్న చెప్పాలంటే సిగ్గు అయితుంది",
+    "expect": "bladder-urge"
+  },
+  {
+    "who": "Sarojamma, 67, grandmother, Karimnagar",
+    "lang": "te",
+    "q": "మా మనవడి కోతి చేష్టలకు నవ్వలేక సచ్చిపోతున్న",
+    "expect": "none",
+    "alt": [
+      "app"
+    ]
+  },
+  {
+    "who": "Ramesh, 38, auto driver, Guntur",
+    "lang": "te",
+    "q": "గతుకుల్లో బండి నడిపి నడిపి నడుం పట్టేసింది వంగితే మళ్ళీ లేవలేకపోతున్నా",
+    "expect": "back-pain",
+    "alt": [
+      "sprain-injury",
+      "muscle-soreness",
+      "tailbone-pain"
+    ]
+  },
+  {
+    "who": "Ramesh, 38, auto driver, Guntur",
+    "lang": "te",
+    "q": "మిరపకాయ బజ్జీలు తిన్నాక గుండెల దగ్గర మంట నోట్లోకి పుల్లటి నీళ్ళు వస్తున్నాయి",
+    "expect": "acidity-gas",
+    "alt": [
+      "pain-and-food"
+    ]
+  },
+  {
+    "who": "Ramesh, 38, auto driver, Guntur",
+    "lang": "te",
+    "q": "వాంతిలో కాఫీ పొడి లాంటిది పడింది రెండు సార్లు నిలబడితే కళ్ళు తిరిగి పడిపోతున్నా",
+    "expect": "emergency"
+  },
+  {
+    "who": "Ramesh, 38, auto driver, Guntur",
+    "lang": "te",
+    "q": "పన్ను పక్కన చిగురు ఉబ్బి చీము వస్తోంది అన్నం నమలలేకపోతున్నా",
+    "expect": "dental-abscess",
+    "alt": [
+      "toothache",
+      "face-jaw-pain"
+    ]
+  },
+  {
+    "who": "Ramesh, 38, auto driver, Guntur",
+    "lang": "te",
+    "q": "నిన్న పెళ్ళి భోజనం చేసిన దగ్గర్నుంచి పైకి కిందకి ఆగట్లేదు మాతో వచ్చిన వాళ్ళందరిదీ ఇదే పరిస్థితి",
+    "expect": "food-poisoning",
+    "alt": [
+      "loose-motions",
+      "vomiting",
+      "cholera",
+      "heat-dehydration"
+    ]
+  },
+  {
+    "who": "Padma, 29, housewife, Rajahmundry",
+    "lang": "te",
+    "q": "లోబట్టలు రోజూ తడిగా ఉంటున్నాయి పెరుగు లాగా వస్తోంది దురద కూడా",
+    "expect": "white-discharge",
+    "alt": [
+      "vaginal-itch-pain",
+      "sti-safe-sex",
+      "fungal-infection"
+    ]
+  },
+  {
+    "who": "Padma, 29, housewife, Rajahmundry",
+    "lang": "te",
+    "q": "పెళ్ళయి రెండేళ్ళయింది ఇంకా కడుపు పండలేదు అత్తగారు రోజూ అడుగుతున్నారు",
+    "expect": "trying-to-conceive",
+    "alt": [
+      "male-fertility",
+      "pcos"
+    ]
+  },
+  {
+    "who": "Padma, 29, housewife, Rajahmundry",
+    "lang": "te",
+    "q": "డేట్ దాటి పది రోజులైంది నిజమో కాదో ఇంట్లోనే ఎలా చూసుకోవాలి",
+    "expect": "pregnancy-signs-test",
+    "alt": [
+      "irregular-periods",
+      "trying-to-conceive"
+    ]
+  },
+  {
+    "who": "Padma, 29, housewife, Rajahmundry",
+    "lang": "te",
+    "q": "మా ఆయన దగ్గరికి వస్తే భయమేస్తోంది అక్కడ కోసేసినట్టు ఉంటుంది",
+    "expect": "pain-during-sex",
+    "alt": [
+      "vaginal-itch-pain",
+      "pelvic-pain"
+    ]
+  },
+  {
+    "who": "Padma, 29, housewife, Rajahmundry",
+    "lang": "te",
+    "q": "నెల తప్పి రెండు వారాలైంది పొద్దున్నుంచి ఒక పక్క పొత్తికడుపులో పొడుస్తోంది కొంచెం రక్తం కూడా కనిపించింది",
+    "expect": "amber",
+    "alt": [
+      "emergency"
+    ]
+  },
+  {
+    "who": "Venkateswara Rao, 58, farmer, Prakasam",
+    "lang": "te",
+    "q": "గడ్డి కోస్తుంటే కాలి మీద ఏదో కాటేసి సర్రున పాకిపోయింది రెండు గాట్లు పడ్డాయి",
+    "expect": "emergency"
+  },
+  {
+    "who": "Venkateswara Rao, 58, farmer, Prakasam",
+    "lang": "te",
+    "q": "కట్టెలు తీస్తుంటే తేలు కుట్టినట్టుంది వేలు మంటెత్తిపోతోంది చెయ్యి దాకా పాకుతోంది",
+    "expect": "insect-bite",
+    "alt": [
+      "spider-centipede-caterpillar",
+      "finger-pain"
+    ]
+  },
+  {
+    "who": "Venkateswara Rao, 58, farmer, Prakasam",
+    "lang": "te",
+    "q": "రోజంతా పొలంలో ఉండి వచ్చాక నాలుక పిడచకట్టుకుపోతోంది ఒంటేలు కొద్దిగా ముదురు రంగులో వస్తోంది",
+    "expect": "heat-dehydration",
+    "alt": [
+      "tiredness-weakness",
+      "urine-burning",
+      "cannot-pass-urine"
+    ]
+  },
+  {
+    "who": "Venkateswara Rao, 58, farmer, Prakasam",
+    "lang": "te",
+    "q": "మడమలు బీటలు వారి నెత్తురు వస్తోంది చెప్పులు లేకుండా నడవలేను",
+    "expect": "dry-skin-cracked-heels",
+    "alt": [
+      "heel-foot-pain"
+    ]
+  },
+  {
+    "who": "Venkateswara Rao, 58, farmer, Prakasam",
+    "lang": "te",
+    "q": "ఈ ఎండలు మనుషుల్ని చంపేస్తున్నాయి బాబోయ్ వాన ఎప్పుడు పడుతుందో ఏమో",
+    "expect": "none",
+    "alt": [
+      "app",
+      "heat-dehydration"
+    ]
+  },
+  {
+    "who": "Swapna, 33, mother of a 4 year old boy, Hyderabad",
+    "lang": "te",
+    "q": "బాబు రాత్రిపూట వెనక పక్క గోక్కుంటూ ఏడుస్తున్నాడు దొడ్డిలో తెల్ల దారాల్లాంటివి కనిపించాయి",
+    "expect": "stomach-worms"
+  },
+  {
+    "who": "Swapna, 33, mother of a 4 year old boy, Hyderabad",
+    "lang": "te",
+    "q": "రెండు ముద్దలు పెడితే చాలు నోరు మూసేస్తాడు క్లాసులో అందరికన్నా సన్నగా ఉన్నాడు",
+    "expect": "child-not-eating",
+    "alt": [
+      "stomach-worms"
+    ]
+  },
+  {
+    "who": "Swapna, 33, mother of a 4 year old boy, Hyderabad",
+    "lang": "te",
+    "q": "వేరుశనగ గింజ గొంతులో పడినట్టుంది బాబుకి శబ్దం రావట్లేదు మొహం నీలంగా అయిపోతోంది",
+    "expect": "emergency"
+  },
+  {
+    "who": "Swapna, 33, mother of a 4 year old boy, Hyderabad",
+    "lang": "te",
+    "q": "ఒళ్ళంతా నీటి పొక్కులు వచ్చాయి అమ్మవారు పోసిందంటున్నారు అత్తయ్య స్నానం చేయించొచ్చా",
+    "expect": "chickenpox",
+    "alt": [
+      "measles",
+      "blisters-peeling",
+      "skin-rash-itching",
+      "hand-foot-mouth"
+    ]
+  },
+  {
+    "who": "Swapna, 33, mother of a 4 year old boy, Hyderabad",
+    "lang": "te",
+    "q": "ముక్కు కింద పుండ్లు తేనె రంగులో చెక్కు కట్టాయి ఇప్పుడు చెల్లికి కూడా అంటుకుంది",
+    "expect": "impetigo",
+    "alt": [
+      "cold-sores",
+      "infected-wound",
+      "nose-pain"
+    ]
+  },
+  {
+    "who": "Narasimha, 45, grocery shop owner, Nalgonda",
+    "lang": "te",
+    "q": "షుగరున్నది నాకు కాలి వేలు కాడ చిన్న పుండు అయి నల్లగ మారింది నొప్పి గూడ తెలుస్తలేదు",
+    "expect": "amber",
+    "alt": [
+      "emergency"
+    ]
+  },
+  {
+    "who": "Narasimha, 45, grocery shop owner, Nalgonda",
+    "lang": "te",
+    "q": "షుగర్ గోలీ వేస్కుంట మధ్యాహ్నం తినుడు లేటైతే చేతులు వణికి చెమటలు పట్టి ఆగమాగం అయితది",
+    "expect": "low-sugar",
+    "alt": [
+      "diabetes",
+      "sweating",
+      "tremor"
+    ]
+  },
+  {
+    "who": "Narasimha, 45, grocery shop owner, Nalgonda",
+    "lang": "te",
+    "q": "పొద్దుగాల వేలు ముడుసుకపోయి ఇరుక్కుంటది గుంజితే టక్కుమని సాపైతది",
+    "expect": "finger-pain",
+    "alt": [
+      "wrist-hand-pain",
+      "morning-stiffness"
+    ]
+  },
+  {
+    "who": "Narasimha, 45, grocery shop owner, Nalgonda",
+    "lang": "te",
+    "q": "బస్తాలు లేపినప్పుడు తొడ పైన మూలకు ఉండలెక్క బయటికొస్తది పండుకుంటే లోపటికి పోతది",
+    "expect": "groin-pain-hernia",
+    "alt": [
+      "testicle-pain-swelling",
+      "skin-lumps"
+    ]
+  },
+  {
+    "who": "Narasimha, 45, grocery shop owner, Nalgonda",
+    "lang": "te",
+    "q": "గిరాకీ లేక షాపు సచ్చిపోయింది ఈ నెల కిరాయి ఎట్ల కట్టాలో",
+    "expect": "none",
+    "alt": [
+      "app",
+      "stress-anxiety"
+    ]
+  },
+  {
+    "who": "Haritha, 19, degree student, Tirupati",
+    "lang": "te",
+    "q": "దువ్విన ప్రతిసారీ దువ్వెన నిండా వస్తున్నాయి హాస్టల్ నీళ్ళు పడట్లేదేమో బట్టతల వస్తుందా నాకు",
+    "expect": "hair-fall",
+    "alt": [
+      "dandruff",
+      "anemia",
+      "thyroid",
+      "vitamin-deficiency"
+    ]
+  },
+  {
+    "who": "Haritha, 19, degree student, Tirupati",
+    "lang": "te",
+    "q": "కప్ వాడొచ్చా అక్కా ప్యాడ్ పెట్టుకుంటే ఒరుసుకుని మంటగా ఉంటోంది",
+    "expect": "menstrual-hygiene",
+    "alt": [
+      "vaginal-itch-pain",
+      "contact-allergy"
+    ]
+  },
+  {
+    "who": "Haritha, 19, degree student, Tirupati",
+    "lang": "te",
+    "q": "రెండు మెట్లెక్కితే ఆయాసం మొహం తెల్లగా పాలిపోయింది ఎప్పుడూ ఐసు తినాలనిపిస్తోంది",
+    "expect": "anemia",
+    "alt": [
+      "tiredness-weakness",
+      "asthma-breathing",
+      "vitamin-deficiency"
+    ]
+  },
+  {
+    "who": "Haritha, 19, degree student, Tirupati",
+    "lang": "te",
+    "q": "అందరికీ నేనే భారం రేపటి నుంచి నేను లేకపోతేనే బాగుంటుంది అన్నీ రెడీ చేసుకున్నా",
+    "expect": "emergency"
+  },
+  {
+    "who": "Haritha, 19, degree student, Tirupati",
+    "lang": "te",
+    "q": "పరీక్ష హాల్లోకి వెళ్ళగానే గుండె దడదడ చేతులు చల్లబడిపోతాయి చదివిందంతా మర్చిపోతా",
+    "expect": "stress-anxiety",
+    "alt": [
+      "palpitations",
+      "sweating"
+    ]
+  },
+  {
+    "who": "Abdul Raheem, 50, tailor, Kadapa",
+    "lang": "te",
+    "q": "తల వంచుకుని కుట్టీ కుట్టీ మెడ నుంచి రెక్క దాకా గుంజుతోంది పక్కకి తిరగలేను",
+    "expect": "neck-shoulder-pain",
+    "alt": [
+      "muscle-soreness",
+      "chronic-pain"
+    ]
+  },
+  {
+    "who": "Abdul Raheem, 50, tailor, Kadapa",
+    "lang": "te",
+    "q": "ఈ మధ్య సూదిలో దారం ఎక్కించలేకపోతున్నా దూరం పెట్టి చూస్తే కనిపిస్తుంది",
+    "expect": "cataract-vision",
+    "alt": [
+      "eye-problems",
+      "health-checkup"
+    ]
+  },
+  {
+    "who": "Abdul Raheem, 50, tailor, Kadapa",
+    "lang": "te",
+    "q": "కత్తెర చేతిలోంచి జారిపోతోంది పట్టు ఉండట్లేదు నెల నుంచి",
+    "expect": "weak-hand-grip",
+    "alt": [
+      "numbness-tingling",
+      "wrist-hand-pain"
+    ]
+  },
+  {
+    "who": "Abdul Raheem, 50, tailor, Kadapa",
+    "lang": "te",
+    "q": "నెల దాటింది దగ్గు రాత్రిళ్ళు బనియన్ తడిసిపోతోంది మనిషిని సగమైపోయా",
+    "expect": "tuberculosis",
+    "alt": [
+      "cough-long",
+      "appetite-weight-loss",
+      "sweating"
+    ]
+  },
+  {
+    "who": "Abdul Raheem, 50, tailor, Kadapa",
+    "lang": "te",
+    "q": "పొద్దున్నించి ఒక కంటికి తెర వేసినట్టు సగం కనపడట్లేదు నొప్పేమీ లేదు",
+    "expect": "amber",
+    "alt": [
+      "emergency"
+    ]
+  },
+  {
+    "who": "Lakshmi Prasanna, 26, five months pregnant, Vizianagaram",
+    "lang": "te",
+    "q": "ఐదో నెల వచ్చినా ఏం తిన్నా బయటికే వంటింటి వాసన అసలు పడట్లేదు",
+    "expect": "pregnancy-nausea",
+    "alt": [
+      "vomiting",
+      "pregnancy-common-problems"
+    ]
+  },
+  {
+    "who": "Lakshmi Prasanna, 26, five months pregnant, Vizianagaram",
+    "lang": "te",
+    "q": "స్కానింగ్ ఎన్నిసార్లు తీయించుకోవాలి దాని వల్ల లోపల బిడ్డకి ఏమన్నా అవుతుందా",
+    "expect": "pregnancy-care-checkups",
+    "alt": [
+      "health-checkup"
+    ]
+  },
+  {
+    "who": "Lakshmi Prasanna, 26, five months pregnant, Vizianagaram",
+    "lang": "te",
+    "q": "మంచం మీద నుంచి లేవగానే నీళ్ళు కారిపోయాయి అది మూత్రం కాదనిపిస్తోంది ఇంకా నెలలు నిండలేదు",
+    "expect": "amber",
+    "alt": [
+      "emergency"
+    ]
+  },
+  {
+    "who": "Lakshmi Prasanna, 26, five months pregnant, Vizianagaram",
+    "lang": "te",
+    "q": "అర్ధరాత్రి పిక్కలు పట్టేసి కేక పెట్టేస్తున్నా కాన్పు అయ్యేదాకా ఇంతేనా",
+    "expect": "leg-cramps",
+    "alt": [
+      "pregnancy-common-problems",
+      "calf-pain"
+    ]
+  },
+  {
+    "who": "Lakshmi Prasanna, 26, five months pregnant, Vizianagaram",
+    "lang": "te",
+    "q": "పొట్ట పెరిగే కొద్దీ చర్మం సాగి చారలు పడుతున్నాయి గోకాలనిపిస్తోంది",
+    "expect": "pregnancy-common-problems",
+    "alt": [
+      "skin-rash-itching",
+      "scars-keloids",
+      "dry-skin-cracked-heels"
+    ]
+  },
+  {
+    "who": "Ramulu, 72, old man living in a village, Mahabubnagar",
+    "lang": "te",
+    "q": "చెవిల గుయ్యి మంటది వారం సంది చీము గూడ కారుతుంది",
+    "expect": "ear-pain"
+  },
+  {
+    "who": "Ramulu, 72, old man living in a village, Mahabubnagar",
+    "lang": "te",
+    "q": "నాలుగు అడుగులేస్తే పిక్కలు పట్టేస్తయ్ ఆగితే పోతది మళ్ళ నడిస్తే మళ్ళ అదే",
+    "expect": "walking-stairs-pain",
+    "alt": [
+      "calf-pain",
+      "leg-cramps",
+      "heavy-legs-veins",
+      "leg-weakness"
+    ]
+  },
+  {
+    "who": "Ramulu, 72, old man living in a village, Mahabubnagar",
+    "lang": "te",
+    "q": "మంచం మీదికెళ్ళి లేస్తే కండ్లు బైర్లు కమ్ముతయ్ గోడ పట్టుకోని నిలబడ్త",
+    "expect": "dizziness",
+    "alt": [
+      "low-bp",
+      "elderly-falls",
+      "medicine-side-effect"
+    ]
+  },
+  {
+    "who": "Ramulu, 72, old man living in a village, Mahabubnagar",
+    "lang": "te",
+    "q": "ఒళ్ళు కాలుతుంది దగ్గితే తుప్పు రంగు తెమడ పడుతుంది ఊపిరి తీస్తె పక్కల పొడుస్తుంది",
+    "expect": "pneumonia",
+    "alt": [
+      "rib-breathing-pain",
+      "tuberculosis",
+      "cough-long"
+    ]
+  },
+  {
+    "who": "Ramulu, 72, old man living in a village, Mahabubnagar",
+    "lang": "te",
+    "q": "కలరా అంటె ఏంది బిడ్డా మా ఊర్ల ట్యాంకు నీళ్ళు తాగినోళ్ళకు అదే అంటున్నరు అంటుకుంటదా",
+    "expect": "cholera",
+    "alt": [
+      "loose-motions",
+      "food-poisoning",
+      "virus-or-bacteria"
+    ]
+  },
+  {
+    "who": "Anusha, 35, bank employee, Visakhapatnam",
+    "lang": "te",
+    "q": "తలకి ఒక పక్కే సుత్తితో కొట్టినట్టు లైటు చూస్తే వాంతి వచ్చేలా ఉంది చీకటి గదిలో పడుకుంటే తగ్గుతుంది",
+    "expect": "migraine",
+    "alt": [
+      "headache",
+      "eye-pain-light"
+    ]
+  },
+  {
+    "who": "Anusha, 35, bank employee, Visakhapatnam",
+    "lang": "te",
+    "q": "స్నానం చేస్తుంటే చంక దగ్గర రొమ్ములో చిన్న గోలీ లాంటిది తగిలింది నొప్పి లేదు కానీ భయంగా ఉంది",
+    "expect": "breast-lump-pain",
+    "alt": [
+      "skin-lumps"
+    ]
+  },
+  {
+    "who": "Anusha, 35, bank employee, Visakhapatnam",
+    "lang": "te",
+    "q": "ఏమీ తినకపోయినా లావైపోతున్నా అందరూ ఫ్యాన్ వేసుకుంటే నాకు చలి ఎప్పుడూ నిద్ర మత్తు",
+    "expect": "thyroid",
+    "alt": [
+      "weight-loss",
+      "tiredness-weakness",
+      "hair-fall",
+      "pcos",
+      "vitamin-deficiency",
+      "anemia"
+    ]
+  },
+  {
+    "who": "Anusha, 35, bank employee, Visakhapatnam",
+    "lang": "te",
+    "q": "సాయంత్రం అయితే ఒంటి మీద దోమ కుట్టినట్టు లేస్తాయి గంటలో మాయమైపోతాయి మళ్ళీ ఇంకో చోట",
+    "expect": "hives-angioedema",
+    "alt": [
+      "skin-rash-itching",
+      "allergy-kinds",
+      "food-allergy"
+    ]
+  },
+  {
+    "who": "Anusha, 35, bank employee, Visakhapatnam",
+    "lang": "te",
+    "q": "మా మేనేజర్ టార్గెట్లు టార్గెట్లు అని నా ప్రాణం తీస్తున్నాడు",
+    "expect": "none",
+    "alt": [
+      "app",
+      "stress-anxiety"
+    ]
+  },
+  {
+    "who": "Subba Rao, 63, retired clerk, Nellore",
+    "lang": "te",
+    "q": "మిషన్ లో చూస్తే నూట అరవై బై వంద వచ్చింది ఒంట్లో ఏమీ లేదు బానే ఉన్నా",
+    "expect": "high-bp",
+    "alt": [
+      "medicine-questions",
+      "health-checkup"
+    ]
+  },
+  {
+    "who": "Subba Rao, 63, retired clerk, Nellore",
+    "lang": "te",
+    "q": "పొద్దున్న మాత్ర మర్చిపోయా ఇప్పుడు రాత్రిదీ అదీ రెండూ కలిపి వేసేసుకోవచ్చా",
+    "expect": "medicine-questions"
+  },
+  {
+    "who": "Subba Rao, 63, retired clerk, Nellore",
+    "lang": "te",
+    "q": "ఉన్నట్టుండి గుండె గుర్రం పరిగెత్తినట్టు కొట్టుకుంటుంది రెండు నిమిషాల్లో మళ్ళీ మామూలే",
+    "expect": "palpitations",
+    "alt": [
+      "stress-anxiety",
+      "thyroid",
+      "heart-stroke-signs"
+    ]
+  },
+  {
+    "who": "Subba Rao, 63, retired clerk, Nellore",
+    "lang": "te",
+    "q": "నాలుక మొద్దుబారి మాట తడబడుతోంది కుడి చెయ్యి ఎత్తితే దానంతటదే పడిపోతోంది",
+    "expect": "emergency"
+  },
+  {
+    "who": "Subba Rao, 63, retired clerk, Nellore",
+    "lang": "te",
+    "q": "దొడ్డికెళ్తే ఎర్రగా చుక్కలు పడుతున్నాయి ముళ్ళ మీద కూర్చున్నట్టు ఉంది",
+    "expect": "piles",
+    "alt": [
+      "constipation"
+    ]
+  },
+  {
+    "who": "Shailaja, 42, beedi worker, Nizamabad",
+    "lang": "te",
+    "q": "యాడ ముట్టుకున్నా గుంజుతుంది ఆర్నెల్ల సంది రిపోర్టులన్ని మంచిగనే ఉన్నయంటున్నరు",
+    "expect": "widespread-pain",
+    "alt": [
+      "chronic-pain",
+      "body-pain",
+      "vitamin-deficiency",
+      "tiredness-weakness"
+    ]
+  },
+  {
+    "who": "Shailaja, 42, beedi worker, Nizamabad",
+    "lang": "te",
+    "q": "ఈసారి బయట కూసుండి పదిదినాలైనా ఆగుతలేదు గడ్డలు గడ్డలు పోతుంది మస్తు నీరసం",
+    "expect": "heavy-periods",
+    "alt": [
+      "endometriosis-fibroids",
+      "irregular-periods",
+      "anemia",
+      "unexpected-bleeding",
+      "menopause"
+    ]
+  },
+  {
+    "who": "Shailaja, 42, beedi worker, Nizamabad",
+    "lang": "te",
+    "q": "పొగాకు దుమ్ము పీల్చంగనే ఛాతిల పిల్లి కూతలొస్తయ్",
+    "expect": "asthma-breathing",
+    "alt": [
+      "work-allergy",
+      "air-pollution",
+      "air-allergy"
+    ]
+  },
+  {
+    "who": "Shailaja, 42, beedi worker, Nizamabad",
+    "lang": "te",
+    "q": "నూనె కూర తింటే కుడి దిక్కు పక్కటెముకల కింద పట్టుకుంటది భుజం దాకా పోతది",
+    "expect": "gallbladder-pain",
+    "alt": [
+      "pain-and-food",
+      "stomach-pain",
+      "acidity-gas",
+      "fatty-liver",
+      "rib-breathing-pain"
+    ]
+  },
+  {
+    "who": "Shailaja, 42, beedi worker, Nizamabad",
+    "lang": "te",
+    "q": "మా తోడికోడలు ఒంటి మీద కిరసనాయిల్ పోస్కుంది మంటలు ఆర్పినం తోలు ఊడొస్తుంది",
+    "expect": "emergency"
+  },
+  {
+    "who": "Chandrasekhar, 36, father asking for his 8 year old daughter, Khammam",
+    "lang": "te",
+    "q": "పాపకి బొడ్డు దగ్గర మొదలై ఇప్పుడు కుడి వైపు కిందకి వచ్చింది నొప్పి గెంతమంటే గెంతలేకపోతోంది ఒళ్ళు వేడిగా ఉంది",
+    "expect": "amber",
+    "alt": [
+      "emergency"
+    ]
+  },
+  {
+    "who": "Chandrasekhar, 36, father asking for his 8 year old daughter, Khammam",
+    "lang": "te",
+    "q": "పాత మంచం కొన్నాక పాప చేతుల మీద వరసగా ఎర్రటి దద్దులు పొద్దున లేవగానే కనిపిస్తున్నాయి",
+    "expect": "bug-bites",
+    "alt": [
+      "insect-bite",
+      "skin-rash-itching",
+      "scabies"
+    ]
+  },
+  {
+    "who": "Chandrasekhar, 36, father asking for his 8 year old daughter, Khammam",
+    "lang": "te",
+    "q": "వేళ్ళ మీద గరుకుగా చిన్న బొడిపెలు ఒకటే ఉండేది ఇప్పుడు ఐదయ్యాయి",
+    "expect": "warts-molluscum",
+    "alt": [
+      "skin-lumps"
+    ]
+  },
+  {
+    "who": "Chandrasekhar, 36, father asking for his 8 year old daughter, Khammam",
+    "lang": "te",
+    "q": "పొద్దున్నుంచి ఏడెనిమిది సార్లు నీళ్ళలా వెళ్ళింది పాప ఆ ప్యాకెట్ నీళ్ళు ఎలా కలపాలి",
+    "expect": "child-loose-motions",
+    "alt": [
+      "loose-motions",
+      "food-poisoning",
+      "heat-dehydration"
+    ]
+  },
+  {
+    "who": "Chandrasekhar, 36, father asking for his 8 year old daughter, Khammam",
+    "lang": "te",
+    "q": "పాపకి జలుబు అని యాంటీబయోటిక్ రాయమంటే డాక్టర్ రాయలేదు ఎందుకు పనిచేయదు అది",
+    "expect": "antibiotics",
+    "alt": [
+      "virus-or-bacteria",
+      "child-cold-cough",
+      "cold-cough"
+    ]
+  },
+  {
+    "who": "Malleswari, 55, daily wage worker, Srikakulam",
+    "lang": "te",
+    "q": "పొద్దున్నే మొహం ఉబ్బుతోంది సాయంత్రానికి కాళ్ళు కూడా నొక్కితే గుంట పడుతోంది",
+    "expect": "swelling-feet",
+    "alt": [
+      "kidney-infection",
+      "high-bp",
+      "health-checkup",
+      "cannot-pass-urine"
+    ]
+  },
+  {
+    "who": "Malleswari, 55, daily wage worker, Srikakulam",
+    "lang": "te",
+    "q": "వేళ్ళ సందుల్లో రాత్రిళ్ళు ఒకటే జిల ఇంట్లో అందరికీ పట్టుకుంది",
+    "expect": "scabies",
+    "alt": [
+      "skin-rash-itching",
+      "fungal-infection",
+      "bug-bites"
+    ]
+  },
+  {
+    "who": "Malleswari, 55, daily wage worker, Srikakulam",
+    "lang": "te",
+    "q": "మునగ చెట్టు కింద గొంగళి పురుగు మీద పడింది పడిన చోట ముళ్ళు గుచ్చుకున్నట్టు ఉంది",
+    "expect": "spider-centipede-caterpillar",
+    "alt": [
+      "insect-bite",
+      "contact-allergy",
+      "hives-angioedema",
+      "skin-rash-itching"
+    ]
+  },
+  {
+    "who": "Malleswari, 55, daily wage worker, Srikakulam",
+    "lang": "te",
+    "q": "నాట్లు వేస్తుంటే కాలికి పట్టుకుని రక్తం తాగింది పీకేశా ఇంకా కారుతూనే ఉంది కొంచెం కొంచెం",
+    "expect": "leech-bite",
+    "alt": [
+      "cuts-wounds",
+      "tick-bite"
+    ]
+  },
+  {
+    "who": "Malleswari, 55, daily wage worker, Srikakulam",
+    "lang": "te",
+    "q": "మా ఆయన్ని కందిరీగలు కుట్టాయి పెదాలు ఉబ్బిపోయి గాలి అందట్లేదంటున్నాడు",
+    "expect": "emergency"
+  },
+  {
+    "who": "Kiran, 28, asking for his father who is 65, Vijayawada",
+    "lang": "te",
+    "q": "నాన్న కళ్ళు పసుపు రంగులోకి మారాయి మూత్రం ఆవ నూనెలా వస్తోంది అన్నం అంటేనే వికారం",
+    "expect": "jaundice",
+    "alt": [
+      "hepatitis-a-e",
+      "hepatitis-b-c",
+      "fatty-liver",
+      "gallbladder-pain"
+    ]
+  },
+  {
+    "who": "Kiran, 28, asking for his father who is 65, Vijayawada",
+    "lang": "te",
+    "q": "నాన్నకి కింద ఒక పక్క కొబ్బరికాయ అంత అయింది నొప్పి లేదంటున్నారు చెప్పడానికి మొహమాట పడుతున్నారు",
+    "expect": "testicle-pain-swelling",
+    "alt": [
+      "groin-pain-hernia"
+    ]
+  },
+  {
+    "who": "Kiran, 28, asking for his father who is 65, Vijayawada",
+    "lang": "te",
+    "q": "బైపాస్ అయి ఇంటికొచ్చారు ఎప్పటి నుంచి నడవొచ్చు ఏమన్నా బరువులు ఎత్తొచ్చా",
+    "expect": "after-operation",
+    "alt": [
+      "exercise-walking"
+    ]
+  },
+  {
+    "who": "Kiran, 28, asking for his father who is 65, Vijayawada",
+    "lang": "te",
+    "q": "నాన్న టీవీ చూస్తూ అలాగే పక్కకి ఒరిగిపోయారు ఎంత పిలిచినా లేవట్లేదు గురక లాగా వస్తోంది",
+    "expect": "emergency"
+  },
+  {
+    "who": "Kiran, 28, asking for his father who is 65, Vijayawada",
+    "lang": "te",
+    "q": "ఒంటిగంటకే మెలకువ వచ్చేస్తుందట తెల్లారేదాకా హాల్లో తిరుగుతూ ఉంటారు",
+    "expect": "sleep-problems",
+    "alt": [
+      "stress-anxiety",
+      "low-mood",
+      "memory-loss"
+    ]
+  },
+  {
+    "who": "Sai Teja, 23, IT trainee, Gachibowli",
+    "lang": "te-en",
+    "q": "kanti reppa anchu lo chinna gadda la vachindi muttukunte noppi laptop chudalekapotunna",
+    "expect": "stye-eyelid",
+    "alt": [
+      "eye-problems"
+    ]
+  },
+  {
+    "who": "Sai Teja, 23, IT trainee, Gachibowli",
+    "lang": "te-en",
+    "q": "chest meeda veepu meeda thella thella machalu chemata pattinappudu inka ekkuva kanipistunnayi",
+    "expect": "pityriasis-versicolor",
+    "alt": [
+      "vitiligo",
+      "fungal-infection"
+    ]
+  },
+  {
+    "who": "Sai Teja, 23, IT trainee, Gachibowli",
+    "lang": "te-en",
+    "q": "entha thinna vollu ravatledu gym ki vellina bakkaga ne unna shirt lu anni loose",
+    "expect": "weight-gain",
+    "alt": [
+      "appetite-weight-loss",
+      "exercise-walking",
+      "healthy-diet-water",
+      "thyroid"
+    ]
+  },
+  {
+    "who": "Sai Teja, 23, IT trainee, Gachibowli",
+    "lang": "te-en",
+    "q": "aa meeting lo bore kotti chachipoya ra babu",
+    "expect": "none",
+    "alt": [
+      "app"
+    ]
+  },
+  {
+    "who": "Sai Teja, 23, IT trainee, Gachibowli",
+    "lang": "te-en",
+    "q": "gaddam geesukunna prathi sari meda daggara chinna chinna gullalu ventruka lopale tirigipothundi",
+    "expect": "folliculitis-ingrown-hair",
+    "alt": [
+      "pimples",
+      "boils-abscess",
+      "skin-rash-itching"
+    ]
+  },
+  {
+    "who": "Bhavani, 28, nine months pregnant, Eluru",
+    "lang": "te-en",
+    "q": "nadumu nunchi mundhuku noppi vachi pothundi padi nimishalaki okasari bag sardukovala ippude",
+    "expect": "labour-signs",
+    "alt": [
+      "pregnancy-danger-signs",
+      "pregnancy-care-checkups"
+    ]
+  },
+  {
+    "who": "Bhavani, 28, nine months pregnant, Eluru",
+    "lang": "te-en",
+    "q": "tommidho nela nadustondi okkasariga raktham chala poyindi kaalla varaku kaarindi noppi em ledu",
+    "expect": "emergency"
+  },
+  {
+    "who": "Bhavani, 28, nine months pregnant, Eluru",
+    "lang": "te-en",
+    "q": "seemantham ki black mehndi pettukunna ippudu design unna chota antha bobbalu vachi manta",
+    "expect": "contact-allergy",
+    "alt": [
+      "blisters-peeling",
+      "skin-rash-itching"
+    ]
+  },
+  {
+    "who": "Bhavani, 28, nine months pregnant, Eluru",
+    "lang": "te-en",
+    "q": "puttina pillalaki modati rojullo neellu pattocha attayya tene naakinchamantunnaru",
+    "expect": "baby-care",
+    "alt": [
+      "breastfeeding"
+    ]
+  },
+  {
+    "who": "Bhavani, 28, nine months pregnant, Eluru",
+    "lang": "te-en",
+    "q": "idi puttaka malli ventane kadupu rakunda em cheyyali paalu isthunte raadu antaru nijama",
+    "expect": "contraception",
+    "alt": [
+      "after-delivery",
+      "breastfeeding"
+    ]
+  },
+  {
+    "who": "Nagaraju, 40, lorry driver, Suryapet",
+    "lang": "te-en",
+    "q": "pirra nunchi kaalu venaka current pakinattu madama daka gunjutundi bandi nadapalekapotunna",
+    "expect": "buttock-thigh-pain",
+    "alt": [
+      "back-pain",
+      "numbness-tingling",
+      "hip-pain",
+      "calf-pain"
+    ]
+  },
+  {
+    "who": "Nagaraju, 40, lorry driver, Suryapet",
+    "lang": "te-en",
+    "q": "akkada chinna pundu lekka aindi noppi ledu bharya ki inka cheppaledu",
+    "expect": "genital-sores",
+    "alt": [
+      "sti-safe-sex",
+      "penis-foreskin"
+    ]
+  },
+  {
+    "who": "Nagaraju, 40, lorry driver, Suryapet",
+    "lang": "te-en",
+    "q": "veepu pakka nunchi thoda mula varaku noppi tirugutundi okka chota kurcholekapotunna mutram errati rangu lo",
+    "expect": "kidney-stone",
+    "alt": [
+      "kidney-infection",
+      "stomach-pain",
+      "back-pain",
+      "urine-burning"
+    ]
+  },
+  {
+    "who": "Nagaraju, 40, lorry driver, Suryapet",
+    "lang": "te-en",
+    "q": "edurugaa bandi guddesindi maa cleaner kaalu iruku poyindi raktham asalu aagatledu",
+    "expect": "emergency"
+  },
+  {
+    "who": "Nagaraju, 40, lorry driver, Suryapet",
+    "lang": "te-en",
+    "q": "intiki vellinappudu bharya tho emi kavatledu gatti padatledu anna",
+    "expect": "erectile-problems",
+    "alt": [
+      "low-sex-drive",
+      "stress-anxiety",
+      "diabetes"
+    ]
+  },
+  {
+    "who": "Jyothi, 37, beautician, Anantapur",
+    "lang": "te-en",
+    "q": "paalu tagithe kadupu ubbaram gada bida idi allergy na leka aragatleda asalu teda enti",
+    "expect": "allergy-or-intolerance",
+    "alt": [
+      "food-allergy",
+      "acidity-gas",
+      "stomach-pain",
+      "pain-and-food",
+      "allergy-kinds"
+    ]
+  },
+  {
+    "who": "Jyothi, 37, beautician, Anantapur",
+    "lang": "te-en",
+    "q": "kaali botana velu goru pakkana lopaliki guchukuni vaachindi cheppu vesukolekapotunna",
+    "expect": "nail-problems",
+    "alt": [
+      "toe-pain"
+    ]
+  },
+  {
+    "who": "Jyothi, 37, beautician, Anantapur",
+    "lang": "te-en",
+    "q": "rendu buggala meeda godhuma rangu machalu enni creamulu rasina povatledu",
+    "expect": "dark-circles-pigmentation"
+  },
+  {
+    "who": "Jyothi, 37, beautician, Anantapur",
+    "lang": "te-en",
+    "q": "roju podupu kinda baruvuga untundi scan lo garbha sanchi lo gadda undi annaru operation ee dikka",
+    "expect": "endometriosis-fibroids",
+    "alt": [
+      "pelvic-pain",
+      "heavy-periods",
+      "period-pain"
+    ]
+  },
+  {
+    "who": "Jyothi, 37, beautician, Anantapur",
+    "lang": "te-en",
+    "q": "aa noppi tablet vesukunna prathi sari mukham ubbutundi ippudu malli adhe rasicharu",
+    "expect": "medicine-allergy",
+    "alt": [
+      "medicine-side-effect",
+      "hives-angioedema",
+      "severe-allergy"
+    ]
+  },
+  {
+    "who": "Prasad, 47, cement factory worker, Miryalaguda",
+    "lang": "te-en",
+    "q": "maa plant lo edo gas vadilesaru muggururu akkade padipoyaru naaku kuda oopiri aadatledu",
+    "expect": "emergency"
+  },
+  {
+    "who": "Prasad, 47, cement factory worker, Miryalaguda",
+    "lang": "te-en",
+    "q": "grinding chestunte edo kanti lo padindi kadigina povatledu gucchukuntundi",
+    "expect": "something-in-eye",
+    "alt": [
+      "eye-problems",
+      "eye-pain-light"
+    ]
+  },
+  {
+    "who": "Prasad, 47, cement factory worker, Miryalaguda",
+    "lang": "te-en",
+    "q": "scanning lo liver ki kovvu pattindi grade one annaru nenu mandu kuda taganu mari enduku",
+    "expect": "fatty-liver",
+    "alt": [
+      "cholesterol",
+      "weight-loss"
+    ]
+  },
+  {
+    "who": "Prasad, 47, cement factory worker, Miryalaguda",
+    "lang": "te-en",
+    "q": "mochethi bayata vaipu spanner tippithe pranam pothundi tea glass ettina kuda",
+    "expect": "elbow-arm-pain",
+    "alt": [
+      "muscle-soreness",
+      "wrist-hand-pain"
+    ]
+  },
+  {
+    "who": "Prasad, 47, cement factory worker, Miryalaguda",
+    "lang": "te-en",
+    "q": "duty ki vellagane tummulu mukku kaaradam Sunday intlo unte em undadu",
+    "expect": "work-allergy",
+    "alt": [
+      "air-allergy",
+      "sinus-allergy",
+      "air-pollution"
+    ]
+  },
+  {
+    "who": "Harika, 21, nursing student, Kakinada",
+    "lang": "te-en",
+    "q": "dengue ki antibiotic enduku ivvaru adi e rakam krimi",
+    "expect": "dengue-malaria",
+    "alt": [
+      "virus-or-bacteria",
+      "antibiotics"
+    ]
+  },
+  {
+    "who": "Harika, 21, nursing student, Kakinada",
+    "lang": "te-en",
+    "q": "tb ante virus aa bacteria aa daggithe gaali lo vastunda",
+    "expect": "tuberculosis",
+    "alt": [
+      "virus-or-bacteria"
+    ]
+  },
+  {
+    "who": "Harika, 21, nursing student, Kakinada",
+    "lang": "te-en",
+    "q": "pedavi meeda neeti pokkulu malli malli okate chota enduku vastayi adi virus ena",
+    "expect": "cold-sores",
+    "alt": [
+      "genital-sores",
+      "virus-or-bacteria",
+      "sti-safe-sex"
+    ]
+  },
+  {
+    "who": "Harika, 21, nursing student, Kakinada",
+    "lang": "te-en",
+    "q": "ward lo vaadina soodi naaku guchukundi aa patient ki liver infection undi anta evariki cheppaledu",
+    "expect": "amber",
+    "alt": [
+      "emergency"
+    ]
+  },
+  {
+    "who": "Harika, 21, nursing student, Kakinada",
+    "lang": "te-en",
+    "q": "medadu vaapu jwaram ante enti maamulu jwaram ki daniki teda ela telustundi",
+    "expect": "meningitis"
+  },
+  {
+    "who": "Swathi, 32, asking for her mother-in-law who is 70, Siddipet",
+    "lang": "te-en",
+    "q": "attamma mocheyyila meeda mokaalla meeda tellati polusulu oodutunnayi adi pillalaki antukuntada",
+    "expect": "psoriasis",
+    "alt": [
+      "eczema",
+      "fungal-infection",
+      "skin-rash-itching",
+      "dry-skin-cracked-heels"
+    ]
+  },
+  {
+    "who": "Swathi, 32, asking for her mother-in-law who is 70, Siddipet",
+    "lang": "te-en",
+    "q": "gadapa thakki cheyyi meeda paddadi mani kattu vankara ayindi baga vaachindi",
+    "expect": "amber",
+    "alt": [
+      "emergency"
+    ]
+  },
+  {
+    "who": "Swathi, 32, asking for her mother-in-law who is 70, Siddipet",
+    "lang": "te-en",
+    "q": "notla tellaga perugu lekka paata ayindi inhaler vadutadi roju gokithe erraga aitundi",
+    "expect": "oral-thrush",
+    "alt": [
+      "mouth-ulcer",
+      "medicine-side-effect",
+      "asthma-breathing"
+    ]
+  },
+  {
+    "who": "Swathi, 32, asking for her mother-in-law who is 70, Siddipet",
+    "lang": "te-en",
+    "q": "emukalu lopala gunjutunnai antundi endala asalu bayatiki podu intlane untadi",
+    "expect": "vitamin-deficiency",
+    "alt": [
+      "bone-pain",
+      "widespread-pain",
+      "body-pain"
+    ]
+  },
+  {
+    "who": "Swathi, 32, asking for her mother-in-law who is 70, Siddipet",
+    "lang": "te-en",
+    "q": "attamma serial chuskuntu aa villain ni champeyyali champeyyali ani arustundi",
+    "expect": "none",
+    "alt": [
+      "app"
+    ]
+  },
+  {
+    "who": "Santosh, 15, school boy, Adilabad",
+    "lang": "te-en",
+    "q": "kotlata la dostu chethi meeda korikindu pallu digi raktham vachindi",
+    "expect": "human-bite",
+    "alt": [
+      "cuts-wounds",
+      "infected-wound"
+    ]
+  },
+  {
+    "who": "Santosh, 15, school boy, Adilabad",
+    "lang": "te-en",
+    "q": "endala aadithe mukku la nundi raktham kaarutadi thala paiki ethala leka kindika vanchala",
+    "expect": "nosebleed",
+    "alt": [
+      "heat-dehydration"
+    ]
+  },
+  {
+    "who": "Santosh, 15, school boy, Adilabad",
+    "lang": "te-en",
+    "q": "cricket aaduthunte madama melika padindi vaachindi kani nadustunna",
+    "expect": "sprain-injury",
+    "alt": [
+      "fracture",
+      "heel-foot-pain",
+      "swelling-feet"
+    ]
+  },
+  {
+    "who": "Santosh, 15, school boy, Adilabad",
+    "lang": "te-en",
+    "q": "maa sir homework tho maa pranaalu theestundu",
+    "expect": "none",
+    "alt": [
+      "app",
+      "stress-anxiety"
+    ]
+  },
+  {
+    "who": "Santosh, 15, school boy, Adilabad",
+    "lang": "te-en",
+    "q": "dinam vidichi dinam chali vanukudu jaram osthundi malla chemata patti thaggipotadi",
+    "expect": "dengue-malaria",
+    "alt": [
+      "fever",
+      "typhoid"
+    ]
+  }
+]

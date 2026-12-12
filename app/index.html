@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#F2F2F5" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke-width='17' stroke-linecap='round'%3E%3Cpath stroke='%239DB8FF' d='M50 50a18 18 0 1 1 0 36c-7.500 0-13.500-4-16.500-10'/%3E%3Cpath stroke='%23FFB27F' d='M50 50a18 18 0 1 1 0-36c7.500 0 13.500 4 16.500 10'/%3E%3C/svg%3E" />
+    <title>Sara</title>
+  </head>
+  <body>
+    <!-- The voice screen's glass. main.tsx puts it on screen once, just after the app's first screen, too faint to see.
+         A phone builds its drawing programs for soft shadows and glass the first time they are on screen (0.6 s on a Galaxy A36)
+         and forgets them at every start: without this the first opening of the voice screen halts twice, 0.3 s each.
+         Same classes as screens/Talk.tsx (src/warm.test.ts checks that). -->
+    <template id="warm">
+      <div class="talk" aria-hidden="true" inert style="opacity:.005;pointer-events:none">
+        <header class="v-top"><button class="v-round"></button><div class="talk-state"><span class="rec-dot"></span><span class="talk-spin"></span>Sara</div><button class="v-round"></button></header>
+        <div class="v-words"><div><p class="v-big">Sara</p><div class="v-say"><button>Sara</button></div><div class="v-long"><p class="talk-asked">Sara</p><section class="talk-answer long"><div class="talk-when at-red"><h3>Sara</h3><p>Sara</p></div><div class="talk-when"><h3>Sara</h3></div><p>Sara</p></section></div></div></div>
+        <footer class="v-foot"><div class="v-keys"><button class="v-pill">Sara</button><button class="v-mic open"></button><button class="v-x"></button></div><div class="talk-input"><button class="v-round go"></button></div></footer>
+      </div>
+    </template>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

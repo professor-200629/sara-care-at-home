@@ -1,0 +1,60 @@
+diff -ru a/emergency.ts b/emergency.ts
+--- a/emergency.ts	2026-12-11 16:46:21.443018700 +0530
++++ b/emergency.ts	2026-12-11 16:46:21.549585000 +0530
+@@ -76,6 +76,12 @@
+   `(\\b(phone|mobile|cell ?phone|laptop|computer|pc|tv|television|bike|scooter|car|vehicle|wi-?fi|router|internet|network|app|application|website|site|printer|fan|ac|fridge|account|server|game|screen|system|lift|elevator|clock|watch|motor|engine|remote|charger|battery|machine|meter|device|keyboard|mouse|browser|whatsapp|youtube|sara|it|this|that|queue|line|traffic|market|stock|share|building|bridge|wall|roof|tent|chair|ceiling|bowels?|stomach|motions)\\b|ఫోన్|మొబైల్|యాప్|టీవీ|బండి|కారు|నెట్|ఇంటర్నెట్)(\\s+\\S+){0,3}\\s*$`,
+ )
+ const NOT_REAL = /\b(?:climax|twist|interval|scene)\b.*\b(?:gunde|heart) (?:aag|stop)\w*|(?:క్లైమాక్స్|సీన్).*గుండె ఆగి|\b(?:aa?kali|navv\w*|bore|boredom|bhayam|tension)(?: ?(?:tho|to|ki|valla))? (?:\w+ )?cha+ch\w*|(?:ఆకలి|నవ్వ|భయం|టెన్షన్)\S* (?:\S+ )?(?:చచ్చి|చస్తు)|\b(?:die|died|dying) (?:of|from|with) (?:tension|fear|laughter|hunger|boredom|curiosity|embarrassment|shame)\b|\bmy heart (?:almost |nearly |just )?stopped (?:\w+ )?when i\b|\bchoked (?:again )?(?:in|at) (?:the |a )?(?:\w+ )?(?:finals?|semis?|match|exams?|interview)\b|ఇన్నింగ్స్.{0,40}కుప్పకూలి|\b(?:india|pakistan|australia|england|south africa|batting|batsmen|openers|middle order|wickets?) (?:\w+ ){0,3}?collapsed\b|\b(?:butterfly|breast|back|brush|free ?style|pen|key) ?strokes?\b|పేపర్\S* (?:\S+ )?(?:చదివ|చూశా)|\bpaper ?lo (?:\w+ )?(?:chadiv|choos|chus)\w*|\bread in (?:the |a )?(?:\w+ )?paper\b|(?:కలలో|కల వచ్చి)|\bkala ?lo\b|\b(?:in my dream|dreamt|i had a dream)\b|(?:సంవత్సరీకం|తద్దినం)(?=.*పోయారు)|\b(?:samvatsarikam|taddinam|death anniversary)\b|\b(?:colou?r|dye)\b[^.?!]{0,50}\bbleed\w*\b(?=.*\b(?:bucket|wash\w*|water|machine|clothes)\b)|\b(?:this|ee|aa|the) (?:\w+ )?traffic\b.*\b(?:chach|chach?ip|chani|kill|die|dying|dead|death)\w*|ట్రాఫిక్.*(?:చచ్చి|చస్తు|చావు|చంపే)|\bchok\w+ (?:up )?on (?:his|her|my|their) (?:own )?words\b|గుండె ఆగి\S* ?పని?|\bgunde aagi\w* pan\w*|\b(giv\w+|gave) me an? heart attack\b|\bbleed\w* (me|us) dry\b|\bheart\s+is\s+broken\b|\b(movies?|films?|serials?|news|article|novel|song|episode|documentary|youtube|reels?|cinema|drama|tv show|web series)\b|సినిమా|సీరియల్|వార్త|\bcinema lo\b|\bserial lo\b|\bblood in (?:the )?(?:\w+ )?(?:packet|meat|chicken|mutton|fish|liver)\b|\bthe (?:king|queen|prince|princess|demon) (?:\w+ ){0,2}?(?:drank|fell|died|fainted|was killed)\b|\b(?:toy|rubber|plastic|fake) (?:\w+ )?(?:snake|spider|lizard|scorpion|gun|knife)\b|\btight ante andulo\b|^(?!.*(?:chest|gunde|chaa?thi|ఛాతీ|గుండె)).*(?:\b(?:blouse|dress|shirt|jeans|pants?|jacket)\b.*\btight\b|\btight\b.*\b(?:blouse|dress|shirt|jeans|pants?|jacket)\b|(?:బ్లౌజ్|డ్రెస్|చొక్కా|ప్యాంట్).*(?:టైట్|బిగుతు))|\b(?:santosham|aanandam|anandam)\w* (?:\w+ )?(?:\w+ )?maa?ta\w* raa?va\w*|(?:సంతోషం|ఆనందం)\S* (?:\S+ ){0,2}?మాట\S* రావ|(?:దాగుడు ?మూత|\bhide and seek\b|\bdaa?gudu ?moo?th?a).*(?:నవ్వు|laugh|navv)|(?:నవ్వు|laugh\w*|navvu) (?:మాత్రం |maatram )?(?:విని|vini)/
++/** "I watched a video about heart attack", "గుండెపోటు గురించి చెప్పండి": only when this is the whole sentence. One word more and the alarm stays. */
++const ABOUT = new RegExp([
++  String.raw`(?:i )?(?:just )?(?:watched|saw|read) (?:a |an |the |some )?(?:videos?|films?|movies?|news|articles?|posts?|reels?) (?:about|on) EN`,
++  String.raw`(?:EN|gunde ?potu|paksh\w+) gurinchi (?:(?:oka )?(?:videos?|film|movie|cinema|news|article|reel) )?(?:chus\w*|choos\w*|chadiv\w*|chepp\w*|telusuk\w*)`,
++  String.raw`(?:(?:హార్ట్|గుండె) ?[అఎఏ](?:ట్)?టా?క్|గుండె ?పోటు|స్ట్రోక్|పక్షవాతం|ఫిట్స్) గురించి (?:(?:ఒక )?(?:వీడియోలు|వీడియో|సినిమా|మూవీ|న్యూస్|వార్తలు|వార్త|ఆర్టికల్|రీల్) )?(?:చూశా|చూసా|చదివా|చెప్ప|చెప్పు|తెలుసుకో)\S*`,
++].map((x) => `^(?:sara,? |సారా,? )?(?:${x.replaceAll('EN', '(?:heart ?attacks?|strokes?|fits)')})[.!?]?$`).join('|'))
+ /** A film, a play, an old war story: the whole sentence is about nobody in danger now. */
+ const STAGED = /\b(?:heroine|villain|the hero|hero ?(?:ni|ki|ku))\b|హీరోయిన్|హీరో(?:ని|కి)|విలన్|\bsaying i am dead\b|అంటే తెలుగులో|తెలుగులో (?:ఏమంటారు|ఏమిటి|ఏంటి|అర్థం)|అనే (?:పదం|పదాని|మాట)|\b(?:is|was|only|just) pretending\b|\bthen (?:he|she|they) laughed\b|\b(?:in the war|in world war)\b|(?:మూవీ|సినిమా|సీరియల్|న్యూస్|టీవీ|వార్తల?|పేపర్|గేమ్|వీడియో) ?లో (?!.*(?:(?<![ఀ-౿])మా |నాకు|మాకు|నన్ను))[^.?!]*(?:సీన్|న్యూస్|గురించి|చూశా|చూసా|చూపించ|చూపిస్త|చెప్పారు)|\bha ?ha\b|\bjust kidding\b|హ+ ?హా?(?!\S)/
+ const HYPOTHETICAL = new RegExp(
+@@ -1331,7 +1337,7 @@
+   if (help) hits.push({ level: 'red', reason: ['asked for help', 'సహాయం కోరారు'], matched: help, order: -1, past: false, kind: 'help' })
+ 
+   // "What are the signs of a stroke?" asks for information; nobody is in danger.
+-  const general = isGeneral(t) || STAGED.test(t)
++  const general = isGeneral(t) || STAGED.test(t) || ABOUT.test(t)
+   const cl = clausesOf(t)
+ 
+   RULES.forEach((rule, order) => {
+diff -ru a/loans.test.ts b/loans.test.ts
+--- a/loans.test.ts	2026-12-11 16:46:21.436017400 +0530
++++ b/loans.test.ts	2026-12-11 16:46:21.516583000 +0530
+@@ -1,4 +1,5 @@
+ import { describe, expect, it } from 'vitest'
++import { detectEmergency } from './emergency'
+ import { findTopic } from './health'
+ import { respond } from './index'
+ import { inTelugu } from './loans'
+@@ -590,3 +591,14 @@
+     expect((await respond(input('షుగర్ నూట యాభై'))).text).toContain('150')
+   })
+ })
++
++describe('two lines of chat 3, 11 Dec', () => {
++  it('a swallowed coin or button, with the English word', () => {
++    for (const u of ['బాబు కాయిన్ మింగేశాడు', 'పాప బటన్ మింగేసింది']) expect(detectEmergency(u).level, u).toBe('amber')
++    for (const u of ['బటన్ నొక్కాను', 'కాయిన్స్ దొరికాయి']) expect(detectEmergency(u).level, u).toBe('none')
++  })
++  it('a video about a heart attack is calm, a heart attack is not', () => {
++    for (const u of ['హార్ట్ ఎటాక్ గురించి వీడియో చూశాను', 'గుండెపోటు గురించి చెప్పండి', 'i watched a video about heart attack', 'heart attack gurinchi video chusanu']) expect(detectEmergency(u).level, u).toBe('none')
++    for (const u of ['వీడియో చూస్తుంటే హార్ట్ ఎటాక్ వచ్చింది', 'నాన్నకి హార్ట్ ఎటాక్ వచ్చింది', 'హార్ట్ ఎటాక్ గురించి వీడియో చూశాను ఇప్పుడు నాకు ఛాతీలో నొప్పి', 'i watched a video about heart attack and now my chest hurts']) expect(detectEmergency(u).level, u).toBe('red')
++  })
++})
+diff -ru a/loans.ts b/loans.ts
+--- a/loans.ts	2026-12-11 16:46:21.428017000 +0530
++++ b/loans.ts	2026-12-11 16:46:21.564645600 +0530
+@@ -33,6 +33,7 @@
+   ['హై ?ఫీవర్', 'బాగా జ్వరం'], ['ఫీవర్|టెంపరేచర్', 'జ్వరం'], ['కట్ ?(?:అయిం|అయ్యిం)[ఀ-౿]*', 'గాయం అయింది'], ['స్టిచెస్', 'కుట్లు'], ['(?<=(?:మోషన్|విరేచన).*)బ్లాక్(?: ?కలర్)?(?: ?గా| ?లో)?', 'నల్లగా'], ['నెక్', 'మెడ'], ['స్టిఫ్(?: ?గా)?', 'బిగుసుకు'],
+   ['(బీపీ|షుగర్)( చాలా)? ?హై(?: ?గా)?', '$1$2 ఎక్కువ'],
+   ['^(?:సారా,? )?(?:ప్లీజ్,? )*హెల్ప్(?:,? (?:మీ|ప్లీజ్))*$', 'హెల్ప్ కావాలి'],
++  ['(?:కాయిన్|బటన్|రింగ్)(?:స్)?(?=.*మింగ)', 'నాణెం'], // a swallowed thing
+   // who
+   ['బేబీ', 'పాప'], ['మదర్|మమ్మీ|మామ్', 'అమ్మ'], ['ఫాదర్|డాడ్|డాడీ', 'నాన్న'], ['హస్బెండ్', 'భర్త'], ['వైఫ్', 'భార్య'], ['గ్రాండ్ ?ఫాదర్', 'తాత'],
+   // everyday troubles
