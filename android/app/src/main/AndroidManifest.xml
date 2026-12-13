@@ -20,6 +20,9 @@
     <!-- Speaking a reminder aloud while the app is closed: a few seconds of foreground "media playback". -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <!-- "Hey Sara" while Sara is closed (a switch, off until the person turns it on): the microphone in a service, and her screen over other apps. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <!-- Calls placed by Sara (trusted neighbour / family) and knowing when they end. 112 only ever opens the dialer. -->
@@ -92,6 +95,19 @@
             android:name=".RingService"
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
+
+        <!-- "Hey Sara" on a locked phone: asks for the unlock, then opens Sara. Shows nothing of Sara over the lock. -->
+        <activity
+            android:name=".WakeActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@style/SaraNight" />
+
+        <service
+            android:name=".WakeService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
 
         <service
             android:name=".SpeakService"

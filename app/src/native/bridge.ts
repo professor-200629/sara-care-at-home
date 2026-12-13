@@ -10,6 +10,7 @@ interface NativeApi {
   canListen(): boolean
   startListening(lang: string, nonstop?: boolean): void
   startWaiting(lang: string): void
+  wakeWhenClosed?(on: boolean, ask: boolean): void // "Hey Sara" while Sara is closed; shells before 13 Dec 2026 have none
   startTalking(lang: string): void
   hearBoth?(): void
   nextSentence?(): void
@@ -64,7 +65,7 @@ export type NativeEvent =
   | { type: 'location'; error: string }
   | { type: 'address'; text?: string; error?: string }
   | { type: 'permissions'; [k: string]: boolean | string }
-  | { type: 'open'; route: string; medId?: string; time?: string }
+  | { type: 'open'; route: string; medId?: string; time?: string; wake?: string }
 
 type Handler = (e: NativeEvent) => void
 
@@ -181,6 +182,11 @@ export function startListening(lang: Lang, nonstop = false) {
   try { r.start() } catch { emit({ type: 'stt', state: 'error', error: 'busy' }); emit({ type: 'stt', state: 'end' }) }
 }
 /** The microphone is open for Sara's name only: one session without a sound, until stopListening. A browser takes one sentence at a time. */
+/** "Hey Sara" also while Sara is closed (Android: WakeService). ask: let the person allow Sara over other apps. */
+export function wakeWhenClosed(on: boolean, ask = false) {
+  N?.wakeWhenClosed?.(on, ask)
+}
+
 export function startWaiting(lang: Lang) {
   if (N) N.startWaiting(lang)
   else startListening(lang)
@@ -206,6 +212,7 @@ export interface ReminderPayload {
   title: string
   body: string
   spoken: string
+  ask?: string // a medicine at its second ring: Sara says this and listens for yes or no (Balu, 13 Dec: by voice only)
   lang: Lang
   at: number
   medId?: string

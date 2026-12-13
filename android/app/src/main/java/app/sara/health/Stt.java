@@ -1,7 +1,7 @@
 package app.sara.health;
 
 import android.Manifest;
-import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.media.AudioFormat;
@@ -33,6 +33,7 @@ import java.util.Locale;
 import java.util.Set;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
+import java.util.function.Consumer;
 
 /**
  * One utterance of speech recognition with partial results and a microphone level. Uses the phone's own
@@ -49,7 +50,8 @@ final class Stt {
     private static final int RATE = 16000;
     private static final int PAST = 30;  // tenths of a second the microphone remembers
 
-    private final Activity act;
+    private final Context act;
+    private final Consumer<JSONObject> sink;  // null: events go to the page
     private final Handler main = new Handler(Looper.getMainLooper());
     private SpeechRecognizer rec;
     private Session session;
@@ -58,8 +60,14 @@ final class Stt {
     private int sentence;  // the number of the sentence Telugu is hearing
     private final Set<String> offlineLangs = new HashSet<>();
 
-    Stt(Activity a) {
+    Stt(Context a) {
+        this(a, null);
+    }
+
+    /** For WakeService: its events go to sink, never to the page. */
+    Stt(Context a, Consumer<JSONObject> sink) {
         act = a;
+        this.sink = sink;
         learnOfflineLanguages();
     }
 
@@ -468,7 +476,8 @@ final class Stt {
     }
 
     private void emit(JSONObject e) {
-        Events.emit(act, e);
+        if (sink != null) sink.accept(e);
+        else Events.emit(act, e);
     }
 
     private static final class Session {

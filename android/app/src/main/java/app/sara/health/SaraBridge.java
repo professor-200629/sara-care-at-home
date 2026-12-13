@@ -108,6 +108,12 @@ final class SaraBridge {
         });
     }
 
+    /** "Hey Sara" also while Sara is closed (WakeService). ask: open the page where the person allows Sara over other apps. */
+    @JavascriptInterface
+    public void wakeWhenClosed(boolean on, boolean ask) {
+        a.runOnUiThread(() -> WakeService.set(a, on, ask));
+    }
+
     /** The microphone is open for Sara's name only, without a sound, until stopListening. */
     @JavascriptInterface
     public void startWaiting(String lang) {

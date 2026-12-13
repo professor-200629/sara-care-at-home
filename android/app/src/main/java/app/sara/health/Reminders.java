@@ -1,6 +1,7 @@
 package app.sara.health;
 
 import android.app.AlarmManager;
+import android.app.KeyguardManager;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -11,6 +12,8 @@ import android.graphics.drawable.Icon;
 import android.media.AudioAttributes;
 import android.media.RingtoneManager;
 import android.net.Uri;
+import android.os.Build;
+import android.os.PowerManager;
 import android.util.Log;
 
 import org.json.JSONArray;
@@ -258,7 +261,8 @@ final class Reminders {
 
     private static void fire(Context c, JSONObject o, boolean again) {
         boolean alarm = isAlarm(o) && RingService.start(c, o.optString(K_KEY));
-        if (!alarm) ringShort(c, o);
+        boolean asked = !alarm && again && isMed(o) && askAloud(c, o);
+        if (!alarm && !asked) ringShort(c, o);
         JSONObject e = Events.obj("type", "reminder", "id", o.optString("id"), "kind", kind(o),
                 "medId", o.has("medId") ? o.opt("medId") : null, "time", time(o), "date", date(o),
                 "aloud", !o.optString("spoken", "").trim().isEmpty());  // the page closes its microphone until "reminderSpoken"
@@ -266,6 +270,33 @@ final class Reminders {
         if (again) Events.put(e, "again", true);
         Events.emit(c, e);
         Log.i(TAG, "reminder rang" + (again ? " again" : ""));
+    }
+
+    /**
+     * A medicine's second ring (Balu, 13 Dec: "by voice only"): the big screen asks "did you take your ...?" aloud and listens
+     * (RingActivity "ask"); "yes" ticks the dose, "no" asks again in 10 minutes. Android opens a screen by itself only on a
+     * locked or dark phone, or over Sara herself: false otherwise, and the old ring with its spoken words stays.
+     */
+    private static boolean askAloud(Context c, JSONObject o) {
+        if (o.optString("ask", "").trim().isEmpty()) return false;
+        NotificationManager nm = c.getSystemService(NotificationManager.class);
+        boolean locked = !c.getSystemService(PowerManager.class).isInteractive()
+                || c.getSystemService(KeyguardManager.class).isKeyguardLocked();
+        boolean front = MainActivity.inFront;
+        if (!front && (!locked || (Build.VERSION.SDK_INT >= 34 && !nm.canUseFullScreenIntent()))) return false;
+        String key = o.optString(K_KEY);
+        Intent ask = RingActivity.intent(c, key).putExtra("ask", true);
+        PendingIntent screen = PendingIntent.getActivity(c, notificationId(key), ask,
+                PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+        try {
+            ensureChannels(c);
+            nm.notify(notificationId(key), builder(c, o, CH_MEDS).setContentIntent(screen).setFullScreenIntent(screen, true).build());
+            if (front) c.startActivity(ask);
+            return true;
+        } catch (RuntimeException e) {
+            Log.w(TAG, "question not shown: " + e.getClass().getSimpleName());
+            return false;
+        }
     }
 
     /** The notification with its chime, then the words once. */

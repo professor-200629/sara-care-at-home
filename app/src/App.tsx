@@ -24,7 +24,7 @@ import { Settings } from './screens/Settings'
 import { Talk } from './screens/Talk'
 import { Icon } from './ui/icons'
 import { enterFrom, ToastHost, toast } from './ui/kit'
-import { setUiHandlers } from './voice/conversation'
+import { setUiHandlers, woken } from './voice/conversation'
 
 const ROUTES: Route[] = ['home', 'talk', 'meds', 'plan', 'appointments', 'checkin', 'nutrition', 'records', 'family', 'emergency', 'night', 'profile', 'settings']
 
@@ -58,7 +58,7 @@ function handleNative(e: native.NativeEvent) {
   if (e.type === 'dose' && e.status === 'taken') markDose(e.medId, e.time, 'taken', e.date)
   else if (e.type === 'dose' && e.status === 'missed') noteMissed(e)
   else if (e.type === 'doseText') noteText(e)
-  else if (e.type === 'open' && (ROUTES as string[]).includes(e.route)) go(e.route as Route)
+  else if (e.type === 'open' && (ROUTES as string[]).includes(e.route)) { go(e.route as Route); if (e.wake) woken() }
 }
 native.onNative(handleNative)
 const drain = () => native.drainEvents().forEach(handleNative)
@@ -81,6 +81,9 @@ export function App() {
 
   // Reminders live in Android's alarm manager; keep them in step with the data.
   useEffect(() => { syncRemindersNow(em.active) }, [s.medicines, s.appointments, s.reminders, s.plans, s.doseLog, s.missed, s.contacts, s.settings.missedTextTo, s.profile.name, em.active, lang])
+
+  // "Hey Sara" with Sara closed (Android): only with Hands-free, after the first steps.
+  useEffect(() => { native.wakeWhenClosed(!!(s.profile.onboarded && s.settings.handsFree && s.settings.wakeClosed)) }, [s.profile.onboarded, s.settings.handsFree, s.settings.wakeClosed])
 
   useEffect(() => {
     document.documentElement.style.setProperty('--scale', String(s.settings.textScale))

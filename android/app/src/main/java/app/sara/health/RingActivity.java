@@ -2,8 +2,14 @@ package app.sara.health;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.Manifest;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.media.AudioAttributes;
+import android.speech.RecognitionListener;
+import android.speech.RecognizerIntent;
+import android.speech.SpeechRecognizer;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
@@ -12,6 +18,7 @@ import android.content.res.ColorStateList;
 import android.net.Uri;
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.util.Log;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
@@ -23,7 +30,14 @@ import android.widget.TextView;
 
 import org.json.JSONObject;
 
-/** The ringing alarm, over the lock screen too: the time, what it is for, and two big buttons. Colours of app/src/styles.css. */
+import java.util.List;
+
+
+/**
+ * The ringing alarm, over the lock screen too: the time, what it is for, and two big buttons. Colours of app/src/styles.css.
+ * With "ask" (a medicine's second ring, Reminders.askAloud) Sara also asks aloud whether it was taken and listens:
+ * "yes" ticks the dose, "no" asks again in 10 minutes, nothing heard twice leaves the notification with its buttons.
+ */
 public class RingActivity extends Activity {
     private static final int STAGE = 0xFF06142F;
     private static final int STAGE_LOW = 0xFF10264C;
@@ -106,6 +120,15 @@ public class RingActivity extends Activity {
         who.setTextColor(INK_2);
         who.setGravity(Gravity.CENTER);
         root.addView(who, row(LinearLayout.LayoutParams.WRAP_CONTENT, 10));
+        boolean ask = intent.getBooleanExtra("ask", false) && !o.optString("ask", "").trim().isEmpty();
+        status = null;
+        if (ask) {
+            status = new TextView(this);
+            status.setTextSize(22);
+            status.setTextColor(GO);
+            status.setGravity(Gravity.CENTER);
+            root.addView(status, row(LinearLayout.LayoutParams.WRAP_CONTENT, 22));
+        }
         root.addView(new View(this), new LinearLayout.LayoutParams(0, 0, 1));
 
         Button done = button(Reminders.doneLabel(o), 26, GO, ON_GO);
@@ -129,7 +152,97 @@ public class RingActivity extends Activity {
             done.setEnabled(true);
             snooze.setEnabled(true);
         }, 600);
+        if (ask) startAsk(key, o, te);
     }
+
+    // ---------- "Did you take it?" by voice ----------
+
+    private TextView status;
+    private Tts tts;
+    private SpeechRecognizer rec;
+    private String askKey;
+    private boolean askTe;
+    private int tries;
+    private boolean asking;
+
+    private void startAsk(String key, JSONObject o, boolean te) {
+        askKey = key;
+        askTe = te;
+        tries = 0;
+        asking = true;
+        if (tts == null) tts = new Tts(this, e -> {
+            String st = e.optString("state");
+            if (!"done".equals(st) && !"error".equals(st)) return;
+            String id = e.optString("id");
+            if ("ask".equals(id)) listen();
+            else if ("bye".equals(id)) finish();
+        });
+        say(o.optString("ask"), "ask");
+    }
+
+    private void say(String text, String id) {
+        if (status != null) status.setText(askTe ? "సారా మాట్లాడుతోంది…" : "Sara is speaking…");
+        tts.speak(text, askTe ? "te" : "en", id, 0.95f, AudioAttributes.USAGE_ALARM, true);
+    }
+
+    private void listen() {
+        if (isFinishing() || !asking) return;
+        if (!SpeechRecognizer.isRecognitionAvailable(this)
+                || checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            stopAsking();
+            return;
+        }
+        if (rec == null) {
+            rec = SpeechRecognizer.createSpeechRecognizer(this);
+            rec.setRecognitionListener(new RecognitionListener() {
+                @Override public void onResults(Bundle b) { heard(b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)); }
+                @Override public void onError(int error) {
+                    Log.i("SaraAsk", "recognizer error " + error);  // a code only: what was heard is never logged
+                    heard(null);
+                }
+                @Override public void onReadyForSpeech(Bundle b) { Log.i("SaraAsk", "ready"); }
+                @Override public void onBeginningOfSpeech() { Log.i("SaraAsk", "speech began"); }
+                @Override public void onRmsChanged(float v) { }
+                @Override public void onBufferReceived(byte[] b) { }
+                @Override public void onEndOfSpeech() { }
+                @Override public void onPartialResults(Bundle b) { }
+                @Override public void onEvent(int t, Bundle b) { }
+            });
+        }
+        if (status != null) status.setText(askTe ? "వింటున్నాను… అవును లేదా లేదు" : "Listening… say yes or no");
+        rec.startListening(new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+                .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                .putExtra(RecognizerIntent.EXTRA_LANGUAGE, askTe ? "te-IN" : "en-IN")
+                .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5));
+    }
+
+    private void heard(List<String> said) {
+        if (!asking || isFinishing()) return;
+        int a = YesNo.answer(said);
+        Log.i("SaraAsk", "answer " + a + " from " + (said == null ? 0 : said.size()) + " guesses, try " + tries);
+        if (a > 0) {
+            asking = false;
+            Reminders.taken(this, askKey);
+            say(askTe ? "ధన్యవాదాలు. వేసుకున్నట్టు గుర్తు పెట్టాను." : "Thank you. I have marked it as taken.", "bye");
+        } else if (a < 0) {
+            asking = false;
+            Reminders.snooze(this, askKey);
+            say(askTe ? "సరే. దయచేసి ఇప్పుడే వేసుకోండి. పది నిమిషాల తర్వాత మళ్ళీ అడుగుతాను."
+                    : "Okay. Please take it now. I will ask you again in 10 minutes.", "bye");
+        } else if (++tries < 2) {
+            say(askTe ? "క్షమించండి, వినిపించలేదు. వేసుకున్నారా? అవును లేదా లేదు అని చెప్పండి."
+                    : "Sorry, I didn't catch that. Did you take it? Please say yes or no.", "ask");
+        } else {
+            stopAsking();
+        }
+    }
+
+    /** Nobody answered: the notification keeps its two buttons, and the 45-minute check still runs. */
+    private void stopAsking() {
+        asking = false;
+        finish();
+    }
+
 
     private Button button(String label, int sp, int fill, int ink) {
         Button b = new Button(this, null, 0);
@@ -163,9 +276,27 @@ public class RingActivity extends Activity {
     public void onBackPressed() {
     }
 
+    // While this screen is in front the microphone is its own: "Hey Sara" with Sara closed waits (WakeService).
+    @Override
+    protected void onResume() {
+        super.onResume();
+        WakeService.hold(this, "ring", true);
+    }
+
+    @Override
+    protected void onPause() {
+        WakeService.hold(this, "ring", false);
+        super.onPause();
+    }
+
     @Override
     protected void onDestroy() {
         if (current == this) current = null;
+        if (rec != null) rec.destroy();
+        if (tts != null) {
+            tts.shutdown();
+            Events.emit(this, Events.obj("type", "reminderSpoken"));  // the page closed its microphone while the question ran
+        }
         super.onDestroy();
     }
 }

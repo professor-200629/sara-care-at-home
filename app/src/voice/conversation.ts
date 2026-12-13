@@ -177,6 +177,24 @@ function whileWaiting(e: Extract<native.NativeEvent, { type: 'stt' }>) {
   }
 }
 
+/**
+ * "Hey Sara" was heard while Sara was closed (Android: WakeService). The voice screen opens and she listens for the question once
+ * the page can be seen (a locked phone is unlocked first), within a minute; later it is no longer an answer to her name.
+ */
+let wokenUntil = 0
+export function woken() {
+  wokenUntil = Date.now() + 60_000
+  wokenNow()
+}
+function wokenNow() {
+  if (document.visibilityState !== 'visible' || Date.now() > wokenUntil) return
+  wokenUntil = 0
+  if (conv.mode !== 'idle' || !ui.canWait()) return
+  ui.onWake()
+  listen()
+}
+document.addEventListener('visibilitychange', wokenNow)
+
 /** The sentence with her name is complete. The session goes on (`running`): from here on it is an open talk. */
 function called(said: string, running: boolean) {
   if (said || (running && !conv.notes)) { wake = woke = open = false; live = running; heardSomebody() }

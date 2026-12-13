@@ -72,6 +72,8 @@ export function NightGuide() {
 
   const helpNow = () => { startEmergency(tx('Asked for help from Night Guide', 'నైట్ గైడ్ నుండి సహాయం కోరారు'), true); go('emergency') }
   const okay = () => { askLeft.current = null; untilCheck.current = CHECK_EVERY; setAsking(null); setNextCheck(CHECK_EVERY); void say(tx('Good. I am still here.', 'మంచిది. నేను ఇక్కడే ఉన్నాను.')) }
+  // Ending the exercise: Sara says so, which also replaces her last breathing word on the screen.
+  const breathe = (on: boolean) => { setBreathing(on); if (!on) void say(tx('Well done. I am here with you.', 'బాగా చేశారు. నేను మీతోనే ఉన్నాను.')) }
   const mmss = (n: number) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`
 
   const long = !conv.partial && conv.reply.length > 130
@@ -86,7 +88,7 @@ export function NightGuide() {
           {breathing ? (
             <motion.div key="breath" className="col" style={{ alignItems: 'center', gap: 22 }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
               <Breath />
-              <button className="btn ghost" onClick={() => setBreathing(false)}>{t('done')}</button>
+              <button className="btn ghost" onClick={() => breathe(false)}>{t('done')}</button>
             </motion.div>
           ) : (
             <motion.div key="talk" className={`col night-talk${long ? ' long' : ''}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
@@ -114,7 +116,7 @@ export function NightGuide() {
             <button className="btn danger tall block" onClick={helpNow}><Icon n="sos" size={30} />{tx('I need help now', 'ఇప్పుడే సహాయం కావాలి')}</button>
             <div className="night-grid">
               <button className="night-tile" onClick={() => setCallSheet(true)}><Icon n="phone" />{tx('Call family', 'కుటుంబానికి కాల్')}</button>
-              <button className={`night-tile${breathing ? ' on' : ''}`} aria-pressed={breathing} onClick={() => setBreathing(b => !b)}><Icon n="breath" />{tx('Breathe with me', 'నాతో శ్వాస తీసుకోండి')}</button>
+              <button className={`night-tile${breathing ? ' on' : ''}`} aria-pressed={breathing} onClick={() => breathe(!breathing)}><Icon n="breath" />{tx('Breathe with me', 'నాతో శ్వాస తీసుకోండి')}</button>
               <button className={`night-tile${stay ? ' on' : ''}`} aria-pressed={stay} onClick={() => { setStay(v => !v); askLeft.current = null; untilCheck.current = CHECK_EVERY; setNextCheck(CHECK_EVERY); setAsking(null) }}>
                 <Icon n={stay ? 'clock' : 'heart'} />
                 {stay ? <span className="tnum">{tx(`Next check ${mmss(nextCheck)}`, `తర్వాతి చెక్ ${mmss(nextCheck)}`)}</span> : tx('Stay with me', 'నాతో ఉండు')}
@@ -139,15 +141,17 @@ export function NightGuide() {
   )
 }
 
-/** 4 s in, 4 s hold, 6 s out. The text carries the rhythm when motion is reduced. */
+/** 4 s in, 4 s hold, 6 s out. Sara says each step aloud (Balu, 13 Dec: "sara should speak"); the text carries the rhythm when motion is reduced. */
 const BREATH_SECONDS = [4, 4, 6]
 function Breath() {
   const { tx } = useT()
   const words = [tx('Breathe in', 'శ్వాస లోపలికి'), tx('Hold', 'ఆపండి'), tx('Breathe out slowly', 'నెమ్మదిగా వదలండి')]
   const [p, setP] = useState(0)
   useEffect(() => {
+    void say(words[p], false, undefined, true)
     const t = window.setTimeout(() => setP(x => (x + 1) % 3), BREATH_SECONDS[p] * 1000)
     return () => window.clearTimeout(t)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [p])
   return (
     <div className="col" style={{ alignItems: 'center', gap: 26 }}>

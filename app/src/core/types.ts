@@ -175,6 +175,7 @@ export interface Settings {
   waterGoal: number // glasses per day
   speechRate: number // 0.7 – 1.2
   handsFree: boolean // while Sara is open she listens for "Hey Sara"
+  wakeClosed?: boolean // with handsFree: "Hey Sara" also while Sara is closed (Android, a service with the microphone). Not set = off
   missedTextTo?: string // the contact who gets one text when a medicine is not confirmed. Not set = off. Nothing to do with emergencyMode
   responderCode?: string // pairing code of an ambulance team's screen (pilot, Simulation only: emergency/responder.ts). Not set = off
 }

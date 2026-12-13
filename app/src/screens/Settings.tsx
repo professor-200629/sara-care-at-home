@@ -56,6 +56,10 @@ export function Settings() {
           sub={tx('While Sara is open she listens for her name. She keeps nothing she hears before it. In a talk she always listens again after she answers, until you say “bye”.',
             'సారా తెరిచి ఉన్నప్పుడు తన పేరు కోసం వింటుంది. తన పేరు వినే ముందు విన్నది ఏదీ దాచుకోదు. మాట్లాడేటప్పుడు జవాబు చెప్పాక ఎప్పుడూ మళ్ళీ వింటుంది, మీరు “బై” అనే వరకు.')}
           on={st.handsFree} set={v => { set({ handsFree: v }); stop() }} />
+        {native.isNative && st.handsFree && <Toggle icon="mic" title={tx('Also when Sara is closed', 'సారా మూసి ఉన్నా కూడా')}
+          sub={tx('Say “Hey Sara” from any app or with the screen off. While she listens, a notification stays and Android shows the microphone dot. She keeps nothing she hears. Uses more battery. Android asks you once to let Sara open over other apps.',
+            'ఏ యాప్‌లో ఉన్నా, స్క్రీన్ ఆఫ్‌లో ఉన్నా “హే సారా” అనండి. ఆమె వింటున్నంత సేపు ఒక నోటిఫికేషన్ ఉంటుంది, ఆండ్రాయిడ్ మైక్ గుర్తు చూపిస్తుంది. విన్నది ఏదీ దాచుకోదు. బ్యాటరీ ఎక్కువ ఖర్చవుతుంది. ఇతర యాప్‌ల మీద సారా తెరుచుకోవడానికి ఆండ్రాయిడ్ ఒకసారి అనుమతి అడుగుతుంది.')}
+          on={!!st.wakeClosed} set={v => { set({ wakeClosed: v }); if (v) native.wakeWhenClosed(true, true) }} />}
       </section>
 
       <h2 className="over">{tx('Safety', 'భద్రత')}</h2>

@@ -260,6 +260,9 @@ export function reminderPayload(s: AppState, now = new Date(), emergency = false
         spoken: te
           ? `${s.profile.name ? s.profile.name + ' గారు, ' : ''}మందు వేసుకునే సమయం అయ్యింది. ${what}, ${m.dose}.`
           : `${s.profile.name ? s.profile.name + ', ' : ''}it's time for your ${what}. ${m.dose}${m.withFood === 'after' ? ', after food' : m.withFood === 'before' ? ', before food' : ''}.`,
+        ask: te
+          ? `${s.profile.name ? s.profile.name + ' గారు, ' : ''}${what} వేసుకున్నారా? అవును లేదా లేదు అని చెప్పండి.`
+          : `${s.profile.name ? s.profile.name + ', ' : ''}did you take your ${what}? Please say yes or no.`,
         lang: s.profile.language,
         at,
         medId: m.id,

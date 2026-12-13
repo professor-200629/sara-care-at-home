@@ -20,6 +20,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.os.Parcelable;
+import android.os.SystemClock;
 import android.provider.MediaStore;
 import android.provider.Settings;
 import android.util.Log;
@@ -73,6 +74,8 @@ public class MainActivity extends Activity {
 
     @SuppressLint("StaticFieldLeak")  // cleared in onDestroy; lets receivers reach the open page
     static volatile MainActivity current;
+    /** Sara is on the screen: a reminder may open its question by itself (RingActivity "ask"). */
+    static volatile boolean inFront;
 
     WebView web;
     Tts tts;
@@ -688,12 +691,20 @@ public class MainActivity extends Activity {
     private void handleOpen(Intent intent) {
         if (intent == null || !ACTION_OPEN.equals(intent.getAction())) return;
         JSONObject e = Events.obj("type", "open", "route", intent.getStringExtra("route"));
-        for (String k : new String[] {"id", "kind", "medId", "time", "date"}) {
+        for (String k : new String[] {"id", "kind", "medId", "time", "date", "wake"}) {
             String v = intent.getStringExtra(k);
             if (v != null && !v.isEmpty()) Events.put(e, k, v);
         }
-        Events.emit(this, e);
         intent.setAction(Intent.ACTION_MAIN);  // handled once
+        if (intent.getStringExtra("wake") != null) {
+            // "Hey Sara" with Sara closed: the page opens the voice screen and listens once Sara has stood in front a moment.
+            // Unlocking pauses and resumes her (A36, 13 Dec 2026): a microphone opened at once was closed again by that pause.
+            woken = e;
+            wokenAt = SystemClock.uptimeMillis();
+            if (inFront) sendWoken();
+            return;
+        }
+        Events.emit(this, e);
     }
 
     @Override
@@ -703,12 +714,31 @@ public class MainActivity extends Activity {
         handleOpen(intent);
     }
 
+    private JSONObject woken;  // "Hey Sara" heard while Sara was closed, not yet given to the page
+    private long wokenAt;
+
+    private void sendWoken() {
+        web.removeCallbacks(giveWoken);
+        web.postDelayed(giveWoken, 700);
+    }
+
+    private final Runnable giveWoken = () -> {
+        if (!inFront || woken == null) return;  // paused again: onResume tries once more
+        JSONObject e = woken;
+        woken = null;
+        if (SystemClock.uptimeMillis() - wokenAt < 60_000) Events.emit(this, e);  // later it is no answer to her name any more
+    };
+
     // ---------- lifecycle ----------
 
     @Override
     protected void onResume() {
         super.onResume();
         current = this;
+        inFront = true;
+        WakeService.hold(this, "main", true);  // the page waits for her name itself here
+        WakeService.startIfWanted(this);  // only a screen in front may start a microphone service
+        if (woken != null) sendWoken();
         if (web != null) web.onResume();
         showRinging();
     }
@@ -721,8 +751,10 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onPause() {
+        inFront = false;
         // Never keep the microphone open behind another app.
         if (stt != null) stt.cancel();
+        WakeService.hold(this, "main", false);  // "Hey Sara" with Sara closed, if switched on
         if (web != null) web.onPause();
         super.onPause();
     }
